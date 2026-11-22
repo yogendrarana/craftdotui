@@ -1,0 +1,103 @@
+"use client";
+
+import type * as React from "react";
+import type { RowData } from "@tanstack/react-table";
+import { cn } from "cn";
+import { useOptionalDataTableContext } from "./context";
+import { DataTableGlobalSearch } from "./data-table-global-search";
+import { DataTableSimpleFilters } from "./data-table-simple-filters";
+import type {
+	DataTableColumnMeta,
+	DataTableInstance,
+	DataTableSlots,
+} from "./types";
+
+/* -------------------------------------------------------------------------- */
+/* DataTableToolbar                                                           */
+/* -------------------------------------------------------------------------- */
+
+export interface DataTableToolbarProps<TData extends RowData = RowData> {
+	table?: DataTableInstance<TData>;
+	slots?: Pick<DataTableSlots<TData>, "toolbarStart" | "toolbarEnd">;
+	children?: React.ReactNode;
+	className?: string;
+}
+
+/**
+ * Composable toolbar container. When `children` are provided, renders them
+ * directly; otherwise auto-composes `slots.toolbarStart`, `DataTableGlobalSearch`,
+ * `DataTableSimpleFilters`, and `slots.toolbarEnd` based on table config.
+ */
+export function DataTableToolbar<TData extends RowData = RowData>({
+	table: explicitTable,
+	slots,
+	children,
+	className,
+}: DataTableToolbarProps<TData>) {
+	const contextTable = useOptionalDataTableContext<TData>();
+	const table = explicitTable ?? contextTable;
+
+	if (children !== undefined) {
+		return (
+			<div
+				data-slot="data-table-toolbar"
+				className={cn(
+					"flex flex-wrap items-center justify-between gap-2",
+					className,
+				)}
+			>
+				{children}
+			</div>
+		);
+	}
+
+	if (!table) {
+		throw new Error(
+			"DataTableToolbar must be used within a <DataTableProvider> or given an explicit `table` prop.",
+		);
+	}
+
+	const showGlobalSearch = table.config.globalSearch.enabled;
+	const hasFilterableColumns = table.getAllLeafColumns().some((col) => {
+		const meta = col.columnDef.meta as
+			| DataTableColumnMeta<TData>
+			| undefined;
+		return Boolean(meta?.filterVariant) && col.getCanFilter();
+	});
+	const showSimpleFilters =
+		table.config.filtering.enabled &&
+		(hasFilterableColumns ||
+			table.config.filtering.presets.length > 0 ||
+			table.state.filters.rules.length > 0);
+
+	const hasAnyContent =
+		Boolean(slots?.toolbarStart) ||
+		Boolean(slots?.toolbarEnd) ||
+		showGlobalSearch ||
+		showSimpleFilters;
+
+	if (!hasAnyContent) {
+		return null;
+	}
+
+	return (
+		<div
+			data-slot="data-table-toolbar"
+			className={cn(
+				"flex flex-wrap items-center justify-between gap-2",
+				className,
+			)}
+		>
+			<div className="flex flex-wrap items-center gap-2">
+				{slots?.toolbarStart}
+				{showGlobalSearch && <DataTableGlobalSearch table={table} />}
+				{showSimpleFilters && <DataTableSimpleFilters table={table} />}
+			</div>
+			{slots?.toolbarEnd && (
+				<div className="flex flex-wrap items-center gap-2">
+					{slots.toolbarEnd}
+				</div>
+			)}
+		</div>
+	);
+}

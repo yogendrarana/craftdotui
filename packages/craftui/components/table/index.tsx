@@ -31,7 +31,7 @@ function TableRoot({
 
 	return (
 		<div
-			data-slot="table-container"
+			data-slot="table"
 			className={cn(
 				"relative w-full overflow-x-auto",
 				containerClassName,

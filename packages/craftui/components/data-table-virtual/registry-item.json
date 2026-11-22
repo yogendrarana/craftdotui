@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table-virtual",
+	"type": "registry:component",
+	"description": "Row virtualization add-on for craftui-data-table powered by @tanstack/react-virtual with semantic display: grid table layout, sticky headers, pinned columns, and variable-height expanded rows.",
+	"dependencies": ["@tanstack/react-virtual", "cn"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-table"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table-virtual/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-virtual/index.tsx"
+		}
+	]
+}

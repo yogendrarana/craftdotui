@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table-particle-row-features",
+	"type": "registry:component",
+	"description": "DataTable showcasing multi-row selection, floating bulk actions, expandable detail sub-components, top/bottom row pinning, row actions, and context menu.",
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/baseui-button",
+		"@craftdotui/baseui-context-menu",
+		"@craftdotui/baseui-menu"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-features/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-row-features-demo.tsx"
+		}
+	]
+}

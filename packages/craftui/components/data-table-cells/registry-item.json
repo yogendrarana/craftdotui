@@ -1,0 +1,25 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table-cells",
+	"type": "registry:component",
+	"description": "Optional TanStack Table v9 cell selection, range selection, cell spanning, keyboard navigation, and clipboard copy add-on for craftui-data-table.",
+	"dependencies": ["@tanstack/react-table", "lucide-react", "cn"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-table",
+		"@craftdotui/baseui-button",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table-cells/utils.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table-cells/utils.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table-cells/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-cells/index.tsx"
+		}
+	]
+}

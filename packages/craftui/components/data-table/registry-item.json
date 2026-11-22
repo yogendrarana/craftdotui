@@ -1,0 +1,137 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table",
+	"type": "registry:component",
+	"description": "A composable, headless-backed data table built on TanStack Table v9 with sorting, pagination, column pinning, resizing, and dual-mode composition.",
+	"dependencies": [
+		"@tanstack/react-table",
+		"@base-ui/react",
+		"lucide-react",
+		"cn"
+	],
+	"registryDependencies": [
+		"@craftdotui/craftui-table",
+		"@craftdotui/craftui-pagination",
+		"@craftdotui/craftui-skeleton",
+		"@craftdotui/craftui-empty",
+		"@craftdotui/craftui-alert",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/craftui-date-picker",
+		"@craftdotui/baseui-button",
+		"@craftdotui/baseui-checkbox",
+		"@craftdotui/baseui-context-menu",
+		"@craftdotui/baseui-input",
+		"@craftdotui/baseui-menu",
+		"@craftdotui/baseui-popover",
+		"@craftdotui/baseui-select",
+		"@craftdotui/baseui-separator",
+		"@craftdotui/baseui-slider"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/types.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table/types.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/features.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table/features.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/persistence.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table/persistence.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/filters.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table/filters.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/aggregations.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table/aggregations.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/utils.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table/utils.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/system-columns.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/system-columns.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/use-data-table.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table/use-data-table.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/context.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/context.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-states.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-states.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-column-header.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-column-header.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-content.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-content.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-pagination.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-pagination.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-global-search.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-global-search.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-simple-filters.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-simple-filters.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-toolbar.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-toolbar.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-bulk-actions.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-bulk-actions.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-row-actions.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-row-actions.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-grouping.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-grouping.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/index.tsx"
+		}
+	]
+}

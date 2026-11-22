@@ -1,0 +1,28 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table-particle-kitchen-sink",
+	"type": "registry:component",
+	"description": "Comprehensive Kitchen Sink DataTable demo showcasing Phases 1-6: Global Search, Faceted Filters & Presets, Nested Filter Builder, Sort Builder, Grouping, View Manager, Export, Row Selection & Bulk Actions, Expansion, Row Pinning, Footer Aggregations, Inline Editing, Column/Row DnD, Virtualization, and TanStack Table v9 Cell Selection & Spanning.",
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-data-table-filter-builder",
+		"@craftdotui/craftui-data-table-sort-builder",
+		"@craftdotui/craftui-data-table-view-manager",
+		"@craftdotui/craftui-data-table-virtual",
+		"@craftdotui/craftui-data-table-dnd",
+		"@craftdotui/craftui-data-table-export",
+		"@craftdotui/craftui-data-table-editable",
+		"@craftdotui/craftui-data-table-cells",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/baseui-button",
+		"@craftdotui/baseui-context-menu",
+		"@craftdotui/baseui-menu"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/kitchen-sink/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-kitchen-sink-demo.tsx"
+		}
+	]
+}

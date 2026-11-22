@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table",
+	"description": "Basic auto-mode DataTable with typed columns, status badges, and pagination.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/index.tsx",
+			"content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Invoice {\n\tid: string;\n\tcustomer: string;\n\tstatus: \"Paid\" | \"Pending\" | \"Unpaid\";\n\tmethod: string;\n\tamount: number;\n}\n\nconst invoices: Invoice[] = [\n\t{\n\t\tid: \"INV-001\",\n\t\tcustomer: \"Acme Corp\",\n\t\tstatus: \"Paid\",\n\t\tmethod: \"Credit Card\",\n\t\tamount: 250,\n\t},\n\t{\n\t\tid: \"INV-002\",\n\t\tcustomer: \"Globex Inc\",\n\t\tstatus: \"Pending\",\n\t\tmethod: \"PayPal\",\n\t\tamount: 150,\n\t},\n\t{\n\t\tid: \"INV-003\",\n\t\tcustomer: \"Soylent Labs\",\n\t\tstatus: \"Unpaid\",\n\t\tmethod: \"Bank Transfer\",\n\t\tamount: 350,\n\t},\n\t{\n\t\tid: \"INV-004\",\n\t\tcustomer: \"Initech\",\n\t\tstatus: \"Paid\",\n\t\tmethod: \"Credit Card\",\n\t\tamount: 450,\n\t},\n\t{\n\t\tid: \"INV-005\",\n\t\tcustomer: \"Umbrella Co\",\n\t\tstatus: \"Paid\",\n\t\tmethod: \"PayPal\",\n\t\tamount: 550,\n\t},\n\t{\n\t\tid: \"INV-006\",\n\t\tcustomer: \"Stark Industries\",\n\t\tstatus: \"Pending\",\n\t\tmethod: \"Wire Transfer\",\n\t\tamount: 820,\n\t},\n\t{\n\t\tid: \"INV-007\",\n\t\tcustomer: \"Wayne Enterprises\",\n\t\tstatus: \"Paid\",\n\t\tmethod: \"Credit Card\",\n\t\tamount: 1240,\n\t},\n\t{\n\t\tid: \"INV-008\",\n\t\tcustomer: \"Cyberdyne\",\n\t\tstatus: \"Unpaid\",\n\t\tmethod: \"Bank Transfer\",\n\t\tamount: 490,\n\t},\n];\n\nconst statusVariantMap = {\n\tPaid: \"success\",\n\tPending: \"warning\",\n\tUnpaid: \"destructive\",\n} as const;\n\nconst columnHelper = createDataTableColumnHelper<Invoice>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"Invoice\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs font-medium\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"customer\", {\n\t\theader: \"Customer\",\n\t\tsize: 180,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={statusVariantMap[status]} size=\"sm\">\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"method\", {\n\t\theader: \"Method\",\n\t\tsize: 150,\n\t\tcell: (info) => (\n\t\t\t<span className=\"text-muted-foreground\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"amount\", {\n\t\theader: \"Amount\",\n\t\tsize: 120,\n\t\tmeta: { align: \"right\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono\">\n\t\t\t\t$\n\t\t\t\t{info\n\t\t\t\t\t.getValue()\n\t\t\t\t\t.toLocaleString(\"en-US\", { minimumFractionDigits: 2 })}\n\t\t\t</span>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<div className=\"w-full max-w-3xl\">\n\t\t\t<DataTable\n\t\t\t\tdata={invoices}\n\t\t\t\tcolumns={columns}\n\t\t\t\tenablePagination={{ pageSize: 5, pageSizeOptions: [5, 10, 20] }}\n\t\t\t/>\n\t\t</div>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/data-table.tsx"
+		}
+	],
+	"type": "registry:component"
+}

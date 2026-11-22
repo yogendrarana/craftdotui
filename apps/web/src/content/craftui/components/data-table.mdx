@@ -1,0 +1,1172 @@
+---
+title: Data Table
+description: A modular, production-grade data table built on TanStack Table v9 with sorting, faceted and nested filtering, pagination, row selection, grouping, virtualization, drag-and-drop, export, inline editing, and cell interactions.
+slug: /craftui/components/data-table
+published: true
+date: 2026-11-22T00:00:00.000Z
+author:
+  name: Yogendra Rana
+  twitter: "https://twitter.com/yooogendra_rana"
+---
+
+Data Table is a modular, production-grade table system built on `@tanstack/react-table` v9. It pairs a headless TanStack Table engine with composable CraftUI primitives and a dual-mode `<DataTable />` facade—so you can ship a full-featured table in a few lines of JSX or compose every toolbar control, row renderer, and optional power add-on yourself.
+
+- **Zero-config or fully composable**: Start with `<DataTable data={data} columns={columns} />` and progressively opt into `slots`, `components` overrides, compound `DataTable.*` children, or the external `useDataTable()` hook.
+- **Unified `FilterGroup` AST**: Global search, simple faceted filter pills, filter operators, and the recursive Filter Builder all read and write one consistent filter model—for both client-side and server-side queries.
+- **Pay-for-what-you-install add-ons**: Core never imports optional add-ons, keeping the base bundle lean while supporting virtualization, drag-and-drop, saved views, inline editing, export, and TanStack v9 cell selection/spanning.
+- **Strict TypeScript without global augmentation**: `createDataTableColumnHelper()` gives you full type safety for accessors and `DataTableColumnMeta` out of the box.
+
+## Installation
+
+Install the core `craftui-data-table` package, which includes the TanStack Table v9 headless engine, core UI primitives, dual-mode `<DataTable />` facade, unified `FilterGroup` AST, and zero-dependency client/server state management:
+
+<Installation name="craftui-data-table" />
+
+### Optional Add-ons
+
+Core never imports any optional add-on—there is zero core coupling and zero unused dependency weight in your base bundle. Install only the power add-ons your application needs and compose them via `slots`, `components` overrides, or compound JSX:
+
+| Add-on Registry Item | Description | Optional Dependencies |
+| :--- | :--- | :--- |
+| `craftui-data-table-filter-builder` | Visual popover builder on core's recursive `FilterGroup` AST with nested `AND`/`OR` groups and drag-reorderable rules. | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/modifiers` |
+| `craftui-data-table-sort-builder` | Multi-column sort priority popover with drag-and-drop reordering and direction controls. | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/modifiers` |
+| `craftui-data-table-view-manager` | Right-side sheet for row density, column visibility/pinning/width reset, and saved views CRUD with URL & `localStorage` persistence adapters. | None (uses `craftui-sheet`) |
+| `craftui-data-table-virtual` | High-performance row virtualization (`DataTableVirtualContent` / `createVirtualDataTableBody`) with sticky headers and variable-height expanded rows. | `@tanstack/react-virtual` |
+| `craftui-data-table-dnd` | Drag-and-drop column reordering (`DataTableDraggableHeader`) and row reordering (`createDraggableDataTableBody` + `createRowDragColumn`). | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/modifiers` |
+| `craftui-data-table-export` | Zero-dependency RFC 4180 CSV & JSON export (`DataTableExportMenu`, `exportTableToCsv`, `exportTableToJson`) plus pluggable `ExcelExportAdapter`. | None (optional `xlsx` / `exceljs` adapter) |
+| `craftui-data-table-editable` | Inline cell editing (`DataTableEditableCell`) wrapping `craftui-editable` with validation and optimistic updates. | None (uses `craftui-editable`) |
+| `craftui-data-table-cells` | TanStack Table v9 cell selection (`cellSelectionFeature`) & cell spanning (`cellSpanningFeature`) grid with range selection, keyboard navigation, and TSV clipboard copy. | None |
+
+Install any add-on using the same CLI workflow (for example, `npx shadcn@latest add @craftdotui/craftui-data-table-filter-builder`).
+
+## Component Anatomy
+
+`DataTable` is structured as a composable hierarchy of public primitives backed by a single shared `DataTableInstance`. Whether you use Auto Mode (no `children`), Inline Compound Mode (`children` inside `<DataTable>`), or External Hook Mode (`useDataTable` + `<DataTable.Provider>`), every sub-component connects to the same reactive store.
+
+```text
+DataTable (alias: DataTable.Root)
+└── DataTable.Provider (supplies DataTableInstance via context)
+    ├── DataTable.Toolbar
+    │   ├── slots.toolbarStart (optional)
+    │   ├── DataTable.GlobalSearch
+    │   ├── DataTable.SimpleFilters
+    │   ├── DataTable.GroupingControl (optional)
+    │   └── slots.toolbarEnd (optional — FilterBuilder, SortBuilder, ViewManager, ExportMenu)
+    ├── DataTable.Content
+    │   └── Table.Root (semantic <table> + horizontal scroll container)
+    │       ├── Table.Header (overridable via components.header)
+    │       │   └── Table.Row
+    │       │       └── Table.Head ──▶ DataTable.ColumnHeader (+ column resizer)
+    │       ├── Table.Body (overridable via components.body / components.row)
+    │       │   ├── DataTable.LoadingState (when loading={true}, overridable)
+    │       │   ├── DataTable.ErrorState (when error is set, overridable)
+    │       │   ├── DataTable.EmptyState (when rows.length === 0, overridable)
+    │       │   └── Table.Row (optional ContextMenu wrapper via slots.renderRowContextMenu)
+    │       │       ├── Table.Cell ──▶ cell content / DataTable.RowActions
+    │       │       └── Expanded Table.Row (when expanded & slots.renderSubComponent is set)
+    │       └── Table.Footer (rendered when any column defines footer or meta.aggregation)
+    │           └── Table.Row
+    │               └── Table.Cell (custom footer or computed aggregation)
+    ├── DataTable.Pagination (when pagination is enabled)
+    └── DataTable.BulkActions (floating bar when row selection is enabled & rows are selected)
+```
+
+### Anatomy Reference
+
+Every primitive reads the shared `DataTableInstance` from `DataTableProvider` automatically, or accepts an explicit `table` prop when rendered outside the provider tree:
+
+| Component (Compound / Named Export) | Required | Responsibility | Context & Customization |
+| :--- | :--- | :--- | :--- |
+| `DataTable` / `DataTable.Root` (`DataTableRoot`) | Yes (or `useDataTable`) | Dual-mode root facade. Initializes `useDataTable`, injects system columns (`select`, `expand`, `actions`), and wraps children in `DataTableProvider`. | Omit `children` for Auto Mode; pass `children` for Inline Compound Mode. |
+| `DataTable.Provider` (`DataTableProvider`) | Required for context | Exposes a `DataTableInstance` created by `useDataTable` to all descendant primitives and add-ons. | Used automatically by `DataTable.Root`; render directly in External Hook Mode. |
+| `DataTable.Toolbar` (`DataTableToolbar`) | Optional | Flex container for search, filter pills, grouping controls, and add-on triggers. | Auto-renders `toolbarStart`, `GlobalSearch`, `SimpleFilters`, and `toolbarEnd` when no `children` are passed; renders `children` verbatim otherwise. |
+| `DataTable.GlobalSearch` (`DataTableGlobalSearch`) | Optional | Debounced full-table search input synced with `state.globalFilter`. | Reads `table` from context or `table` prop. Respects `enableGlobalSearch`. |
+| `DataTable.SimpleFilters` (`DataTableSimpleFilters`) | Optional | Renders faceted filter pills, text/number/date popovers, and presets for columns with `meta.filterVariant`. | Reads and writes directly to the unified `FilterGroup` AST via `useDataTableFilters`. |
+| `DataTable.GroupingControl` (`DataTableGroupingControl`) | Optional | Toolbar control for toggling grouped columns and expanding/collapsing all groups. | Reads `table` from context or `table` prop. Useful alongside `enableGrouping`. |
+| `DataTable.Content` (`DataTableContent`) | Yes | Renders the bordered, density-aware table frame (`Table.Root` → `Table.Header` / `Table.Body` / `Table.Footer` → `Table.Row` → `Table.Head` / `Table.Cell`) plus screen-reader live status. | Accepts `slots` (`renderSubComponent`, `renderRowContextMenu`) and `components` (`header`, `body`, `row`, `loadingState`, `emptyState`, `errorState`). |
+| `DataTable.ColumnHeader` (`DataTableColumnHeader`) | Optional | Interactive column header with sort indicator, action menu (sort asc/desc/clear, pin left/right/unpin, hide), and optional resize handle. | Use inside column `header` definitions: `header: ({ column }) => <DataTable.ColumnHeader column={column} />`. |
+| `DataTable.Pagination` (`DataTablePagination`) | Optional | Page size selector, row range summary, and first/prev/next/last page controls. | Reads `table` from context or `table` prop. Auto-rendered when `enablePagination` is enabled. |
+| `DataTable.BulkActions` (`DataTableBulkActions`) | Optional | Floating action bar displayed when one or more rows are selected. | Populated via `slots.renderBulkActions` or custom `children`. |
+| `DataTable.RowActions` (`DataTableRowActions`) | Optional | Standardized dropdown menu trigger for per-row actions (`data-row-click-ignore` built in). | Used inside `slots.renderRowActions` or custom action cells. |
+| `DataTable.LoadingState` (`DataTableLoadingState`) | Optional | Skeleton table rows shown while `loading={true}`. | Replaceable via `components.loadingState`. |
+| `DataTable.EmptyState` (`DataTableEmptyState`) | Optional | Empty state view shown when `rows.length === 0`, with one-click filter reset when filters are active. | Customize message via `emptyMessage` or replace via `components.emptyState`. |
+| `DataTable.ErrorState` (`DataTableErrorState`) | Optional | Error alert shown when `error` is non-null, with an optional retry button (`onRetry`). | Replaceable via `components.errorState`. |
+
+## Basic Usage
+
+Start by defining a typed data shape, creating columns with `createDataTableColumnHelper`, and passing `data` and `columns` to `<DataTable />`. With no `children`, Auto Mode renders the toolbar, table content, and pagination automatically.
+
+<ComponentCodePreview name="craftui-particles-data-table" />
+
+### Column Definitions & `DataTableColumnMeta`
+
+Use `createDataTableColumnHelper<TData>()` to define accessor and display columns with full TypeScript inference—no global module augmentation required. Attach UI metadata through each column's `meta` object (`DataTableColumnMeta`) to drive labels, alignment, filter controls, aggregations, inline editing, and exports from a single source of truth.
+
+```tsx
+import {
+  DataTable,
+  createDataTableColumnHelper,
+} from "@/components/ui/data-table";
+
+interface Payment {
+  id: string;
+  customer: string;
+  status: "paid" | "pending" | "failed";
+  amount: number;
+}
+
+const columnHelper = createDataTableColumnHelper<Payment>();
+
+export const columns = [
+  columnHelper.accessor("customer", {
+    header: ({ column }) => <DataTable.ColumnHeader column={column} />,
+    meta: {
+      label: "Customer",
+      filterVariant: "text",
+      placeholder: "Filter customers...",
+    },
+  }),
+  columnHelper.accessor("status", {
+    header: ({ column }) => <DataTable.ColumnHeader column={column} />,
+    meta: {
+      label: "Status",
+      filterVariant: "multiSelect",
+      options: [
+        { label: "Paid", value: "paid" },
+        { label: "Pending", value: "pending" },
+        { label: "Failed", value: "failed" },
+      ],
+    },
+  }),
+  columnHelper.accessor("amount", {
+    header: ({ column }) => <DataTable.ColumnHeader column={column} />,
+    cell: ({ getValue }) =>
+      new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(getValue()),
+    meta: {
+      label: "Amount",
+      align: "right",
+      filterVariant: "range",
+      unit: "USD",
+      aggregation: "sum",
+    },
+  }),
+];
+```
+
+- **Memoize `columns` and `data`**: Define `columns` outside your component or wrap them in `useMemo` so TanStack Table does not recompute row models on every render.
+- **Exclude non-data columns from export**: Set `meta: { exportable: false }` on custom display or action columns (system `select` and `actions` columns already default to `exportable: false`).
+
+---
+
+## Essential Table Features
+
+### Sorting & Column Header Menu
+
+Sorting is enabled by default (`enableSorting={true}`) and supports single-column and multi-column sorting. Render `<DataTable.ColumnHeader column={column} />` inside your column `header` to get sort direction indicators, an interactive menu (Sort Ascending, Sort Descending, Clear Sort, Pin Left/Right, Hide Column), and proper `aria-sort` attributes on `<Table.Head>`.
+
+<ComponentCodePreview name="craftui-particles-data-table-sortable" />
+
+Configure sorting behavior with `enableSorting` and seed an initial order with `initialState.sorting`:
+
+```tsx
+<DataTable
+  data={users}
+  columns={columns}
+  enableSorting={{
+    multiSort: true,
+    maxMultiSortColCount: 3,
+    enableSortingRemoval: true,
+  }}
+  initialState={{
+    sorting: [{ id: "createdAt", desc: true }],
+  }}
+/>
+```
+
+- **Per-column opt-out**: Set `enableSorting: false` on any individual column definition to disable sorting for that column.
+- **Multi-column priority UI**: For complex multi-column sorting without Shift-clicking headers, install the optional [Multi-Column Sort Builder](#multi-column-sort-builder) add-on.
+
+### Filtering, Global Search & Facets
+
+Data Table provides four ways to filter data—and **all four share one unified state model**:
+
+1. **Global Search (`DataTable.GlobalSearch`)**: Debounced text input (`state.globalFilter`) that matches across searchable columns using `defaultFuzzyMatcher` (or a custom `fuzzyMatcher`).
+2. **Simple Faceted Pills (`DataTable.SimpleFilters`)**: Automatically generated from columns that define `meta.filterVariant` (`text`, `number`, `range`, `date`, `dateRange`, `boolean`, `select`, `multiSelect`). Displays live facet counts locally in client mode or server-supplied `facets` in server mode.
+3. **Filter Operators (`FilterOperator`)**: 16 built-in operators (`eq`, `neq`, `contains`, `notContains`, `startsWith`, `endsWith`, `gt`, `gte`, `lt`, `lte`, `between`, `in`, `notIn`, `isEmpty`, `isNotEmpty`, `fuzzy`) mapped cleanly to each `filterVariant` and customizable per column via `meta.operators`.
+4. **Filter Builder (`craftui-data-table-filter-builder`)**: Visual popover editor for the exact same `state.filters` recursive `FilterGroup` AST—meaning a rule added in Simple Filters immediately appears in the Filter Builder, and vice versa.
+
+<ComponentCodePreview name="craftui-data-table-particle-filtering" />
+
+You can also define one-click filter presets in `enableFiltering.presets` using the `FilterGroup` structure:
+
+```tsx
+<DataTable
+  data={tasks}
+  columns={columns}
+  enableGlobalSearch={{
+    placeholder: "Search tasks...",
+    debounceMs: 250,
+  }}
+  enableFiltering={{
+    presets: [
+      {
+        id: "high-priority-open",
+        label: "Urgent Open",
+        filters: {
+          id: "root",
+          joinOperator: "and",
+          rules: [
+            { id: "r1", columnId: "status", operator: "in", value: ["open", "in_progress"], variant: "multiSelect" },
+            { id: "r2", columnId: "priority", operator: "eq", value: "high", variant: "select" },
+          ],
+        },
+      },
+    ],
+  }}
+/>
+```
+
+- **Automatic page reset**: Changing `globalFilter` or `filters` automatically resets `pagination.pageIndex` to `0` so users never land on an empty out-of-range page.
+
+### Column Visibility, Resizing, Pinning & Pagination
+
+Core ships with four layout and navigation features enabled out of the box—each configurable with either a boolean or a typed config object:
+
+- **Pagination (`enablePagination`)**: Controls page size, page size dropdown options, page numbers, and first/last navigation buttons.
+- **Column Visibility (`enableColumnVisibility`)**: Toggle columns from `DataTable.ColumnHeader` menus or `DataTableViewManager`, and hide columns initially via `defaultHidden`.
+- **Column Resizing (`enableColumnResizing`)**: Uses 60fps CSS custom properties (`--header-<id>-size`, `--col-<id>-size`) on `Table.Root` so dragging a resize handle updates widths without re-rendering every cell. Double-click any resize handle to reset a column to its default width.
+- **Column Pinning (`enableColumnPinning`)**: Pins columns to the left or right edge with sticky positioning and background elevation.
+
+```tsx
+<DataTable
+  data={orders}
+  columns={columns}
+  enablePagination={{
+    pageSize: 20,
+    pageSizeOptions: [10, 20, 50, 100],
+    showPageNumbers: true,
+    showFirstLast: true,
+  }}
+  enableColumnVisibility={{ defaultHidden: ["internalId"] }}
+  enableColumnResizing={{ mode: "onChange" }}
+  enableColumnPinning={{ defaultLeft: ["orderNumber"], defaultRight: ["actions"] }}
+/>
+```
+
+### Row Selection, Actions, Expansion & Pinning
+
+Enable rich per-row and multi-row workflows without boilerplate column setup. When you enable `enableRowSelection`, `enableRowExpansion`, or provide `slots.renderRowActions`, `DataTable` automatically injects the corresponding system columns (`__select__`, `__expand__`, `__actions__`) in the proper order.
+
+<ComponentCodePreview name="craftui-data-table-particle-row-features" />
+
+- **Row Selection & Bulk Actions**: Set `enableRowSelection={{ mode: "multi", getRowId: (row) => row.id }}` (or `mode: "single"`). Provide `slots.renderBulkActions` to render contextual actions inside the floating `DataTable.BulkActions` bar whenever rows are selected.
+- **Row Actions & Context Menu**: Provide `slots.renderRowActions` to inject a right-pinned actions column (pair with `<DataTable.RowActions>`), and `slots.renderRowContextMenu` to wrap each `<Table.Row>` in a right-click `ContextMenu`.
+- **Row Expansion**: Set `enableRowExpansion={true}` with `slots.renderSubComponent` for inline detail drawers beneath a row, or pass `enableRowExpansion={{ getSubRows: (row) => row.children }}` for hierarchical tree tables.
+- **Row Pinning**: Set `enableRowPinning={{ keepPinnedRows: true }}` to pin critical rows to the top or bottom of the table across pagination and sorting.
+- **Guarded `onRowClick`**: Clicking interactive descendants (`button`, `a`, `input`, checkboxes, menu triggers, or any element with `data-row-click-ignore`) will never accidentally trigger `onRowClick`.
+
+```tsx
+<DataTable
+  data={users}
+  columns={columns}
+  enableRowSelection={{ mode: "multi", getRowId: (row) => row.id }}
+  enableRowExpansion
+  enableRowPinning
+  onRowClick={(row) => openDrawer(row.original)}
+  slots={{
+    renderSubComponent: ({ row }) => <UserAuditLog userId={row.original.id} />,
+    renderBulkActions: ({ selectedRows, clearSelection }) => (
+      <Button
+        size="sm"
+        variant="destructive"
+        onClick={() => {
+          archiveUsers(selectedRows.map((r) => r.original.id));
+          clearSelection();
+        }}
+      >
+        Archive ({selectedRows.length})
+      </Button>
+    ),
+    renderRowActions: ({ row }) => (
+      <DataTable.RowActions>
+        {/* Menu items */}
+      </DataTable.RowActions>
+    ),
+  }}
+/>
+```
+
+---
+
+## Advanced Table Capabilities
+
+The following capabilities live in optional registry add-ons (or opt-in core features like Grouping) so you can scale from a simple list to an enterprise data grid without bloating every page.
+
+### Filter Builder & Recursive Nested Filter Groups
+
+**Add-on**: `craftui-data-table-filter-builder`
+
+When flat filter pills aren't enough, `<DataTableFilterBuilder />` gives users a visual query builder over core's recursive `FilterGroup` AST. Users can combine rules with `AND` / `OR`, nest child groups arbitrarily deep, pick column-specific operators, and drag-reorder rules.
+
+<ComponentCodePreview name="craftui-particles-data-table-filter-builder" />
+
+Mount `<DataTableFilterBuilder />` in `slots.toolbarEnd` or inside `<DataTable.Toolbar>`. Because it reads and writes `table.state.filters`, every rule created in the builder stays synchronized with `DataTable.SimpleFilters`, `onQueryChange`, and `TableViewState` persistence.
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import { DataTableFilterBuilder } from "@/components/ui/data-table-filter-builder";
+
+<DataTable
+  data={records}
+  columns={columns}
+  slots={{
+    toolbarEnd: <DataTableFilterBuilder />,
+  }}
+/>
+```
+
+### Multi-Column Sort Builder
+
+**Add-on**: `craftui-data-table-sort-builder`
+
+`<DataTableSortBuilder />` provides a dedicated popover for managing multi-column sort priority—ideal for datasets where users sort by status, then priority, then due date—with drag-and-drop priority reordering and per-column direction toggles.
+
+<ComponentCodePreview name="craftui-particles-data-table-sort-builder" />
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import { DataTableSortBuilder } from "@/components/ui/data-table-sort-builder";
+
+<DataTable
+  data={records}
+  columns={columns}
+  enableSorting={{ multiSort: true }}
+  slots={{
+    toolbarEnd: <DataTableSortBuilder />,
+  }}
+/>
+```
+
+### Grouping & Aggregations
+
+**Included in core** (`enableGrouping`, `DataTable.GroupingControl`, and `meta.aggregation`)
+
+Grouping organizes rows hierarchically by one or more column values and connects directly to both **group-level summaries** and **table footer aggregations**:
+
+- **Group-level aggregations**: When rows are grouped, each group header row renders an expand/collapse toggle with the group's row count, and any column with `meta.aggregation` (`"count"`, `"sum"`, `"avg"`, `"min"`, `"max"`, or a custom `(rows: TData[]) => React.ReactNode` function) automatically displays its aggregated value for that group.
+- **Footer aggregations**: Whenever any column defines `meta.aggregation` (or a custom `footer`), `DataTable.Content` automatically renders `<Table.Footer>` summarizing all pre-grouped rows matching the active filters.
+
+<ComponentCodePreview name="craftui-data-table-particle-grouping" />
+
+```tsx
+<DataTable
+  data={deals}
+  columns={columns}
+  enableGrouping={{ defaultGrouped: ["stage"] }}
+  slots={{
+    toolbarEnd: <DataTable.GroupingControl />,
+  }}
+/>
+```
+
+- **Server-side note**: Grouping and built-in aggregations operate over the rows currently loaded in the client row model. For server-grouped summaries, compute aggregates on your backend and render them via custom `footer` or group cells.
+
+### View Manager & Saved Views
+
+**Add-on**: `craftui-data-table-view-manager`
+
+`<DataTableViewManager />` opens a right-side sheet where users can switch row density (`compact`, `default`, `comfortable`), toggle column visibility, pin or unpin columns, reset column widths, and create/update/switch/delete named **Saved Views** backed by versioned `TableViewState` snapshots (`schemaVersion: 1`).
+
+<ComponentCodePreview name="craftui-particles-data-table-view-manager" />
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import { DataTableViewManager } from "@/components/ui/data-table-view-manager";
+
+<DataTable
+  data={users}
+  columns={columns}
+  slots={{
+    toolbarEnd: <DataTableViewManager storageKey="users-table-views" />,
+  }}
+/>
+```
+
+### Virtualization for 10,000+ Rows
+
+**Add-on**: `craftui-data-table-virtual` (requires `@tanstack/react-virtual`)
+
+For large client-side datasets (thousands to tens of thousands of rows), replace the default body renderer with `createVirtualDataTableBody` (or render `DataTableVirtualContent`) to mount only the visible rows in the scroll viewport while preserving sticky headers, column resizing, sorting, filtering, and variable-height expanded rows.
+
+<ComponentCodePreview name="craftui-particles-data-table-virtual" />
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import { createVirtualDataTableBody } from "@/components/ui/data-table-virtual";
+
+const VirtualBody = createVirtualDataTableBody({
+  estimateSize: () => 44,
+  overscan: 10,
+});
+
+<DataTable
+  data={tenThousandRows}
+  columns={columns}
+  enablePagination={false}
+  containerClassName="max-h-[540px] overflow-auto"
+  components={{ body: VirtualBody }}
+/>
+```
+
+- **Disable pagination when virtualizing**: Pass `enablePagination={false}` so all filtered rows flow into the virtualizer, and give `containerClassName` a bounded height (`max-h-[540px] overflow-auto`).
+
+### Column & Row Drag-and-Drop
+
+**Add-on**: `craftui-data-table-dnd` (requires `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/modifiers`)
+
+Add interactive column reordering via `components.header = DataTableDraggableHeader` and row reordering via `components.body = createDraggableDataTableBody({ onReorder })` paired with `createRowDragColumn()`.
+
+<ComponentCodePreview name="craftui-particles-data-table-dnd" />
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import {
+  DataTableDraggableHeader,
+  createDraggableDataTableBody,
+  createRowDragColumn,
+} from "@/components/ui/data-table-dnd";
+
+const DraggableBody = createDraggableDataTableBody({
+  onReorder: (nextOrder) => setRows(nextOrder),
+});
+
+<DataTable
+  data={rows}
+  columns={[createRowDragColumn(), ...columns]}
+  enableColumnOrdering
+  components={{
+    header: DataTableDraggableHeader,
+    body: DraggableBody,
+  }}
+/>
+```
+
+- **Row reorder interaction with sorting**: Reordering rows mutates the source `data` array order. When a column sort is active, consider disabling row drag handles or clearing sorting so visual order matches drag feedback.
+
+### Export (CSV, JSON & Pluggable Excel)
+
+**Add-on**: `craftui-data-table-export`
+
+Export the current view, all filtered rows, or selected rows to RFC 4180-compliant CSV or JSON with zero external dependencies—respecting column visibility, column order, `meta.label`, and `meta.exportable`.
+
+<ComponentCodePreview name="craftui-particles-data-table-export" />
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import { DataTableExportMenu } from "@/components/ui/data-table-export";
+
+<DataTable
+  data={invoices}
+  columns={columns}
+  slots={{
+    toolbarEnd: <DataTableExportMenu filename="invoices" />,
+  }}
+/>
+```
+
+Need `.xlsx` output? Pass an `excelAdapter` to `<DataTableExportMenu />` (see [Custom Excel Export Adapter](#custom-excel-export-adapter-excelexportadapter)).
+
+### Inline Cell Editing
+
+**Add-on**: `craftui-data-table-editable` (uses `craftui-editable`)
+
+Mark columns with `meta: { editable: true }`, render `<DataTableEditableCell />` in the column's `cell` renderer, and supply `tableOptions.meta.updateCell` to handle optimistic updates and validation.
+
+<ComponentCodePreview name="craftui-particles-data-table-editable" />
+
+```tsx
+import { DataTable, createDataTableColumnHelper } from "@/components/ui/data-table";
+import { DataTableEditableCell } from "@/components/ui/data-table-editable";
+
+const columnHelper = createDataTableColumnHelper<Task>();
+
+const columns = [
+  columnHelper.accessor("title", {
+    header: ({ column }) => <DataTable.ColumnHeader column={column} />,
+    cell: (ctx) => <DataTableEditableCell {...ctx} />,
+    meta: { label: "Title", editable: true },
+  }),
+];
+
+<DataTable
+  data={tasks}
+  columns={columns}
+  tableOptions={{
+    meta: {
+      updateCell: (rowId, columnId, value) => {
+        setTasks((prev) =>
+          prev.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)),
+        );
+      },
+    },
+  }}
+/>
+```
+
+### Cell Selection, Spanning & Keyboard Navigation
+
+**Add-on**: `craftui-data-table-cells`
+
+Powered by TanStack Table v9's native `cellSelectionFeature` and `cellSpanningFeature`, this add-on adds spreadsheet-style single/range cell selection, arrow-key navigation, `Cmd/Ctrl + C` TSV clipboard copy, and dynamic cell spanning.
+
+<ComponentCodePreview name="craftui-particles-data-table-cells" />
+
+---
+
+## Data Management & Architecture
+
+### Client-Side vs. Server-Side Integration
+
+Data Table intentionally separates table state management from data fetching—it never calls `fetch` internally or locks you into a specific query library.
+
+- **`mode="client"` (default)**: Sorting, `FilterGroup` evaluation, global search, faceted counts, grouping, and pagination execute locally inside TanStack Table v9 row models.
+- **`mode="server"`**: Automatically enables `manualSorting`, `manualFiltering`, and `manualPagination`; resets `pagination.pageIndex` to `0` in the same logical update whenever filters, global search, sorting, or `pageSize` change; and emits a single coalesced `onQueryChange(query, { trigger })` callback (debounced for text/global search inputs, immediate for discrete clicks).
+
+<ComponentCodePreview name="craftui-particles-data-table-server-side" />
+
+### Controlled, Uncontrolled & Partial Controlled State
+
+By default, all state slices live inside TanStack Store and require zero boilerplate. When you need to sync specific slices with URL search params, Redux, Zustand, or a parent form:
+
+- **Uncontrolled with defaults**: Pass `initialState` to seed initial sorting, filters, pagination, visibility, pinning, or density.
+- **Partial controlled state**: Pass `state?: Partial<DataTableState>` containing *only* the slices you want to own. Omitted slices continue to be managed internally.
+- **Always pair controlled slices with updaters**: Any slice present in `state` must have a matching `on*Change` handler (or unified `onStateChange`) to update it; otherwise that slice stays frozen at the passed value.
+
+```tsx
+const [sorting, setSorting] = React.useState<SortingState>([]);
+
+<DataTable
+  data={users}
+  columns={columns}
+  state={{ sorting }}
+  onSortingChange={setSorting}
+/>
+```
+
+### Query Serialization & Stale Response Handling
+
+Use `serializeQueryState` (and `deserializeQueryState`) to translate `DataTableQueryState` into URL query parameters. Always guard async responses against out-of-order resolution using `AbortController` (or TanStack Query's `placeholderData: keepPreviousData`):
+
+```tsx
+import * as React from "react";
+import {
+  DataTable,
+  serializeQueryState,
+  type DataTableQueryState,
+} from "@/components/ui/data-table";
+
+export function ServerUsersTable() {
+  const [data, setData] = React.useState([]);
+  const [rowCount, setRowCount] = React.useState(0);
+  const [loading, setLoading] = React.useState(false);
+  const abortRef = React.useRef<AbortController | null>(null);
+
+  const handleQueryChange = React.useCallback((query: DataTableQueryState) => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setLoading(true);
+    const params = serializeQueryState(query);
+
+    fetch(`/api/users?${params.toString()}`, { signal: controller.signal })
+      .then((res) => res.json())
+      .then((payload) => {
+        setData(payload.rows);
+        setRowCount(payload.total);
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") throw err;
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+  }, []);
+
+  return (
+    <DataTable
+      mode="server"
+      data={data}
+      columns={columns}
+      rowCount={rowCount}
+      loading={loading}
+      onQueryChange={handleQueryChange}
+    />
+  );
+}
+```
+
+### Three-Layer Architecture & Usage Patterns
+
+Data Table is organized into three layers over `@tanstack/react-table` v9 so you can choose the exact level of abstraction each screen needs:
+
+1. **Layer 1 — Headless Core**: `useDataTable`, `createDataTableColumnHelper`, `createDataTableHook`, `DataTableProvider`, `useDataTableContext`, `useDataTableSelector`, `useDataTableFilters`, and the `FilterGroup` AST & `TableViewState` serializer.
+2. **Layer 2 — Composable UI Primitives**: `DataTableToolbar`, `DataTableGlobalSearch`, `DataTableSimpleFilters`, `DataTableGroupingControl`, `DataTableContent`, `DataTableColumnHeader`, `DataTablePagination`, `DataTableBulkActions`, `DataTableRowActions`, and loading/empty/error states—plus all optional add-ons.
+3. **Layer 3 — Dual-Mode `<DataTable />` Facade**: Supports zero-config Auto Mode (no `children`) and Inline Compound Composition (`children` provided) over the exact same engine.
+
+<ComponentCodePreview name="craftui-particles-data-table-composable" />
+
+#### Pattern A: Auto-Facade (Zero-Config & Slots)
+
+Pass `data` and `columns` without `children` to render the complete layout automatically. Inject add-ons via `slots` and swap structural pieces via `components`:
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import { DataTableFilterBuilder } from "@/components/ui/data-table-filter-builder";
+import { DataTableSortBuilder } from "@/components/ui/data-table-sort-builder";
+import { DataTableViewManager } from "@/components/ui/data-table-view-manager";
+
+<DataTable
+  data={users}
+  columns={columns}
+  enableRowSelection={{ mode: "multi" }}
+  enablePagination={{ pageSize: 20, pageSizeOptions: [10, 20, 50] }}
+  enableGlobalSearch={{ debounceMs: 300 }}
+  onRowClick={handleRowClick}
+  slots={{
+    toolbarEnd: (
+      <>
+        <DataTableFilterBuilder />
+        <DataTableSortBuilder />
+        <DataTableViewManager />
+      </>
+    ),
+    renderSubComponent: ({ row }) => <UserDetails user={row.original} />,
+    renderBulkActions: ({ selectedRows, clearSelection }) => (
+      <BulkToolbar rows={selectedRows} onClear={clearSelection} />
+    ),
+  }}
+/>
+```
+
+#### Pattern B: Inline Compound Composition
+
+Pass `children` to `<DataTable>` to take full control over layout, ordering, and custom banners using `DataTable.*` sub-components:
+
+```tsx
+<DataTable data={users} columns={columns} enableRowSelection>
+  <DataTable.Toolbar>
+    <DataTable.GlobalSearch />
+    <DataTable.SimpleFilters />
+    <DataTableFilterBuilder />
+    <DataTableSortBuilder />
+    <DataTableViewManager />
+  </DataTable.Toolbar>
+  <DataTable.Content />
+  <DataTable.Pagination />
+  <DataTable.BulkActions />
+</DataTable>
+```
+
+#### Pattern C: External Hook & Provider
+
+Call `useDataTable` directly when you need imperative access to `table.getViewState()`, `table.applyViewState()`, `table.resetAll()`, or `table.getQueryState()` outside the table tree (for example, in a page header button or keyboard shortcut):
+
+```tsx
+import {
+  useDataTable,
+  DataTableProvider,
+  DataTableToolbar,
+  DataTableGlobalSearch,
+  DataTableSimpleFilters,
+  DataTableContent,
+  DataTablePagination,
+} from "@/components/ui/data-table";
+
+export function ImperativeUsersTable({ data, columns }) {
+  const table = useDataTable({
+    data,
+    columns,
+    enableRowSelection: true,
+  });
+
+  return (
+    <DataTableProvider table={table}>
+      <DataTableToolbar>
+        <DataTableGlobalSearch />
+        <DataTableSimpleFilters />
+      </DataTableToolbar>
+      <DataTableContent />
+      <DataTablePagination />
+    </DataTableProvider>
+  );
+}
+```
+
+---
+
+## Customization, API Reference & Troubleshooting
+
+### Component Slots (`slots`) & Structural Overrides (`components`)
+
+Data Table separates *content injection* from *structural replacement*:
+
+- **`slots` (content injection)**: Inject UI into predefined extension points without rewriting layout—`toolbarStart`, `toolbarEnd`, `renderSubComponent`, `renderBulkActions`, `renderRowActions`, and `renderRowContextMenu`.
+- **`components` (structural overrides)**: Swap entire rendering layers inside `DataTable.Content`—`header` (e.g. `DataTableDraggableHeader`), `body` (e.g. `createVirtualDataTableBody` or `createDraggableDataTableBody`), `row`, `loadingState`, `emptyState`, and `errorState`.
+
+### Strict Feature Tree-Shaking (`createDataTableHook`)
+
+The standard `useDataTable()` hook bundles the 15 canonical TanStack Table v9 features into one unified `DataTableInstance` context so every primitive and add-on works out of the box. When you need strict per-feature tree-shaking for an ultra-lightweight table, use `createDataTableHook` (wrapping TanStack v9's `createTableHook`) to register only the exact features you need:
+
+```tsx
+import {
+  tableFeatures,
+  rowSortingFeature,
+  createSortedRowModel,
+  sortFns,
+} from "@tanstack/react-table";
+import { createDataTableHook } from "@/components/ui/data-table";
+
+const minimalFeatures = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(sortFns),
+});
+
+export const { useAppTable, createAppColumnHelper } = createDataTableHook({
+  features: minimalFeatures,
+});
+```
+
+> **Context compatibility note**: Tables created with a custom feature subset via `createDataTableHook` have a narrowed feature type and are meant to be rendered directly with `<Table.Root>` / `<Table.Header>` / `<Table.Body>` rather than passed into `<DataTableProvider>` (which expects the full `DataTableFeatures` bundle).
+
+### Custom Persistence & Export Adapters
+
+#### Custom Persistence Adapter (`StatePersistenceAdapter`)
+
+Pass any `StatePersistenceAdapter` (`read`, `write`, optional `subscribe`) to `persistence` to hydrate and persist versioned `TableViewState` snapshots (`schemaVersion: 1`) in URL search params, `localStorage`, `sessionStorage`, or a backend API:
+
+```tsx
+import type { StatePersistenceAdapter } from "@/components/ui/data-table";
+import {
+  serializeTableViewState,
+  deserializeTableViewState,
+} from "@/components/ui/data-table";
+
+const sessionPersistence: StatePersistenceAdapter = {
+  read: () => deserializeTableViewState(sessionStorage.getItem("users-table")),
+  write: (state) => {
+    sessionStorage.setItem("users-table", serializeTableViewState(state));
+  },
+};
+```
+
+#### Custom Excel Export Adapter (`ExcelExportAdapter`)
+
+`craftui-data-table-export` ships zero-dependency CSV and JSON exporters and accepts an optional `excelAdapter` to plug in `xlsx` or `exceljs` without adding weight to the registry bundle:
+
+```tsx
+import { DataTableExportMenu, type ExcelExportAdapter } from "@/components/ui/data-table-export";
+
+const excelAdapter: ExcelExportAdapter = {
+  exportToExcel: async ({ columns, rows, filename }) => {
+    // Delegate to xlsx or exceljs in your application bundle
+  },
+};
+
+<DataTableExportMenu filename="users" excelAdapter={excelAdapter} />
+```
+
+## API Reference
+
+#### DataTable
+
+<PropsTable
+  data={[
+    {
+      prop: "data",
+      type: "ReadonlyArray<TData>",
+      default: "required",
+      description: "Array of row records rendered by the table.",
+    },
+    {
+      prop: "columns",
+      type: "DataTableColumnDef<TData>[]",
+      default: "required",
+      description: "Column definitions created via createDataTableColumnHelper() or plain ColumnDef objects.",
+    },
+    {
+      prop: "mode",
+      type: '"client" | "server"',
+      default: '"client"',
+      description: "Controls whether sorting, filtering, and pagination execute locally or emit manual server queries.",
+    },
+    {
+      prop: "rowCount",
+      type: "number",
+      default: "undefined",
+      description: "Total server row count used to compute page count in server mode.",
+    },
+    {
+      prop: "pageCount",
+      type: "number",
+      default: "undefined",
+      description: "Explicit total page count override in server mode.",
+    },
+    {
+      prop: "facets",
+      type: "Record<string, DataTableFacetOption[]>",
+      default: "undefined",
+      description: "Server-supplied faceted filter options and counts keyed by column ID.",
+    },
+    {
+      prop: "enableSorting",
+      type: "boolean | SortingFeatureConfig",
+      default: "true",
+      description: "Enables column sorting. Accepts { multiSort, maxMultiSortColCount, enableSortingRemoval }.",
+    },
+    {
+      prop: "enablePagination",
+      type: "boolean | PaginationFeatureConfig",
+      default: "true",
+      description: "Enables pagination. Accepts { pageSize, pageSizeOptions, showPageNumbers, showFirstLast }.",
+    },
+    {
+      prop: "enableGlobalSearch",
+      type: "boolean | GlobalSearchFeatureConfig",
+      default: "true",
+      description: "Enables toolbar global search. Accepts { placeholder, debounceMs, fuzzyMatcher }.",
+    },
+    {
+      prop: "enableFiltering",
+      type: "boolean | FilteringFeatureConfig",
+      default: "true",
+      description: "Enables column filters for columns defining meta.filterVariant. Accepts { debounceMs, presets }.",
+    },
+    {
+      prop: "enableColumnVisibility",
+      type: "boolean | ColumnVisibilityFeatureConfig",
+      default: "true",
+      description: "Enables column visibility toggling. Accepts { defaultHidden }.",
+    },
+    {
+      prop: "enableColumnResizing",
+      type: "boolean | ColumnResizingFeatureConfig",
+      default: "true",
+      description: "Enables 60fps CSS-variable column resizing. Accepts { mode: 'onChange' | 'onEnd' }.",
+    },
+    {
+      prop: "enableColumnPinning",
+      type: "boolean | ColumnPinningFeatureConfig",
+      default: "true",
+      description: "Enables left/right sticky column pinning. Accepts { defaultLeft, defaultRight }.",
+    },
+    {
+      prop: "enableColumnOrdering",
+      type: "boolean | ColumnOrderingFeatureConfig",
+      default: "true",
+      description: "Enables column order state and reordering.",
+    },
+    {
+      prop: "enableRowSelection",
+      type: "boolean | RowSelectionFeatureConfig<TData>",
+      default: "false",
+      description: "Injects the selection column and floating bulk actions bar. Accepts { mode: 'single' | 'multi', enableSelectAll, getRowId }.",
+    },
+    {
+      prop: "enableRowExpansion",
+      type: "boolean | RowExpansionFeatureConfig<TData>",
+      default: "false",
+      description: "Injects the expand chevron column for sub-components or nested sub-rows. Accepts { getSubRows, expandAllByDefault }.",
+    },
+    {
+      prop: "enableGrouping",
+      type: "boolean | GroupingFeatureConfig",
+      default: "false",
+      description: "Enables row grouping and footer aggregations. Accepts { defaultGrouped }.",
+    },
+    {
+      prop: "enableRowPinning",
+      type: "boolean | RowPinningFeatureConfig",
+      default: "false",
+      description: "Enables pinning rows to the top or bottom of the table. Accepts { keepPinnedRows }.",
+    },
+    {
+      prop: "state",
+      type: "Partial<DataTableState>",
+      default: "undefined",
+      description: "Partially controlled table state. Omitted slices remain managed internally.",
+    },
+    {
+      prop: "initialState",
+      type: "Partial<DataTableState>",
+      default: "undefined",
+      description: "Initial seed values for uncontrolled state slices.",
+    },
+    {
+      prop: "onQueryChange",
+      type: "(query: DataTableQueryState, meta: { trigger: QueryChangeTrigger }) => void",
+      default: "undefined",
+      description: "Normalized, coalesced query notification callback for server-side integrations.",
+    },
+    {
+      prop: "onStateChange",
+      type: "(state: DataTableState) => void",
+      default: "undefined",
+      description: "Unified callback invoked whenever any table state slice changes.",
+    },
+    {
+      prop: "persistence",
+      type: "StatePersistenceAdapter",
+      default: "undefined",
+      description: "Adapter for reading and writing versioned TableViewState snapshots.",
+    },
+    {
+      prop: "loading",
+      type: "boolean",
+      default: "false",
+      description: "Renders the skeleton loading state when true.",
+    },
+    {
+      prop: "error",
+      type: "Error | null",
+      default: "null",
+      description: "Renders the error state alert when an Error instance is provided.",
+    },
+    {
+      prop: "onRetry",
+      type: "() => void",
+      default: "undefined",
+      description: "Retry callback rendered inside the default error state.",
+    },
+    {
+      prop: "onRowClick",
+      type: "(row, event) => void",
+      default: "undefined",
+      description: "Row click handler guarded against interactive descendants (buttons, links, inputs, checkboxes, and [data-row-click-ignore]).",
+    },
+    {
+      prop: "slots",
+      type: "DataTableSlots<TData>",
+      default: "undefined",
+      description: "Extension slots for toolbar nodes, sub-components, bulk actions, row actions, and row context menus.",
+    },
+    {
+      prop: "components",
+      type: "DataTableComponentOverrides<TData>",
+      default: "undefined",
+      description: "Structural component overrides for body, header, row, loadingState, emptyState, and errorState.",
+    },
+    {
+      prop: "tableOptions",
+      type: "Partial<TableOptions<DataTableFeatures, TData>>",
+      default: "undefined",
+      description: "Typed pass-through escape hatch for any underlying TanStack Table v9 option.",
+    },
+    {
+      prop: "children",
+      type: "React.ReactNode",
+      default: "undefined",
+      description: "When provided, switches DataTable from Auto Mode into Inline Compound Composition Mode.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes applied to the outer DataTable wrapper.",
+    },
+  ]}
+/>
+
+#### DataTableColumnMeta
+
+<PropsTable
+  data={[
+    {
+      prop: "label",
+      type: "string",
+      default: "undefined",
+      description: "Human-readable column label used in filter pills, builders, view manager, and exports.",
+    },
+    {
+      prop: "icon",
+      type: "React.ComponentType<{ className?: string }>",
+      default: "undefined",
+      description: "Optional icon displayed beside the column label in headers and filter controls.",
+    },
+    {
+      prop: "align",
+      type: '"left" | "center" | "right"',
+      default: '"left"',
+      description: "Text and flex alignment for header and body cells.",
+    },
+    {
+      prop: "filterVariant",
+      type: '"text" | "number" | "range" | "date" | "dateRange" | "boolean" | "select" | "multiSelect"',
+      default: "undefined",
+      description: "Activates filtering for this column and selects the appropriate filter UI and default operators.",
+    },
+    {
+      prop: "placeholder",
+      type: "string",
+      default: "undefined",
+      description: "Placeholder text shown inside text, number, or select filter inputs.",
+    },
+    {
+      prop: "unit",
+      type: "string",
+      default: "undefined",
+      description: "Optional unit suffix (e.g. 'USD', 'ms', '%') displayed in range and numeric filter controls.",
+    },
+    {
+      prop: "options",
+      type: "DataTableFacetOption[]",
+      default: "undefined",
+      description: "Static or server-supplied facet options ({ label, value, icon, count }) for select/multiSelect filters.",
+    },
+    {
+      prop: "range",
+      type: "[number, number]",
+      default: "undefined",
+      description: "Explicit [min, max] bounds for range slider filters (auto-derived locally when omitted).",
+    },
+    {
+      prop: "operators",
+      type: "FilterOperator[]",
+      default: "undefined",
+      description: "Overrides the default list of allowed operators for this column's filterVariant.",
+    },
+    {
+      prop: "aggregation",
+      type: '"count" | "sum" | "avg" | "min" | "max" | ((rows: TData[]) => React.ReactNode)',
+      default: "undefined",
+      description: "Computes and displays a column summary value in grouped rows and table footers.",
+    },
+    {
+      prop: "editable",
+      type: "boolean",
+      default: "false",
+      description: "Marks the column as inline-editable for craftui-data-table-editable.",
+    },
+    {
+      prop: "exportable",
+      type: "boolean",
+      default: "true",
+      description: "Includes or excludes the column from CSV/JSON/Excel exports. Set false for action/select columns.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes applied to body cells in this column.",
+    },
+    {
+      prop: "headerClassName",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes applied to the header cell in this column.",
+    },
+  ]}
+/>
+
+#### DataTableSlots
+
+<PropsTable
+  data={[
+    {
+      prop: "toolbarStart",
+      type: "React.ReactNode",
+      default: "undefined",
+      description: "Custom content rendered at the start of the auto-generated toolbar.",
+    },
+    {
+      prop: "toolbarEnd",
+      type: "React.ReactNode",
+      default: "undefined",
+      description: "Custom content rendered at the end of the toolbar (ideal for FilterBuilder, SortBuilder, ViewManager, ExportMenu).",
+    },
+    {
+      prop: "renderSubComponent",
+      type: "(props: { row: Row<DataTableFeatures, TData> }) => React.ReactNode",
+      default: "undefined",
+      description: "Renders an expandable detail panel beneath an expanded row.",
+    },
+    {
+      prop: "renderBulkActions",
+      type: "(props: { selectedRows: Row<DataTableFeatures, TData>[]; clearSelection: () => void }) => React.ReactNode",
+      default: "undefined",
+      description: "Renders action buttons inside the floating bulk actions bar when rows are selected.",
+    },
+    {
+      prop: "renderRowActions",
+      type: "(props: { row: Row<DataTableFeatures, TData> }) => React.ReactNode",
+      default: "undefined",
+      description: "Injects a right-pinned actions column rendering per-row menus or buttons.",
+    },
+    {
+      prop: "renderRowContextMenu",
+      type: "(props: { row: Row<DataTableFeatures, TData> }) => React.ReactNode",
+      default: "undefined",
+      description: "Wraps each body row in a right-click context menu using baseui-context-menu.",
+    },
+  ]}
+/>
+
+#### DataTableComponentOverrides
+
+<PropsTable
+  data={[
+    {
+      prop: "body",
+      type: "React.ComponentType<DataTableBodyProps<TData>>",
+      default: "undefined",
+      description: "Replaces the default table body renderer (e.g., createVirtualDataTableBody or createDraggableDataTableBody).",
+    },
+    {
+      prop: "header",
+      type: "React.ComponentType<DataTableHeaderProps<TData>>",
+      default: "undefined",
+      description: "Replaces the default table header renderer (e.g., DataTableDraggableHeader).",
+    },
+    {
+      prop: "row",
+      type: "React.ComponentType<DataTableRowProps<TData>>",
+      default: "undefined",
+      description: "Replaces the default table row renderer.",
+    },
+    {
+      prop: "loadingState",
+      type: "React.ComponentType",
+      default: "DataTableLoadingState",
+      description: "Replaces the default skeleton loading state.",
+    },
+    {
+      prop: "emptyState",
+      type: "React.ComponentType",
+      default: "DataTableEmptyState",
+      description: "Replaces the default empty state view.",
+    },
+    {
+      prop: "errorState",
+      type: "React.ComponentType<{ error: Error; onRetry?: () => void }>",
+      default: "DataTableErrorState",
+      description: "Replaces the default error alert view.",
+    },
+  ]}
+/>
+
+## Troubleshooting
+
+- **Table resets scroll or re-renders excessively**: Ensure `columns` and `data` have stable references. Define `columns` at module scope or wrap them in `React.useMemo`, and avoid passing inline `data={items.filter(...)}` without memoization.
+- **Sorting, filtering, or pagination appears frozen**: If you pass a slice inside `state={{ sorting }}`, you must also pass its updater (`onSortingChange={setSorting}` or `onStateChange`). For uncontrolled defaults, use `initialState` instead of `state`.
+- **Facet counts only show the current page in server mode**: In `mode="server"`, the table only sees the current page of rows. Pass total facet options and counts from your API via the `facets` prop (`Record<string, DataTableFacetOption[]>`).
+- **Clicking a custom interactive element inside a cell triggers `onRowClick`**: Native buttons, links, inputs, checkboxes, and `DataTable.RowActions` are ignored automatically. For custom clickable `<div>` or `<span>` widgets inside a cell, add the `data-row-click-ignore=""` attribute.
+- **Hydration mismatch with persisted views or `localStorage`**: Avoid reading `window.localStorage` synchronously during SSR render. Use a `StatePersistenceAdapter` that guards `typeof window === "undefined"` inside `read()` and hydrates cleanly on the client.
+
+## Complete Production Example
+
+Here is a complete kitchen-sink workspace combining global search, faceted filtering, nested Filter Builder, multi-column Sort Builder, View Manager with saved views, grouping & footer aggregations, row selection with bulk actions, row expansion, and CSV/JSON export:
+
+<ComponentCodePreview name="craftui-data-table-particle-kitchen-sink" />

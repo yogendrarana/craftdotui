@@ -1,0 +1,33 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table-view-manager",
+	"type": "registry:component",
+	"description": "Right-side View Manager sheet add-on for craftui-data-table with saved views, density toggle, column visibility/pinning/width reset, JSON import/export, and optional persistence adapters.",
+	"dependencies": ["lucide-react", "cn"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-sheet",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/baseui-button",
+		"@craftdotui/baseui-input",
+		"@craftdotui/baseui-separator",
+		"@craftdotui/baseui-switch"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table-view-manager/types.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table-view-manager/types.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table-view-manager/persistence-adapters.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table-view-manager/persistence-adapters.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table-view-manager/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-view-manager/index.tsx"
+		}
+	]
+}
