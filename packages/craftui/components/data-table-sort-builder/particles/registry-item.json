@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-sort-builder",
+	"type": "registry:component",
+	"description": "DataTable with multi-column drag-to-reorder Sort Builder in the toolbar.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-data-table-sort-builder",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table-sort-builder/particles/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-sort-builder.tsx"
+		}
+	]
+}

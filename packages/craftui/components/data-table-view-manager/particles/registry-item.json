@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-view-manager",
+	"type": "registry:component",
+	"description": "DataTable with right-side View Manager sheet for saved views, row density, and column visibility/pinning.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-data-table-view-manager",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table-view-manager/particles/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-view-manager.tsx"
+		}
+	]
+}

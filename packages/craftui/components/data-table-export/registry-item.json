@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table-export",
+	"type": "registry:component",
+	"description": "Zero-dependency CSV and JSON export add-on for craftui-data-table with a pluggable Excel adapter interface.",
+	"dependencies": ["lucide-react", "cn"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/baseui-button",
+		"@craftdotui/baseui-menu"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table-export/exporters.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table-export/exporters.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table-export/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-export/index.tsx"
+		}
+	]
+}

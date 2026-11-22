@@ -1,0 +1,303 @@
+"use client";
+
+import type * as React from "react";
+import {
+	ArrowDownIcon,
+	ArrowUpIcon,
+	ChevronsUpDownIcon,
+	EllipsisVerticalIcon,
+	EyeOffIcon,
+	PinIcon,
+	PinOffIcon,
+	RotateCcwIcon,
+} from "lucide-react";
+import type { Column, Header, RowData } from "@tanstack/react-table";
+import { cn } from "cn";
+import { Button } from "@craftdotui/baseui/components/button";
+import { Menu } from "@craftdotui/baseui/components/menu";
+import { useOptionalDataTableContext } from "./context";
+import type { DataTableFeatures, DataTableInstance } from "./types";
+
+/* -------------------------------------------------------------------------- */
+/* DataTableColumnHeader                                                      */
+/* -------------------------------------------------------------------------- */
+
+export interface DataTableColumnHeaderProps<
+	TData extends RowData = RowData,
+	TValue = unknown,
+> extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+	column: Column<DataTableFeatures, TData, TValue>;
+	/** Optional TanStack Header instance (enables rendering the resize handle inside custom headers). */
+	header?: Header<DataTableFeatures, TData, TValue>;
+	/** Optional explicit table instance; defaults to `useDataTableContext()`. */
+	table?: DataTableInstance<TData>;
+	/** Custom header label; defaults to `column.columnDef.meta.label` or string header/id. */
+	title?: React.ReactNode;
+	/** Whether to render the column action menu (sort, pin, hide). Defaults to `true`. */
+	enableMenu?: boolean;
+	/** Whether to render the resize handle when `header` is provided. Defaults to `true`. */
+	enableResizing?: boolean;
+}
+
+export function DataTableColumnHeader<
+	TData extends RowData = RowData,
+	TValue = unknown,
+>({
+	column,
+	header,
+	table: explicitTable,
+	title,
+	enableMenu = true,
+	enableResizing = true,
+	className,
+	...props
+}: DataTableColumnHeaderProps<TData, TValue>) {
+	const contextTable = useOptionalDataTableContext<TData>();
+	const resolvedTable = explicitTable ?? contextTable;
+
+	const meta = column.columnDef.meta;
+	const Icon = meta?.icon;
+	const resolvedTitle =
+		title ??
+		meta?.label ??
+		(typeof column.columnDef.header === "string"
+			? column.columnDef.header
+			: column.id);
+
+	const canSort =
+		column.getCanSort() && (resolvedTable?.config.sorting.enabled ?? true);
+	const canPin =
+		column.getCanPin() &&
+		(resolvedTable?.config.columnPinning.enabled ?? true);
+	const canHide =
+		column.getCanHide() &&
+		(resolvedTable?.config.columnVisibility.enabled ?? true);
+
+	const isSorted = column.getIsSorted();
+	const isPinned = column.getIsPinned();
+	const hasMenu = enableMenu && (canSort || canPin || canHide);
+
+	const alignClass =
+		meta?.align === "right"
+			? "justify-end"
+			: meta?.align === "center"
+				? "justify-center"
+				: "justify-start";
+
+	const showResizeHandle =
+		Boolean(header) &&
+		enableResizing &&
+		column.getCanResize() &&
+		(resolvedTable?.config.columnResizing.enabled ?? true);
+
+	const sortIndicator = canSort ? (
+		isSorted === "asc" ? (
+			<ArrowUpIcon
+				aria-hidden="true"
+				className="size-3.5 shrink-0 text-foreground"
+			/>
+		) : isSorted === "desc" ? (
+			<ArrowDownIcon
+				aria-hidden="true"
+				className="size-3.5 shrink-0 text-foreground"
+			/>
+		) : (
+			<ChevronsUpDownIcon
+				aria-hidden="true"
+				className="size-3.5 shrink-0 text-muted-foreground/70"
+			/>
+		)
+	) : (
+		<EllipsisVerticalIcon
+			aria-hidden="true"
+			className="size-3.5 shrink-0 text-muted-foreground/70"
+		/>
+	);
+
+	return (
+		<div
+			data-slot="data-table-column-header"
+			data-sort={isSorted || "none"}
+			data-pinned={isPinned || undefined}
+			className={cn(
+				"relative flex items-center gap-1.5",
+				alignClass,
+				className,
+			)}
+			{...props}
+		>
+			{hasMenu ? (
+				<Menu.Root>
+					<Menu.Trigger
+						render={
+							<Button
+								variant="ghost"
+								size="sm"
+								className="-ml-2 h-8 px-2 font-medium text-foreground data-popup-open:bg-muted"
+							/>
+						}
+					>
+						{Icon && (
+							<Icon
+								aria-hidden="true"
+								className="size-3.5 shrink-0 text-muted-foreground"
+							/>
+						)}
+						<span className="truncate">{resolvedTitle}</span>
+						{sortIndicator}
+					</Menu.Trigger>
+					<Menu.Content
+						className="w-40"
+						positionerProps={{ align: "start" }}
+					>
+						{canSort && (
+							<>
+								<Menu.Item
+									onClick={() => column.toggleSorting(false)}
+								>
+									<ArrowUpIcon
+										aria-hidden="true"
+										className="size-3.5 text-muted-foreground"
+									/>
+									<span>Asc</span>
+								</Menu.Item>
+								<Menu.Item
+									onClick={() => column.toggleSorting(true)}
+								>
+									<ArrowDownIcon
+										aria-hidden="true"
+										className="size-3.5 text-muted-foreground"
+									/>
+									<span>Desc</span>
+								</Menu.Item>
+								{isSorted && (
+									<Menu.Item
+										onClick={() => column.clearSorting()}
+									>
+										<RotateCcwIcon
+											aria-hidden="true"
+											className="size-3.5 text-muted-foreground"
+										/>
+										<span>Clear sort</span>
+									</Menu.Item>
+								)}
+							</>
+						)}
+
+						{canSort && (canPin || canHide) && <Menu.Separator />}
+
+						{canPin && (
+							<>
+								{isPinned !== "start" && (
+									<Menu.Item
+										onClick={() => column.pin("start")}
+									>
+										<PinIcon
+											aria-hidden="true"
+											className="size-3.5 text-muted-foreground"
+										/>
+										<span>Pin left</span>
+									</Menu.Item>
+								)}
+								{isPinned !== "end" && (
+									<Menu.Item
+										onClick={() => column.pin("end")}
+									>
+										<PinIcon
+											aria-hidden="true"
+											className="size-3.5 text-muted-foreground"
+										/>
+										<span>Pin right</span>
+									</Menu.Item>
+								)}
+								{isPinned && (
+									<Menu.Item
+										onClick={() => column.pin(false)}
+									>
+										<PinOffIcon
+											aria-hidden="true"
+											className="size-3.5 text-muted-foreground"
+										/>
+										<span>Unpin</span>
+									</Menu.Item>
+								)}
+							</>
+						)}
+
+						{canPin && canHide && <Menu.Separator />}
+
+						{canHide && (
+							<Menu.Item
+								onClick={() => column.toggleVisibility(false)}
+							>
+								<EyeOffIcon
+									aria-hidden="true"
+									className="size-3.5 text-muted-foreground"
+								/>
+								<span>Hide column</span>
+							</Menu.Item>
+						)}
+					</Menu.Content>
+				</Menu.Root>
+			) : (
+				<div className="flex items-center gap-1.5">
+					{Icon && (
+						<Icon
+							aria-hidden="true"
+							className="size-3.5 shrink-0 text-muted-foreground"
+						/>
+					)}
+					<span className="truncate">{resolvedTitle}</span>
+				</div>
+			)}
+
+			{showResizeHandle && header && (
+				<div
+					role="separator"
+					tabIndex={0}
+					aria-orientation="vertical"
+					aria-valuenow={Math.round(header.getSize())}
+					aria-label={`Resize ${typeof resolvedTitle === "string" ? resolvedTitle : column.id} column`}
+					data-slot="data-table-column-resizer"
+					data-resizing={column.getIsResizing() ? "" : undefined}
+					data-row-click-ignore=""
+					onDoubleClick={() => column.resetSize()}
+					onKeyDown={(event) => {
+						if (
+							event.key === "ArrowLeft" ||
+							event.key === "ArrowRight"
+						) {
+							event.preventDefault();
+							const delta = event.key === "ArrowRight" ? 10 : -10;
+							const min = column.columnDef.minSize ?? 40;
+							const max =
+								column.columnDef.maxSize ??
+								Number.MAX_SAFE_INTEGER;
+							const nextSize = Math.min(
+								max,
+								Math.max(min, header.getSize() + delta),
+							);
+							resolvedTable?.setColumnSizing((prev) => ({
+								...prev,
+								[column.id]: nextSize,
+							}));
+						} else if (
+							event.key === "Home" ||
+							event.key === "Enter"
+						) {
+							event.preventDefault();
+							column.resetSize();
+						}
+					}}
+					onMouseDown={header.getResizeHandler()}
+					onTouchStart={header.getResizeHandler()}
+					className={cn(
+						"absolute top-0 -right-2 h-full w-1.5 cursor-col-resize select-none touch-none focus-visible:outline-none",
+						"after:absolute after:inset-y-1 after:right-0.5 after:w-0.5 after:rounded-full after:bg-transparent after:transition-colors",
+						"hover:after:bg-border focus-visible:after:bg-primary data-resizing:after:bg-primary",
+					)}
+				/>
+			)}
+		</div>
+	);
+}

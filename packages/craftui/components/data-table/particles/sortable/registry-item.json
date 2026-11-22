@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-sortable",
+	"type": "registry:component",
+	"description": "DataTable with column header menus for sorting, pinning, hiding, and drag-to-resize columns.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/sortable/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-sortable.tsx"
+		}
+	]
+}
