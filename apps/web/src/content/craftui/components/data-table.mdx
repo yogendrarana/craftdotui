@@ -726,13 +726,18 @@ import {
   tableFeatures,
   rowSortingFeature,
   createSortedRowModel,
-  sortFns,
+  sortFn_alphanumeric,
+  sortFn_datetime,
 } from "@tanstack/react-table";
 import { createDataTableHook } from "@/components/ui/data-table";
 
 const minimalFeatures = tableFeatures({
   rowSortingFeature,
-  sortedRowModel: createSortedRowModel(sortFns),
+  sortedRowModel: createSortedRowModel(),
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    datetime: sortFn_datetime,
+  },
 });
 
 export const { useAppTable, createAppColumnHelper } = createDataTableHook({
