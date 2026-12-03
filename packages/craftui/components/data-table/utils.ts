@@ -118,6 +118,55 @@ export function getColumnPinningStyles<TData extends RowData, TValue = unknown>(
 }
 
 /**
+ * Returns Tailwind classes for pinned column cells (opaque background matching
+ * row hover/selection/pinned-row state + inner edge divider on the boundary column).
+ */
+export function getColumnPinningClasses<
+	TData extends RowData,
+	TValue = unknown,
+>(
+	column: Column<DataTableFeatures, TData, TValue>,
+	variant: "header" | "cell" | "footer" = "cell",
+): string {
+	const isPinned = column.getIsPinned();
+	if (!isPinned) {
+		return "";
+	}
+
+	const isLastStart = isPinned === "start" && column.getIsLastColumn("start");
+	const isFirstEnd = isPinned === "end" && column.getIsFirstColumn("end");
+
+	const edgeShadow = isLastStart
+		? "shadow-[inset_-1px_0_0_0_var(--color-border),4px_0_8px_-4px_rgb(0_0_0/0.08)]"
+		: isFirstEnd
+			? "shadow-[inset_1px_0_0_0_var(--color-border),-4px_0_8px_-4px_rgb(0_0_0/0.08)]"
+			: "";
+
+	if (variant === "header") {
+		return ["bg-background", edgeShadow].filter(Boolean).join(" ");
+	}
+
+	if (variant === "footer") {
+		return [
+			"bg-[color-mix(in_oklab,var(--color-muted)_50%,var(--color-background))]",
+			edgeShadow,
+		]
+			.filter(Boolean)
+			.join(" ");
+	}
+
+	return [
+		"bg-background transition-colors",
+		"group-data-[pinned]/row:bg-[color-mix(in_oklab,var(--color-muted)_35%,var(--color-background))]",
+		"group-hover/row:bg-[color-mix(in_oklab,var(--color-muted)_50%,var(--color-background))]",
+		"group-data-[state=selected]/row:bg-muted",
+		edgeShadow,
+	]
+		.filter(Boolean)
+		.join(" ");
+}
+
+/**
  * Shallow equality check for selector memoization in `useDataTableSelector`.
  */
 export function shallowEqual<T>(a: T, b: T): boolean {

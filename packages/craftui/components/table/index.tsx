@@ -51,7 +51,10 @@ export interface TableHeaderProps extends useRender.ComponentProps<"thead"> {}
 function TableHeader({ className, render, ...props }: TableHeaderProps) {
 	const defaultProps = {
 		"data-slot": "table-header",
-		className: cn("[&_tr]:border-b [&_tr]:border-border", className),
+		className: cn(
+			"[&_tr]:border-b [&_tr]:border-border [&_tr]:hover:bg-transparent",
+			className,
+		),
 	};
 
 	return useRender({

@@ -27,6 +27,7 @@ import { Button } from "@craftdotui/baseui/components/button";
 import { Table } from "@craftdotui/craftui/components/table";
 import {
 	DataTableEmptyState,
+	getColumnPinningClasses,
 	getColumnPinningStyles,
 	isInteractiveElement,
 	type DataTableBodyProps,
@@ -229,11 +230,12 @@ function SortableBodyRow<TData extends RowData>({
 					table.config.rowSelection.enabled ? isSelected : undefined
 				}
 				className={cn(
+					"group/row",
 					onRowClick && "cursor-pointer",
 					pinnedPosition === "top" &&
-						"sticky top-0 z-10 bg-background shadow-[0_1px_0_0_var(--color-border)]",
+						"sticky top-0 z-10 bg-[color-mix(in_oklab,var(--color-muted)_35%,var(--color-background))] shadow-[0_1px_0_0_var(--color-border)]",
 					pinnedPosition === "bottom" &&
-						"sticky bottom-0 z-10 bg-background shadow-[0_-1px_0_0_var(--color-border)]",
+						"sticky bottom-0 z-10 bg-[color-mix(in_oklab,var(--color-muted)_35%,var(--color-background))] shadow-[0_-1px_0_0_var(--color-border)]",
 					isGroupedRow && "bg-muted/30 font-medium",
 					isDragging &&
 						"relative z-20 bg-background opacity-85 ring-2 ring-primary/40 shadow-md",
@@ -262,10 +264,14 @@ function SortableBodyRow<TData extends RowData>({
 							style={{
 								...pinningStyles,
 								width: `var(--col-${cell.column.id}-size)`,
+								minWidth: `var(--col-${cell.column.id}-size)`,
+								maxWidth: isPinned
+									? `var(--col-${cell.column.id}-size)`
+									: undefined,
 							}}
 							className={cn(
 								getAlignClass(meta?.align),
-								isPinned && "bg-background",
+								getColumnPinningClasses(cell.column, "cell"),
 								meta?.className,
 							)}
 						>

@@ -21,6 +21,7 @@ import type {
 	DataTableSlots,
 } from "./types";
 import {
+	getColumnPinningClasses,
 	getColumnPinningStyles,
 	getColumnSizingVars,
 	isInteractiveElement,
@@ -162,11 +163,12 @@ export function DataTableContent<TData extends RowData = RowData>({
 					table.config.rowSelection.enabled ? isSelected : undefined
 				}
 				className={cn(
+					"group/row",
 					onRowClick && "cursor-pointer",
 					pinnedPosition === "top" &&
-						"sticky top-0 z-10 bg-background shadow-[0_1px_0_0_var(--color-border)]",
+						"sticky top-0 z-10 bg-[color-mix(in_oklab,var(--color-muted)_35%,var(--color-background))] shadow-[0_1px_0_0_var(--color-border)]",
 					pinnedPosition === "bottom" &&
-						"sticky bottom-0 z-10 bg-background shadow-[0_-1px_0_0_var(--color-border)]",
+						"sticky bottom-0 z-10 bg-[color-mix(in_oklab,var(--color-muted)_35%,var(--color-background))] shadow-[0_-1px_0_0_var(--color-border)]",
 					isGroupedRow && "bg-muted/30 font-medium",
 				)}
 				onClick={
@@ -197,10 +199,14 @@ export function DataTableContent<TData extends RowData = RowData>({
 							style={{
 								...pinningStyles,
 								width: `var(--col-${cell.column.id}-size)`,
+								minWidth: `var(--col-${cell.column.id}-size)`,
+								maxWidth: isPinned
+									? `var(--col-${cell.column.id}-size)`
+									: undefined,
 							}}
 							className={cn(
 								getAlignClass(meta?.align),
-								isPinned && "bg-background",
+								getColumnPinningClasses(cell.column, "cell"),
 								meta?.className,
 							)}
 						>
@@ -338,11 +344,18 @@ export function DataTableContent<TData extends RowData = RowData>({
 											style={{
 												...pinningStyles,
 												width: `var(--header-${header.id}-size)`,
+												minWidth: `var(--header-${header.id}-size)`,
+												maxWidth: isPinned
+													? `var(--header-${header.id}-size)`
+													: undefined,
 											}}
 											className={cn(
 												"relative",
 												getAlignClass(meta?.align),
-												isPinned && "bg-background",
+												getColumnPinningClasses(
+													header.column,
+													"header",
+												),
 												meta?.headerClassName,
 											)}
 										>
@@ -516,10 +529,17 @@ export function DataTableContent<TData extends RowData = RowData>({
 											style={{
 												...pinningStyles,
 												width: `var(--col-${header.column.id}-size)`,
+												minWidth: `var(--col-${header.column.id}-size)`,
+												maxWidth: isPinned
+													? `var(--col-${header.column.id}-size)`
+													: undefined,
 											}}
 											className={cn(
 												getAlignClass(meta?.align),
-												isPinned && "bg-muted/50",
+												getColumnPinningClasses(
+													header.column,
+													"footer",
+												),
 											)}
 										>
 											{header.isPlaceholder ? null : hasCustomFooter ? (
