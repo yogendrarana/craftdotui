@@ -1,7 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
+import {
+	ChevronDownIcon,
+	ChevronRightIcon,
+	GripVerticalIcon,
+} from "lucide-react";
 import type { Row, RowData } from "@tanstack/react-table";
 import { cn } from "cn";
 import { Button } from "@craftdotui/baseui/components/button";
@@ -436,12 +440,19 @@ export function DataTableContent<TData extends RowData = RowData>({
 													}}
 													onMouseDown={header.getResizeHandler()}
 													onTouchStart={header.getResizeHandler()}
-													className={cn(
-														"absolute top-0 right-0 h-full w-1.5 cursor-col-resize select-none touch-none focus-visible:outline-none",
-														"after:absolute after:inset-y-1 after:right-0.5 after:w-0.5 after:rounded-full after:bg-transparent after:transition-colors",
-														"hover:after:bg-border focus-visible:after:bg-primary data-resizing:after:bg-primary",
-													)}
-												/>
+													className="group/resizer absolute top-0 right-0 z-20 flex h-full w-3 translate-x-1/2 cursor-col-resize items-center justify-center select-none touch-none focus-visible:outline-none"
+												>
+													<span
+														aria-hidden="true"
+														className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-border opacity-0 transition-opacity group-hover/resizer:opacity-100 group-focus-visible/resizer:bg-ring group-focus-visible/resizer:opacity-100 group-data-resizing/resizer:bg-ring group-data-resizing/resizer:opacity-100"
+													/>
+													<span
+														aria-hidden="true"
+														className="relative z-10 flex h-5 w-3.5 items-center justify-center rounded-sm border border-border bg-background text-muted-foreground opacity-0 shadow-xs transition-opacity group-hover/resizer:text-foreground group-hover/resizer:opacity-100 group-focus-visible/resizer:border-ring group-focus-visible/resizer:text-foreground group-focus-visible/resizer:opacity-100 group-data-resizing/resizer:border-ring group-data-resizing/resizer:text-foreground group-data-resizing/resizer:opacity-100"
+													>
+														<GripVerticalIcon className="size-2.5" />
+													</span>
+												</div>
 											)}
 										</Table.Head>
 									);
