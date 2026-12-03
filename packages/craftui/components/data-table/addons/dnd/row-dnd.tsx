@@ -233,9 +233,9 @@ function SortableBodyRow<TData extends RowData>({
 					"group/row",
 					onRowClick && "cursor-pointer",
 					pinnedPosition === "top" &&
-						"sticky top-0 z-10 bg-[color-mix(in_oklab,var(--color-muted)_35%,var(--color-background))] shadow-[0_1px_0_0_var(--color-border)]",
+						"sticky top-0 z-10 bg-background [&>td]:relative [&>td]:before:pointer-events-none [&>td]:before:absolute [&>td]:before:inset-x-0 [&>td]:before:top-full [&>td]:before:z-10 [&>td]:before:h-2 [&>td]:before:bg-linear-to-b [&>td]:before:from-black/6 [&>td]:before:to-transparent dark:[&>td]:before:from-black/22",
 					pinnedPosition === "bottom" &&
-						"sticky bottom-0 z-10 bg-[color-mix(in_oklab,var(--color-muted)_35%,var(--color-background))] shadow-[0_-1px_0_0_var(--color-border)]",
+						"sticky bottom-0 z-10 bg-background shadow-[0_-1px_0_0_var(--color-border)] [&>td]:relative [&>td]:before:pointer-events-none [&>td]:before:absolute [&>td]:before:inset-x-0 [&>td]:before:bottom-full [&>td]:before:z-10 [&>td]:before:h-2 [&>td]:before:bg-linear-to-t [&>td]:before:from-black/6 [&>td]:before:to-transparent dark:[&>td]:before:from-black/22",
 					isGroupedRow && "bg-muted/30 font-medium",
 					isDragging &&
 						"relative z-20 bg-background opacity-85 ring-2 ring-primary/40 shadow-md",

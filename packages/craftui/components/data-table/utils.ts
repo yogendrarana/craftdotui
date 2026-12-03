@@ -137,9 +137,9 @@ export function getColumnPinningClasses<
 	const isFirstEnd = isPinned === "end" && column.getIsFirstColumn("end");
 
 	const edgeShadow = isLastStart
-		? "shadow-[inset_-1px_0_0_0_var(--color-border),4px_0_8px_-4px_rgb(0_0_0/0.08)]"
+		? "shadow-[inset_-1px_0_0_0_var(--color-border)] after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-1.5 after:bg-gradient-to-r after:from-black/5 after:to-transparent dark:after:from-black/20"
 		: isFirstEnd
-			? "shadow-[inset_1px_0_0_0_var(--color-border),-4px_0_8px_-4px_rgb(0_0_0/0.08)]"
+			? "shadow-[inset_1px_0_0_0_var(--color-border)] after:pointer-events-none after:absolute after:inset-y-0 after:right-full after:w-1.5 after:bg-gradient-to-l after:from-black/5 after:to-transparent dark:after:from-black/20"
 			: "";
 
 	if (variant === "header") {

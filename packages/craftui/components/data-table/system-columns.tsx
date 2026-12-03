@@ -215,7 +215,35 @@ export function injectSystemColumns<TData extends RowData>(
 				align: "center",
 				exportable: false,
 			},
-			header: () => null,
+			header: ({ table }) => {
+				if (!table.getCanSomeRowsExpand()) return null;
+				const isAllExpanded = table.getIsAllRowsExpanded();
+				return (
+					<div
+						className="flex items-center justify-center"
+						data-row-click-ignore=""
+					>
+						<Button
+							variant="ghost"
+							size="icon-xs"
+							data-slot="data-table-expand-all-toggle"
+							aria-label={
+								isAllExpanded
+									? "Collapse all rows"
+									: "Expand all rows"
+							}
+							aria-expanded={isAllExpanded}
+							onClick={() => table.toggleAllRowsExpanded()}
+						>
+							{isAllExpanded ? (
+								<ChevronDownIcon className="size-4" />
+							) : (
+								<ChevronRightIcon className="size-4" />
+							)}
+						</Button>
+					</div>
+				);
+			},
 			cell: ({ row }) => {
 				const canExpand = row.getCanExpand();
 				const isExpanded = row.getIsExpanded();
