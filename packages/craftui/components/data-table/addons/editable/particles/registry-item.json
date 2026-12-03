@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-editable",
+	"type": "registry:component",
+	"description": "DataTable with inline editable cells, validation, optimistic async updates, rollback on failure, custom select editor, and read-only column support.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-data-table-editable",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/addons/editable/particles/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-editable.tsx"
+		}
+	]
+}

@@ -30,21 +30,21 @@ import {
 	createCellInteractiveColumnHelper,
 	DataTableCellGrid,
 	useCellInteractiveTable,
-} from "@craftdotui/craftui/components/data-table-cells";
+} from "@craftdotui/craftui/components/data-table/addons/cells";
 import {
 	createDraggableDataTableBody,
 	createRowDragColumn,
 	DataTableDraggableHeader,
-} from "@craftdotui/craftui/components/data-table-dnd";
-import { DataTableEditableCell } from "@craftdotui/craftui/components/data-table-editable";
-import { DataTableExportMenu } from "@craftdotui/craftui/components/data-table-export";
-import { DataTableFilterBuilder } from "@craftdotui/craftui/components/data-table-filter-builder";
-import { DataTableSortBuilder } from "@craftdotui/craftui/components/data-table-sort-builder";
+} from "@craftdotui/craftui/components/data-table/addons/dnd";
+import { DataTableEditableCell } from "@craftdotui/craftui/components/data-table/addons/editable";
+import { DataTableExportMenu } from "@craftdotui/craftui/components/data-table/addons/export";
+import { DataTableFilterBuilder } from "@craftdotui/craftui/components/data-table/addons/filter-builder";
+import { DataTableSortBuilder } from "@craftdotui/craftui/components/data-table/addons/sort-builder";
 import {
 	DataTableViewManager,
 	type SavedTableView,
-} from "@craftdotui/craftui/components/data-table-view-manager";
-import { createVirtualDataTableBody } from "@craftdotui/craftui/components/data-table-virtual";
+} from "@craftdotui/craftui/components/data-table/addons/view-manager";
+import { createVirtualDataTableBody } from "@craftdotui/craftui/components/data-table/addons/virtual";
 
 /* -------------------------------------------------------------------------- */
 /* Workspace Table Data & Types                                               */
