@@ -55,6 +55,7 @@ export {
 	isInteractiveElement,
 	getColumnSizingVars,
 	getColumnPinningStyles,
+	getColumnPinningClasses,
 	shallowEqual,
 } from "./utils";
 

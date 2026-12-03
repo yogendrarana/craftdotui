@@ -9,6 +9,7 @@ import {
 	DataTableErrorState,
 	DataTableLoadingState,
 	computeColumnAggregation,
+	getColumnPinningClasses,
 	getColumnPinningStyles,
 	getColumnSizingVars,
 	isInteractiveElement,
@@ -347,6 +348,7 @@ export function DataTableVirtualBody<TData extends RowData = RowData>({
 							transform: `translateY(${virtualRow.start}px)`,
 						}}
 						className={cn(
+							"group/row",
 							onRowClick && "cursor-pointer",
 							isGroupedRow && "bg-muted/30 font-medium",
 						)}
@@ -393,7 +395,10 @@ export function DataTableVirtualBody<TData extends RowData = RowData>({
 									}}
 									className={cn(
 										getAlignClass(meta?.align),
-										isPinned && "bg-background",
+										getColumnPinningClasses(
+											cell.column,
+											"cell",
+										),
 										meta?.className,
 									)}
 								>
@@ -673,7 +678,10 @@ export function DataTableVirtualContent<TData extends RowData = RowData>({
 												className={cn(
 													"relative",
 													getAlignClass(meta?.align),
-													isPinned && "bg-background",
+													getColumnPinningClasses(
+														header.column,
+														"header",
+													),
 													meta?.headerClassName,
 												)}
 											>
@@ -837,7 +845,10 @@ export function DataTableVirtualContent<TData extends RowData = RowData>({
 												}}
 												className={cn(
 													getAlignClass(meta?.align),
-													isPinned && "bg-muted/50",
+													getColumnPinningClasses(
+														header.column,
+														"footer",
+													),
 												)}
 											>
 												{header.isPlaceholder ? null : hasCustomFooter ? (

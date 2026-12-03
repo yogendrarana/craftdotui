@@ -26,6 +26,7 @@ import { Button } from "@craftdotui/baseui/components/button";
 import { Table } from "@craftdotui/craftui/components/table";
 import {
 	SYSTEM_COLUMN_IDS,
+	getColumnPinningClasses,
 	getColumnPinningStyles,
 	type DataTableFeatures,
 	type DataTableHeaderProps,
@@ -127,6 +128,8 @@ function DraggableTableHead<TData extends RowData>({
 	const style: React.CSSProperties = {
 		...pinningStyles,
 		width: `var(--header-${header.id}-size)`,
+		minWidth: `var(--header-${header.id}-size)`,
+		maxWidth: isPinned ? `var(--header-${header.id}-size)` : undefined,
 		transform: isDraggable ? CSS.Translate.toString(transform) : undefined,
 		transition: isDraggable ? transition : undefined,
 	};
@@ -144,7 +147,7 @@ function DraggableTableHead<TData extends RowData>({
 			className={cn(
 				"relative",
 				getAlignClass(meta?.align),
-				isPinned && "bg-background",
+				getColumnPinningClasses(header.column, "header"),
 				isDragging &&
 					"z-20 bg-background opacity-85 ring-2 ring-primary/40 shadow-sm",
 				meta?.headerClassName,
