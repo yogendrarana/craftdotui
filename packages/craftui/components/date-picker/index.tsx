@@ -39,27 +39,28 @@ export interface DatePickerProps {
 	children?: React.ReactNode;
 }
 
-function DatePickerRoot({
-	value: controlledValue,
-	defaultValue,
-	onValueChange,
-	placeholder = "Pick a date",
-	formatStr = "PPP",
-	closeOnSelect = true,
-	disabled = false,
-	align = "start",
-	className,
-	contentClassName,
-	buttonProps,
-	calendarProps,
-	children,
-}: DatePickerProps): React.ReactElement {
+function DatePickerRoot(props: DatePickerProps): React.ReactElement {
+	const {
+		value: controlledValue,
+		defaultValue,
+		onValueChange,
+		placeholder = "Pick a date",
+		formatStr = "PPP",
+		closeOnSelect = true,
+		disabled = false,
+		align = "start",
+		className,
+		contentClassName,
+		buttonProps,
+		calendarProps,
+		children,
+	} = props;
 	const [open, setOpen] = React.useState(false);
 	const [uncontrolledValue, setUncontrolledValue] = React.useState<
 		Date | undefined
 	>(defaultValue);
 
-	const isControlled = controlledValue !== undefined;
+	const isControlled = "value" in props;
 	const selectedDate = isControlled ? controlledValue : uncontrolledValue;
 
 	const handleSelect = (date: Date | undefined) => {
@@ -140,27 +141,28 @@ export interface DateRangePickerProps {
 	children?: React.ReactNode;
 }
 
-function DateRangePicker({
-	value: controlledValue,
-	defaultValue,
-	onValueChange,
-	placeholder = "Pick a date range",
-	formatStr = "LLL dd, y",
-	numberOfMonths = 2,
-	disabled = false,
-	align = "start",
-	className,
-	contentClassName,
-	buttonProps,
-	calendarProps,
-	children,
-}: DateRangePickerProps): React.ReactElement {
+function DateRangePicker(props: DateRangePickerProps): React.ReactElement {
+	const {
+		value: controlledValue,
+		defaultValue,
+		onValueChange,
+		placeholder = "Pick a date range",
+		formatStr = "LLL dd, y",
+		numberOfMonths = 2,
+		disabled = false,
+		align = "start",
+		className,
+		contentClassName,
+		buttonProps,
+		calendarProps,
+		children,
+	} = props;
 	const [open, setOpen] = React.useState(false);
 	const [uncontrolledValue, setUncontrolledValue] = React.useState<
 		DateRange | undefined
 	>(defaultValue);
 
-	const isControlled = controlledValue !== undefined;
+	const isControlled = "value" in props;
 	const selectedRange = isControlled ? controlledValue : uncontrolledValue;
 
 	const handleSelect = (range: DateRange | undefined) => {

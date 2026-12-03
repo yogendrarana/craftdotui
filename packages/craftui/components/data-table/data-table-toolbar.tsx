@@ -5,7 +5,7 @@ import type { RowData } from "@tanstack/react-table";
 import { cn } from "cn";
 import { useOptionalDataTableContext } from "./context";
 import { DataTableGlobalSearch } from "./data-table-global-search";
-import { DataTableSimpleFilters } from "./data-table-simple-filters";
+import { DataTablePlainFilters } from "./data-table-plain-filters";
 import type {
 	DataTableColumnMeta,
 	DataTableInstance,
@@ -26,7 +26,7 @@ export interface DataTableToolbarProps<TData extends RowData = RowData> {
 /**
  * Composable toolbar container. When `children` are provided, renders them
  * directly; otherwise auto-composes `slots.toolbarStart`, `DataTableGlobalSearch`,
- * `DataTableSimpleFilters`, and `slots.toolbarEnd` based on table config.
+ * `DataTablePlainFilters`, and `slots.toolbarEnd` based on table config.
  */
 export function DataTableToolbar<TData extends RowData = RowData>({
 	table: explicitTable,
@@ -64,7 +64,7 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 			| undefined;
 		return Boolean(meta?.filterVariant) && col.getCanFilter();
 	});
-	const showSimpleFilters =
+	const showPlainFilters =
 		table.config.filtering.enabled &&
 		(hasFilterableColumns ||
 			table.config.filtering.presets.length > 0 ||
@@ -74,7 +74,7 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 		Boolean(slots?.toolbarStart) ||
 		Boolean(slots?.toolbarEnd) ||
 		showGlobalSearch ||
-		showSimpleFilters;
+		showPlainFilters;
 
 	if (!hasAnyContent) {
 		return null;
@@ -91,7 +91,7 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 			<div className="flex flex-wrap items-center gap-2">
 				{slots?.toolbarStart}
 				{showGlobalSearch && <DataTableGlobalSearch table={table} />}
-				{showSimpleFilters && <DataTableSimpleFilters table={table} />}
+				{showPlainFilters && <DataTablePlainFilters table={table} />}
 			</div>
 			{slots?.toolbarEnd && (
 				<div className="flex flex-wrap items-center gap-2">

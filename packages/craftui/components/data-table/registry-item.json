@@ -99,9 +99,9 @@
 			"target": "components/ui/data-table/data-table-global-search.tsx"
 		},
 		{
-			"path": "packages/craftui/components/data-table/data-table-simple-filters.tsx",
+			"path": "packages/craftui/components/data-table/data-table-plain-filters.tsx",
 			"type": "registry:component",
-			"target": "components/ui/data-table/data-table-simple-filters.tsx"
+			"target": "components/ui/data-table/data-table-plain-filters.tsx"
 		},
 		{
 			"path": "packages/craftui/components/data-table/data-table-toolbar.tsx",

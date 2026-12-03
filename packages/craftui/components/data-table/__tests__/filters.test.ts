@@ -508,7 +508,7 @@ describe("DataTable Phase 2 Toolbar & Client Filtering SSR", () => {
 
 		expect(html).toContain('data-slot="data-table-toolbar"');
 		expect(html).toContain('data-slot="data-table-global-search"');
-		expect(html).toContain('data-slot="data-table-simple-filters"');
+		expect(html).toContain('data-slot="data-table-plain-filters"');
 		expect(html).toContain("+2 advanced");
 		// TASK-1 (done) and TASK-3 (hours=3) match; TASK-2 (in-progress, hours=6) is filtered out
 		expect(html).toContain("Implement unified filter engine");

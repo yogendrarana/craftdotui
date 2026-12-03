@@ -11,7 +11,7 @@ import { DataTableGlobalSearch } from "./data-table-global-search";
 import { DataTableGroupingControl } from "./data-table-grouping";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableRowActions } from "./data-table-row-actions";
-import { DataTableSimpleFilters } from "./data-table-simple-filters";
+import { DataTablePlainFilters } from "./data-table-plain-filters";
 import {
 	DataTableEmptyState,
 	DataTableErrorState,
@@ -165,7 +165,7 @@ export const DataTable = Object.assign(DataTableRoot, {
 	Provider: DataTableProvider,
 	Toolbar: DataTableToolbar,
 	GlobalSearch: DataTableGlobalSearch,
-	SimpleFilters: DataTableSimpleFilters,
+	PlainFilters: DataTablePlainFilters,
 	Content: DataTableContent,
 	ColumnHeader: DataTableColumnHeader,
 	Pagination: DataTablePagination,

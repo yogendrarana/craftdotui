@@ -2,13 +2,9 @@
 
 import * as React from "react";
 import type { Column, RowData } from "@tanstack/react-table";
-import { PlusCircleIcon, RotateCcwIcon, XIcon } from "lucide-react";
+import { CheckIcon, PlusCircleIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@craftdotui/baseui/components/button";
-import {
-	CheckboxIndicator,
-	CheckboxRoot,
-} from "@craftdotui/baseui/components/checkbox";
 import { Input } from "@craftdotui/baseui/components/input";
 import {
 	PopoverContent,
@@ -144,7 +140,6 @@ function FacetedSelectFilter<TData extends RowData>({
 		| undefined;
 	const label = getColumnLabel(column);
 	const variant = meta?.filterVariant === "select" ? "select" : "multiSelect";
-	const [search, setSearch] = React.useState("");
 
 	const selectedValues = React.useMemo<string[]>(() => {
 		if (!rule || rule.value === undefined || rule.value === null) return [];
@@ -159,11 +154,6 @@ function FacetedSelectFilter<TData extends RowData>({
 	);
 
 	const options = resolveFacetOptions(table, column, selectedValues);
-	const filteredOptions = React.useMemo(() => {
-		const q = search.trim().toLowerCase();
-		if (!q) return options;
-		return options.filter((opt) => opt.label.toLowerCase().includes(q));
-	}, [options, search]);
 
 	const toggleValue = (value: string) => {
 		const next = new Set(selectedSet);
@@ -197,7 +187,10 @@ function FacetedSelectFilter<TData extends RowData>({
 						type="button"
 						variant="outline"
 						size="sm"
-						className="h-8 border-dashed gap-1.5"
+						className={cn(
+							"gap-1.5",
+							selectedValues.length === 0 && "border-dashed",
+						)}
 					/>
 				}
 			>
@@ -207,11 +200,15 @@ function FacetedSelectFilter<TData extends RowData>({
 					<>
 						<Separator
 							orientation="vertical"
-							className="mx-0.5 h-4"
+							className="h-3.5 data-[orientation=vertical]:mx-0.5"
 						/>
 						<div className="flex items-center gap-1">
 							{selectedValues.length > 2 ? (
-								<Badge variant="secondary" size="sm">
+								<Badge
+									variant="secondary"
+									size="sm"
+									className="border-border"
+								>
 									{selectedValues.length} selected
 								</Badge>
 							) : (
@@ -224,6 +221,7 @@ function FacetedSelectFilter<TData extends RowData>({
 											key={val}
 											variant="secondary"
 											size="sm"
+											className="border-border"
 										>
 											{opt?.label ?? val}
 										</Badge>
@@ -238,77 +236,56 @@ function FacetedSelectFilter<TData extends RowData>({
 			<PopoverContent
 				hasArrow={false}
 				positionerProps={{ align: "start", sideOffset: 6 }}
-				className="w-56 p-2 space-y-2"
+				className="w-48 p-0"
 			>
-				{options.length > 5 && (
-					<Input
-						size="xs"
-						value={search}
-						onChange={(e) => setSearch(e.target.value)}
-						placeholder={`Filter ${label.toLowerCase()}...`}
-					/>
-				)}
-
-				<div className="max-h-56 overflow-y-auto space-y-0.5">
-					{filteredOptions.length === 0 ? (
+				<div className="max-h-56 space-y-0.5 overflow-y-auto p-1.5">
+					{options.length === 0 ? (
 						<p className="py-4 text-center text-xs text-muted-foreground">
 							No options found.
 						</p>
 					) : (
-						filteredOptions.map((option) => {
+						options.map((option) => {
 							const isSelected = selectedSet.has(option.value);
 							const Icon = option.icon;
-							const optionId = `facet-${column.id}-${option.value}`;
 							return (
-								<div
+								<button
 									key={option.value}
-									className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-accent hover:text-accent-foreground"
+									type="button"
+									aria-pressed={isSelected}
+									onClick={() => toggleValue(option.value)}
+									className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors hover:bg-muted"
 								>
-									<CheckboxRoot
-										id={optionId}
-										checked={isSelected}
-										onCheckedChange={() =>
-											toggleValue(option.value)
-										}
-									>
-										<CheckboxIndicator />
-									</CheckboxRoot>
-									<label
-										htmlFor={optionId}
-										className="flex flex-1 cursor-pointer items-center gap-2 truncate"
-									>
-										{Icon && (
-											<Icon className="size-3.5 shrink-0 text-muted-foreground" />
-										)}
-										<span className="flex-1 truncate">
-											{option.label}
+									{Icon && (
+										<Icon className="size-3.5 shrink-0 text-muted-foreground" />
+									)}
+									<span className="flex-1 truncate text-left">
+										{option.label}
+									</span>
+									{isSelected ? (
+										<CheckIcon className="size-3.5 shrink-0 text-foreground" />
+									) : option.count !== undefined ? (
+										<span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+											{option.count}
 										</span>
-										{option.count !== undefined && (
-											<span className="font-mono text-[11px] text-muted-foreground">
-												{option.count}
-											</span>
-										)}
-									</label>
-								</div>
+									) : null}
+								</button>
 							);
 						})
 					)}
 				</div>
 
-				{selectedValues.length > 0 && (
-					<>
-						<Separator />
-						<Button
-							type="button"
-							variant="ghost"
-							size="xs"
-							onClick={() => onUpsert(null)}
-							className="w-full justify-center text-xs"
-						>
-							Clear filter
-						</Button>
-					</>
-				)}
+				<div className="border-t border-border p-1.5">
+					<Button
+						type="button"
+						variant="ghost"
+						size="xs"
+						disabled={selectedValues.length === 0}
+						onClick={() => onUpsert(null)}
+						className="w-full justify-start px-2 text-xs"
+					>
+						Clear filters
+					</Button>
+				</div>
 			</PopoverContent>
 		</PopoverRoot>
 	);
@@ -367,7 +344,10 @@ function TextOrNumberFilter<TData extends RowData>({
 						type="button"
 						variant="outline"
 						size="sm"
-						className="h-8 border-dashed gap-1.5"
+						className={cn(
+							"gap-1.5",
+							externalValue === "" && "border-dashed",
+						)}
 					/>
 				}
 			>
@@ -377,9 +357,13 @@ function TextOrNumberFilter<TData extends RowData>({
 					<>
 						<Separator
 							orientation="vertical"
-							className="mx-0.5 h-4"
+							className="h-3.5 data-[orientation=vertical]:mx-0.5"
 						/>
-						<Badge variant="secondary" size="sm">
+						<Badge
+							variant="secondary"
+							size="sm"
+							className="border-border"
+						>
 							{externalValue}
 							{meta?.unit ? ` ${meta.unit}` : ""}
 						</Badge>
@@ -390,32 +374,36 @@ function TextOrNumberFilter<TData extends RowData>({
 			<PopoverContent
 				hasArrow={false}
 				positionerProps={{ align: "start", sideOffset: 6 }}
-				className="w-56 p-2.5 space-y-2"
+				className="w-56 p-2.5"
 			>
-				<div className="flex items-center justify-between text-xs font-medium">
-					<span>{label}</span>
-					{draft !== "" && (
-						<button
-							type="button"
-							onClick={() => {
-								setDraft("");
-								onUpsert(null);
-							}}
-							className="text-muted-foreground hover:text-foreground"
-						>
-							Clear
-						</button>
-					)}
+				<div className="space-y-2">
+					<div className="flex items-center justify-between text-xs font-medium">
+						<span>{label}</span>
+						{draft !== "" && (
+							<button
+								type="button"
+								onClick={() => {
+									setDraft("");
+									onUpsert(null);
+								}}
+								className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+							>
+								Clear
+							</button>
+						)}
+					</div>
+					<Input
+						type={variant === "number" ? "number" : "text"}
+						size="sm"
+						value={draft}
+						onChange={handleChange}
+						className="placeholder:text-xs"
+						placeholder={
+							meta?.placeholder ??
+							`Filter ${label.toLowerCase()}...`
+						}
+					/>
 				</div>
-				<Input
-					type={variant === "number" ? "number" : "text"}
-					size="sm"
-					value={draft}
-					onChange={handleChange}
-					placeholder={
-						meta?.placeholder ?? `Filter ${label.toLowerCase()}...`
-					}
-				/>
 			</PopoverContent>
 		</PopoverRoot>
 	);
@@ -488,7 +476,10 @@ function RangeSliderFilter<TData extends RowData>({
 						type="button"
 						variant="outline"
 						size="sm"
-						className="h-8 border-dashed gap-1.5"
+						className={cn(
+							"gap-1.5",
+							!activeRange && "border-dashed",
+						)}
 					/>
 				}
 			>
@@ -498,9 +489,13 @@ function RangeSliderFilter<TData extends RowData>({
 					<>
 						<Separator
 							orientation="vertical"
-							className="mx-0.5 h-4"
+							className="h-3.5 data-[orientation=vertical]:mx-0.5"
 						/>
-						<Badge variant="secondary" size="sm">
+						<Badge
+							variant="secondary"
+							size="sm"
+							className="border-border"
+						>
 							{activeRange[0]}–{activeRange[1]}
 							{meta?.unit ? ` ${meta.unit}` : ""}
 						</Badge>
@@ -511,86 +506,91 @@ function RangeSliderFilter<TData extends RowData>({
 			<PopoverContent
 				hasArrow={false}
 				positionerProps={{ align: "start", sideOffset: 6 }}
-				className="w-64 p-3 space-y-3"
+				className="w-64 p-3"
 			>
-				<div className="flex items-center justify-between text-xs font-medium">
-					<span>{label}</span>
-					{activeRange && (
-						<button
-							type="button"
-							onClick={() => onUpsert(null)}
-							className="text-muted-foreground hover:text-foreground"
-						>
-							Clear
-						</button>
-					)}
-				</div>
+				<div className="space-y-3">
+					<div className="flex items-center justify-between text-xs font-medium">
+						<span>{label}</span>
+						{activeRange && (
+							<button
+								type="button"
+								onClick={() => onUpsert(null)}
+								className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+							>
+								Clear
+							</button>
+						)}
+					</div>
 
-				<div className="flex items-center gap-2">
-					<Input
-						type="number"
-						size="xs"
-						value={sliderValue[0]}
+					<div className="flex items-center gap-2">
+						<Input
+							type="number"
+							size="xs"
+							value={sliderValue[0]}
+							min={minBound}
+							max={sliderValue[1]}
+							aria-label={`${label} minimum`}
+							className="tabular-nums"
+							onChange={(e) => {
+								const val = Number(e.target.value);
+								if (Number.isFinite(val)) {
+									commitRange([
+										Math.max(
+											minBound,
+											Math.min(val, sliderValue[1]),
+										),
+										sliderValue[1],
+									]);
+								}
+							}}
+						/>
+						<span className="text-xs text-muted-foreground">–</span>
+						<Input
+							type="number"
+							size="xs"
+							value={sliderValue[1]}
+							min={sliderValue[0]}
+							max={maxBound}
+							aria-label={`${label} maximum`}
+							className="tabular-nums"
+							onChange={(e) => {
+								const val = Number(e.target.value);
+								if (Number.isFinite(val)) {
+									commitRange([
+										sliderValue[0],
+										Math.min(
+											maxBound,
+											Math.max(val, sliderValue[0]),
+										),
+									]);
+								}
+							}}
+						/>
+					</div>
+
+					<SliderRoot
 						min={minBound}
-						max={sliderValue[1]}
-						aria-label={`${label} minimum`}
-						onChange={(e) => {
-							const val = Number(e.target.value);
-							if (Number.isFinite(val)) {
-								commitRange([
-									Math.max(
-										minBound,
-										Math.min(val, sliderValue[1]),
-									),
-									sliderValue[1],
-								]);
-							}
-						}}
-					/>
-					<span className="text-xs text-muted-foreground">–</span>
-					<Input
-						type="number"
-						size="xs"
-						value={sliderValue[1]}
-						min={sliderValue[0]}
 						max={maxBound}
-						aria-label={`${label} maximum`}
-						onChange={(e) => {
-							const val = Number(e.target.value);
-							if (Number.isFinite(val)) {
+						value={sliderValue}
+						className="px-2 pt-2 pb-1"
+						onValueChange={(val) => {
+							if (Array.isArray(val) && val.length >= 2) {
 								commitRange([
-									sliderValue[0],
-									Math.min(
-										maxBound,
-										Math.max(val, sliderValue[0]),
-									),
+									val[0] ?? minBound,
+									val[1] ?? maxBound,
 								]);
 							}
 						}}
-					/>
+					>
+						<SliderControl>
+							<SliderTrack>
+								<SliderIndicator />
+								<SliderThumb index={0} />
+								<SliderThumb index={1} />
+							</SliderTrack>
+						</SliderControl>
+					</SliderRoot>
 				</div>
-
-				<SliderRoot
-					min={minBound}
-					max={maxBound}
-					value={sliderValue}
-					onValueChange={(val) => {
-						if (Array.isArray(val) && val.length >= 2) {
-							commitRange([
-								val[0] ?? minBound,
-								val[1] ?? maxBound,
-							]);
-						}
-					}}
-				>
-					<SliderControl>
-						<SliderTrack>
-							<SliderIndicator />
-							<SliderThumb index={0} />
-							<SliderThumb index={1} />
-						</SliderTrack>
-					</SliderControl>
-				</SliderRoot>
 			</PopoverContent>
 		</PopoverRoot>
 	);
@@ -621,7 +621,10 @@ function BooleanFilter<TData extends RowData>({
 						type="button"
 						variant="outline"
 						size="sm"
-						className="h-8 border-dashed gap-1.5"
+						className={cn(
+							"gap-1.5",
+							currentValue === undefined && "border-dashed",
+						)}
 					/>
 				}
 			>
@@ -631,9 +634,13 @@ function BooleanFilter<TData extends RowData>({
 					<>
 						<Separator
 							orientation="vertical"
-							className="mx-0.5 h-4"
+							className="h-3.5 data-[orientation=vertical]:mx-0.5"
 						/>
-						<Badge variant="secondary" size="sm">
+						<Badge
+							variant="secondary"
+							size="sm"
+							className="border-border"
+						>
 							{currentValue ? "Yes" : "No"}
 						</Badge>
 					</>
@@ -643,41 +650,45 @@ function BooleanFilter<TData extends RowData>({
 			<PopoverContent
 				hasArrow={false}
 				positionerProps={{ align: "start", sideOffset: 6 }}
-				className="w-40 p-1.5 space-y-1"
+				className="w-40 p-1.5"
 			>
-				{(
-					[
-						{ label: "All", value: undefined },
-						{ label: "Yes", value: true },
-						{ label: "No", value: false },
-					] as const
-				).map((option) => (
-					<Button
-						key={option.label}
-						type="button"
-						variant={
-							currentValue === option.value
-								? "secondary"
-								: "ghost"
-						}
-						size="xs"
-						className="w-full justify-start"
-						onClick={() => {
-							if (option.value === undefined) {
-								onUpsert(null);
-							} else {
-								onUpsert({
-									columnId: column.id,
-									operator: "eq",
-									value: option.value,
-									variant: "boolean",
-								});
-							}
-						}}
-					>
-						{option.label}
-					</Button>
-				))}
+				<div className="space-y-1">
+					{(
+						[
+							{ label: "All", value: undefined },
+							{ label: "Yes", value: true },
+							{ label: "No", value: false },
+						] as const
+					).map((option) => {
+						const isSelected = currentValue === option.value;
+						return (
+							<Button
+								key={option.label}
+								type="button"
+								variant={isSelected ? "secondary" : "ghost"}
+								size="xs"
+								className={cn(
+									"w-full justify-start",
+									isSelected && "border-border",
+								)}
+								onClick={() => {
+									if (option.value === undefined) {
+										onUpsert(null);
+									} else {
+										onUpsert({
+											columnId: column.id,
+											operator: "eq",
+											value: option.value,
+											variant: "boolean",
+										});
+									}
+								}}
+							>
+								{option.label}
+							</Button>
+						);
+					})}
+				</div>
 			</PopoverContent>
 		</PopoverRoot>
 	);
@@ -719,7 +730,10 @@ function DateFilter<TData extends RowData>({
 				<DateRangePicker
 					value={parsedRange}
 					placeholder={label}
-					className="h-8 w-auto border-dashed px-2.5 text-xs"
+					className={cn(
+						"w-auto gap-1.5 px-3 text-foreground",
+						!parsedRange && "border-dashed",
+					)}
 					buttonProps={{ size: "sm" }}
 					onValueChange={(range) => {
 						if (!range?.from && !range?.to) {
@@ -769,7 +783,10 @@ function DateFilter<TData extends RowData>({
 				}
 				placeholder={label}
 				formatStr="MMM d, yyyy"
-				className="h-8 w-auto border-dashed px-2.5 text-xs"
+				className={cn(
+					"w-auto gap-1.5 px-3 text-foreground",
+					!parsedDate && "border-dashed",
+				)}
 				buttonProps={{ size: "sm" }}
 				onValueChange={(date) => {
 					if (!date) {
@@ -800,10 +817,10 @@ function DateFilter<TData extends RowData>({
 }
 
 /* -------------------------------------------------------------------------- */
-/* DataTableSimpleFilters                                                     */
+/* DataTablePlainFilters                                                      */
 /* -------------------------------------------------------------------------- */
 
-export interface DataTableSimpleFiltersProps<TData extends RowData = RowData> {
+export interface DataTablePlainFiltersProps<TData extends RowData = RowData> {
 	table?: DataTableInstance<TData>;
 	presets?: FilterPreset[];
 	showReset?: boolean;
@@ -817,19 +834,19 @@ export interface DataTableSimpleFiltersProps<TData extends RowData = RowData> {
  * filter pills for columns declaring `meta.filterVariant`, a non-destructive
  * `+N advanced` badge when complex rules exist, and a Reset action.
  */
-export function DataTableSimpleFilters<TData extends RowData = RowData>({
+export function DataTablePlainFilters<TData extends RowData = RowData>({
 	table: explicitTable,
 	presets: explicitPresets,
 	showReset = true,
 	onAdvancedIndicatorClick,
 	className,
-}: DataTableSimpleFiltersProps<TData>) {
+}: DataTablePlainFiltersProps<TData>) {
 	const contextTable = useOptionalDataTableContext<TData>();
 	const table = explicitTable ?? contextTable;
 
 	if (!table) {
 		throw new Error(
-			"DataTableSimpleFilters must be used within a <DataTableProvider> or given an explicit `table` prop.",
+			"DataTablePlainFilters must be used within a <DataTableProvider> or given an explicit `table` prop.",
 		);
 	}
 
@@ -871,7 +888,7 @@ export function DataTableSimpleFilters<TData extends RowData = RowData>({
 
 	return (
 		<div
-			data-slot="data-table-simple-filters"
+			data-slot="data-table-plain-filters"
 			className={cn("flex flex-wrap items-center gap-2", className)}
 		>
 			{presets.map((preset) => {
@@ -883,7 +900,7 @@ export function DataTableSimpleFilters<TData extends RowData = RowData>({
 						type="button"
 						variant={isActive ? "secondary" : "outline"}
 						size="sm"
-						className="h-8 gap-1.5"
+						className={cn(isActive && "border-border")}
 						onClick={() => {
 							if (isActive) {
 								table.resetFilters();
@@ -982,7 +999,7 @@ export function DataTableSimpleFilters<TData extends RowData = RowData>({
 					type="button"
 					variant="ghost"
 					size="sm"
-					className="h-8 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
+					className="gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
 					onClick={() => table.resetAll()}
 				>
 					<RotateCcwIcon className="size-3.5" />

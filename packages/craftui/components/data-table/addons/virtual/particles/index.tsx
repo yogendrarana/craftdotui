@@ -132,7 +132,7 @@ export function Particle() {
 			>
 				<DataTable.Toolbar>
 					<DataTable.GlobalSearch />
-					<DataTable.SimpleFilters />
+					<DataTable.PlainFilters />
 				</DataTable.Toolbar>
 				<DataTableVirtualContent
 					estimateRowHeight={44}

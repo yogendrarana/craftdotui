@@ -78,6 +78,7 @@ interface DraggableTableHeadProps<TData extends RowData> {
 	table: DataTableInstance<TData>;
 	resizingEnabled: boolean;
 	orderingEnabled: boolean;
+	isLastHeader?: boolean;
 }
 
 function DraggableTableHead<TData extends RowData>({
@@ -85,6 +86,7 @@ function DraggableTableHead<TData extends RowData>({
 	table,
 	resizingEnabled,
 	orderingEnabled,
+	isLastHeader,
 }: DraggableTableHeadProps<TData>) {
 	const isPinned = header.column.getIsPinned();
 	const isLeafHeader = header.subHeaders.length === 0;
@@ -226,7 +228,10 @@ function DraggableTableHead<TData extends RowData>({
 					}}
 					onMouseDown={header.getResizeHandler()}
 					onTouchStart={header.getResizeHandler()}
-					className="group/resizer absolute top-0 right-0 z-20 flex h-full w-3 translate-x-1/2 cursor-col-resize items-center justify-center select-none touch-none focus-visible:outline-none"
+					className={cn(
+						"group/resizer absolute top-0 right-0 z-20 flex h-full w-3 cursor-col-resize items-center justify-center select-none touch-none focus-visible:outline-none",
+						!isLastHeader && "translate-x-1/2",
+					)}
 				>
 					<span
 						aria-hidden="true"
@@ -330,15 +335,21 @@ export function DataTableDraggableHeader<TData extends RowData = RowData>({
 							strategy={horizontalListSortingStrategy}
 						>
 							<Table.Row>
-								{headerGroup.headers.map((header) => (
-									<DraggableTableHead
-										key={header.id}
-										header={header}
-										table={table}
-										resizingEnabled={resizingEnabled}
-										orderingEnabled={orderingEnabled}
-									/>
-								))}
+								{headerGroup.headers.map(
+									(header, headerIndex) => (
+										<DraggableTableHead
+											key={header.id}
+											header={header}
+											table={table}
+											resizingEnabled={resizingEnabled}
+											orderingEnabled={orderingEnabled}
+											isLastHeader={
+												headerIndex ===
+												headerGroup.headers.length - 1
+											}
+										/>
+									),
+								)}
 							</Table.Row>
 						</SortableContext>
 					);

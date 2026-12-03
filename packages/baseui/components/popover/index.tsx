@@ -174,7 +174,7 @@ function PopoverViewport({
 	return (
 		<PopoverPrimitive.Viewport
 			className={cn(
-				"relative h-full w-full overflow-clip",
+				"relative h-full w-full overflow-visible data-[activation-direction]:overflow-clip",
 				"will-change-[transform,opacity]",
 
 				/* shared animation contract */

@@ -84,16 +84,16 @@ const columnHelper = createDataTableColumnHelper<Invoice>();
 const columns = columnHelper.columns([
 	columnHelper.accessor("id", {
 		header: "Invoice",
-		size: 110,
+		size: 100,
 		cell: (info) => <span>{info.getValue()}</span>,
 	}),
 	columnHelper.accessor("customer", {
 		header: "Customer",
-		size: 180,
+		size: 100,
 	}),
 	columnHelper.accessor("status", {
 		header: "Status",
-		size: 120,
+		size: 100,
 		cell: (info) => {
 			const status = info.getValue();
 			return (
@@ -105,12 +105,12 @@ const columns = columnHelper.columns([
 	}),
 	columnHelper.accessor("method", {
 		header: "Method",
-		size: 150,
+		size: 100,
 		cell: (info) => <span>{info.getValue()}</span>,
 	}),
 	columnHelper.accessor("amount", {
 		header: "Amount",
-		size: 120,
+		size: 100,
 		meta: { align: "right" },
 		cell: (info) => (
 			<span>
