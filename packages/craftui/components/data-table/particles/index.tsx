@@ -85,11 +85,7 @@ const columns = columnHelper.columns([
 	columnHelper.accessor("id", {
 		header: "Invoice",
 		size: 110,
-		cell: (info) => (
-			<span className="font-mono text-xs font-medium">
-				{info.getValue()}
-			</span>
-		),
+		cell: (info) => <span>{info.getValue()}</span>,
 	}),
 	columnHelper.accessor("customer", {
 		header: "Customer",
@@ -110,16 +106,14 @@ const columns = columnHelper.columns([
 	columnHelper.accessor("method", {
 		header: "Method",
 		size: 150,
-		cell: (info) => (
-			<span className="text-muted-foreground">{info.getValue()}</span>
-		),
+		cell: (info) => <span>{info.getValue()}</span>,
 	}),
 	columnHelper.accessor("amount", {
 		header: "Amount",
 		size: 120,
 		meta: { align: "right" },
 		cell: (info) => (
-			<span className="font-mono">
+			<span>
 				$
 				{info
 					.getValue()
@@ -131,12 +125,10 @@ const columns = columnHelper.columns([
 
 export default function Particle() {
 	return (
-		<div className="w-full max-w-3xl">
-			<DataTable
-				data={invoices}
-				columns={columns}
-				enablePagination={{ pageSize: 5, pageSizeOptions: [5, 10, 20] }}
-			/>
-		</div>
+		<DataTable
+			data={invoices}
+			columns={columns}
+			enablePagination={{ pageSize: 5, pageSizeOptions: [5, 10, 20] }}
+		/>
 	);
 }

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-filter-builder",
+	"type": "registry:component",
+	"description": "DataTable composed with the optional DataTableFilterBuilder add-on in the toolbarEnd slot.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-data-table-filter-builder",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/addons/filter-builder/particles/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-filter-builder.tsx"
+		}
+	]
+}

@@ -7,13 +7,13 @@ import {
 	createCellInteractiveColumnHelper,
 	DataTableCellGrid,
 	useCellInteractiveTable,
-} from "@craftdotui/craftui/components/data-table-cells";
+} from "@craftdotui/craftui/components/data-table/addons/cells";
 import {
 	createDraggableDataTableBody,
 	createRowDragColumn,
 	DataTableDraggableHeader,
-} from "@craftdotui/craftui/components/data-table-dnd";
-import { DataTableVirtualContent } from "@craftdotui/craftui/components/data-table-virtual";
+} from "@craftdotui/craftui/components/data-table/addons/dnd";
+import { DataTableVirtualContent } from "@craftdotui/craftui/components/data-table/addons/virtual";
 import { DataTable } from "../data-table";
 import { DataTableColumnHeader } from "../data-table-column-header";
 import { createDataTableColumnHelper } from "../features";
@@ -355,7 +355,7 @@ describe("HTML table semantics — Core <DataTable />", () => {
 		expect(html).toMatch(
 			/<button[^>]*disabled=""[^>]*aria-label="Go to previous page"|<button[^>]*aria-label="Go to previous page"[^>]*disabled=""/,
 		);
-		expect(html).toContain('aria-label="Page 1"');
+		expect(html).toContain("Page 1 of 2");
 	});
 });
 

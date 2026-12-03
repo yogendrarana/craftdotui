@@ -3,6 +3,8 @@
 import type * as React from "react";
 import {
 	ArrowDownIcon,
+	ArrowLeftIcon,
+	ArrowRightIcon,
 	ArrowUpIcon,
 	ChevronsUpDownIcon,
 	EllipsisVerticalIcon,
@@ -16,7 +18,10 @@ import { cn } from "cn";
 import { Button } from "@craftdotui/baseui/components/button";
 import { Menu } from "@craftdotui/baseui/components/menu";
 import { useOptionalDataTableContext } from "./context";
+import { SYSTEM_COLUMN_IDS } from "./system-columns";
 import type { DataTableFeatures, DataTableInstance } from "./types";
+
+const SYSTEM_COLUMN_ID_SET = new Set<string>(Object.values(SYSTEM_COLUMN_IDS));
 
 /* -------------------------------------------------------------------------- */
 /* DataTableColumnHeader                                                      */
@@ -75,7 +80,52 @@ export function DataTableColumnHeader<
 
 	const isSorted = column.getIsSorted();
 	const isPinned = column.getIsPinned();
-	const hasMenu = enableMenu && (canSort || canPin || canHide);
+
+	const canReorder =
+		Boolean(resolvedTable) &&
+		(resolvedTable?.config.columnOrdering.enabled ?? true) &&
+		!isPinned &&
+		!SYSTEM_COLUMN_ID_SET.has(column.id);
+
+	const movableColumns = canReorder
+		? (resolvedTable
+				?.getVisibleLeafColumns()
+				.filter(
+					(col) =>
+						!col.getIsPinned() && !SYSTEM_COLUMN_ID_SET.has(col.id),
+				) ?? [])
+		: [];
+	const movableIndex = movableColumns.findIndex(
+		(col) => col.id === column.id,
+	);
+	const canMove =
+		canReorder && movableColumns.length > 1 && movableIndex !== -1;
+	const canMoveLeft = canMove && movableIndex > 0;
+	const canMoveRight = canMove && movableIndex < movableColumns.length - 1;
+
+	const moveColumn = (direction: -1 | 1) => {
+		if (!resolvedTable) return;
+		const neighbor = movableColumns[movableIndex + direction];
+		if (!neighbor) return;
+
+		resolvedTable.setColumnOrder((prev) => {
+			const allIds = resolvedTable
+				.getAllLeafColumns()
+				.map((col) => col.id);
+			const next = prev.length > 0 ? [...prev] : [...allIds];
+			for (const id of allIds) {
+				if (!next.includes(id)) next.push(id);
+			}
+			const fromIdx = next.indexOf(column.id);
+			const toIdx = next.indexOf(neighbor.id);
+			if (fromIdx === -1 || toIdx === -1) return prev;
+			next.splice(fromIdx, 1);
+			next.splice(toIdx, 0, column.id);
+			return next;
+		});
+	};
+
+	const hasMenu = enableMenu && (canSort || canMove || canPin || canHide);
 
 	const alignClass =
 		meta?.align === "right"
@@ -184,7 +234,9 @@ export function DataTableColumnHeader<
 							</>
 						)}
 
-						{canSort && (canPin || canHide) && <Menu.Separator />}
+						{canSort && (canPin || canMove || canHide) && (
+							<Menu.Separator />
+						)}
 
 						{canPin && (
 							<>
@@ -224,7 +276,34 @@ export function DataTableColumnHeader<
 							</>
 						)}
 
-						{canPin && canHide && <Menu.Separator />}
+						{canPin && (canMove || canHide) && <Menu.Separator />}
+
+						{canMove && (
+							<>
+								<Menu.Item
+									disabled={!canMoveLeft}
+									onClick={() => moveColumn(-1)}
+								>
+									<ArrowLeftIcon
+										aria-hidden="true"
+										className="size-3.5 text-muted-foreground"
+									/>
+									<span>Move left</span>
+								</Menu.Item>
+								<Menu.Item
+									disabled={!canMoveRight}
+									onClick={() => moveColumn(1)}
+								>
+									<ArrowRightIcon
+										aria-hidden="true"
+										className="size-3.5 text-muted-foreground"
+									/>
+									<span>Move right</span>
+								</Menu.Item>
+							</>
+						)}
+
+						{canMove && canHide && <Menu.Separator />}
 
 						{canHide && (
 							<Menu.Item

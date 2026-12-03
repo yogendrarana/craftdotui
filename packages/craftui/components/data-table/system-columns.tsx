@@ -34,6 +34,28 @@ export interface SystemColumnsConfig {
 	};
 }
 
+function resolveRowSelectionConfig<TData extends RowData>(
+	enableRowSelection?: FeatureProp<RowSelectionFeatureConfig<TData>>,
+): SystemColumnsConfig["rowSelection"] {
+	if (!enableRowSelection) {
+		return { enabled: false, mode: "multi", enableSelectAll: true };
+	}
+
+	if (enableRowSelection === true) {
+		return { enabled: true, mode: "multi", enableSelectAll: true };
+	}
+
+	if (enableRowSelection.mode === "single") {
+		return { enabled: true, mode: "single", enableSelectAll: false };
+	}
+
+	return {
+		enabled: true,
+		mode: "multi",
+		enableSelectAll: enableRowSelection.enableSelectAll ?? true,
+	};
+}
+
 /**
  * Resolves raw `enableRowSelection` and `enableRowExpansion` feature props into
  * the normalized config slice needed by `injectSystemColumns`.
@@ -42,31 +64,7 @@ export function resolveSystemColumnConfig<TData extends RowData = RowData>(
 	enableRowSelection?: FeatureProp<RowSelectionFeatureConfig<TData>>,
 	enableRowExpansion?: FeatureProp<RowExpansionFeatureConfig<TData>>,
 ): SystemColumnsConfig {
-	const rowSelection =
-		enableRowSelection === undefined || enableRowSelection === false
-			? {
-					enabled: false,
-					mode: "multi" as const,
-					enableSelectAll: true,
-				}
-			: enableRowSelection === true
-				? {
-						enabled: true,
-						mode: "multi" as const,
-						enableSelectAll: true,
-					}
-				: enableRowSelection.mode === "single"
-					? {
-							enabled: true,
-							mode: "single" as const,
-							enableSelectAll: false,
-						}
-					: {
-							enabled: true,
-							mode: "multi" as const,
-							enableSelectAll:
-								enableRowSelection.enableSelectAll ?? true,
-						};
+	const rowSelection = resolveRowSelectionConfig(enableRowSelection);
 
 	const rowExpansion = normalizeFeatureConfig(enableRowExpansion, false, {
 		getSubRows: undefined as

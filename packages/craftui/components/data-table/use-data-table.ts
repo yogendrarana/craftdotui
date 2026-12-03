@@ -234,31 +234,32 @@ export function useDataTable<TData extends RowData>(
 		);
 
 		const rawRowSelection = options.enableRowSelection;
-		const rowSelection =
-			rawRowSelection === undefined || rawRowSelection === false
-				? {
-						enabled: false,
-						mode: "multi" as const,
-						enableSelectAll: true,
-					}
-				: rawRowSelection === true
-					? {
-							enabled: true,
-							mode: "multi" as const,
-							enableSelectAll: true,
-						}
-					: rawRowSelection.mode === "single"
-						? {
-								enabled: true,
-								mode: "single" as const,
-								enableSelectAll: false,
-							}
-						: {
-								enabled: true,
-								mode: "multi" as const,
-								enableSelectAll:
-									rawRowSelection.enableSelectAll ?? true,
-							};
+		let rowSelection: DataTableResolvedConfig<TData>["rowSelection"];
+		if (rawRowSelection === undefined || rawRowSelection === false) {
+			rowSelection = {
+				enabled: false,
+				mode: "multi",
+				enableSelectAll: true,
+			};
+		} else if (rawRowSelection === true) {
+			rowSelection = {
+				enabled: true,
+				mode: "multi",
+				enableSelectAll: true,
+			};
+		} else if (rawRowSelection.mode === "single") {
+			rowSelection = {
+				enabled: true,
+				mode: "single",
+				enableSelectAll: false,
+			};
+		} else {
+			rowSelection = {
+				enabled: true,
+				mode: "multi",
+				enableSelectAll: rawRowSelection.enableSelectAll ?? true,
+			};
+		}
 
 		const rowExpansion = normalizeFeatureConfig(
 			options.enableRowExpansion,

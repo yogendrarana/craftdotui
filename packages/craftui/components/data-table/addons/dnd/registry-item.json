@@ -1,0 +1,41 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-data-table-dnd",
+	"type": "registry:component",
+	"description": "Drag-and-drop column and row reordering add-on for craftui-data-table powered by @dnd-kit.",
+	"dependencies": [
+		"@dnd-kit/core",
+		"@dnd-kit/modifiers",
+		"@dnd-kit/sortable",
+		"@dnd-kit/utilities",
+		"lucide-react",
+		"cn"
+	],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-table",
+		"@craftdotui/baseui-button"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/addons/dnd/utils.ts",
+			"type": "registry:component",
+			"target": "components/ui/data-table-dnd/utils.ts"
+		},
+		{
+			"path": "packages/craftui/components/data-table/addons/dnd/column-dnd.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-dnd/column-dnd.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/addons/dnd/row-dnd.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-dnd/row-dnd.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/addons/dnd/index.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table-dnd/index.tsx"
+		}
+	]
+}
