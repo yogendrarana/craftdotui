@@ -157,9 +157,9 @@ export {
 } from "./data-table-global-search";
 
 export {
-	DataTableSimpleFilters,
-	type DataTableSimpleFiltersProps,
-} from "./data-table-simple-filters";
+	DataTablePlainFilters,
+	type DataTablePlainFiltersProps,
+} from "./data-table-plain-filters";
 
 export {
 	DataTableToolbar,

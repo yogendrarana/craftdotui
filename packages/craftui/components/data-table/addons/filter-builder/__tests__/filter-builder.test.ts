@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
 	DataTable,
 	DataTableProvider,
-	DataTableSimpleFilters,
+	DataTablePlainFilters,
 	createDataTableColumnHelper,
 	evaluateFilterGroup,
 	isFilterGroup,
@@ -335,7 +335,7 @@ describe("DataTableFilterBuilder SSR & lossless sharing", () => {
 		expect(html).toContain(">2<");
 	});
 
-	it("losslessly shares FilterGroup AST with DataTableSimpleFilters", () => {
+	it("losslessly shares FilterGroup AST with DataTablePlainFilters", () => {
 		const advancedFilters: FilterGroup = {
 			id: "root",
 			joinOperator: "or",
@@ -370,7 +370,7 @@ describe("DataTableFilterBuilder SSR & lossless sharing", () => {
 			return React.createElement(
 				Provider,
 				{ table },
-				React.createElement(DataTableSimpleFilters),
+				React.createElement(DataTablePlainFilters),
 				React.createElement(DataTableFilterBuilder),
 			);
 		}
@@ -383,7 +383,7 @@ describe("DataTableFilterBuilder SSR & lossless sharing", () => {
 		expect(html).toContain(">2<");
 	});
 
-	it("losslessly shares nested FilterGroup AST with DataTableSimpleFilters", () => {
+	it("losslessly shares nested FilterGroup AST with DataTablePlainFilters", () => {
 		const nestedFilters: FilterGroup = {
 			id: "root",
 			joinOperator: "and",
@@ -431,7 +431,7 @@ describe("DataTableFilterBuilder SSR & lossless sharing", () => {
 			return React.createElement(
 				Provider,
 				{ table },
-				React.createElement(DataTableSimpleFilters),
+				React.createElement(DataTablePlainFilters),
 				React.createElement(DataTableFilterBuilder),
 			);
 		}

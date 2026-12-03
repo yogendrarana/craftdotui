@@ -16,6 +16,7 @@ interface Issue {
 	hours: number;
 	billable: boolean;
 	createdAt: string;
+	dueDate: string;
 }
 
 const ISSUES: Issue[] = [
@@ -27,6 +28,7 @@ const ISSUES: Issue[] = [
 		hours: 14,
 		billable: true,
 		createdAt: "2026-11-05T09:00:00.000Z",
+		dueDate: "2026-11-12T17:00:00.000Z",
 	},
 	{
 		id: "TASK-102",
@@ -36,6 +38,7 @@ const ISSUES: Issue[] = [
 		hours: 8,
 		billable: true,
 		createdAt: "2026-11-12T10:30:00.000Z",
+		dueDate: "2026-11-20T17:00:00.000Z",
 	},
 	{
 		id: "TASK-103",
@@ -45,6 +48,7 @@ const ISSUES: Issue[] = [
 		hours: 5,
 		billable: true,
 		createdAt: "2026-11-14T14:00:00.000Z",
+		dueDate: "2026-11-24T17:00:00.000Z",
 	},
 	{
 		id: "TASK-104",
@@ -54,6 +58,7 @@ const ISSUES: Issue[] = [
 		hours: 3,
 		billable: false,
 		createdAt: "2026-11-18T11:00:00.000Z",
+		dueDate: "2026-11-28T17:00:00.000Z",
 	},
 	{
 		id: "TASK-105",
@@ -63,6 +68,7 @@ const ISSUES: Issue[] = [
 		hours: 6,
 		billable: true,
 		createdAt: "2026-11-20T16:00:00.000Z",
+		dueDate: "2026-12-02T17:00:00.000Z",
 	},
 	{
 		id: "TASK-106",
@@ -72,6 +78,7 @@ const ISSUES: Issue[] = [
 		hours: 2,
 		billable: false,
 		createdAt: "2026-11-21T08:15:00.000Z",
+		dueDate: "2026-12-05T17:00:00.000Z",
 	},
 ];
 
@@ -112,7 +119,7 @@ const PRESETS: FilterPreset[] = [
 					columnId: "priority",
 					operator: "in",
 					value: ["high"],
-					variant: "multiSelect",
+					variant: "select",
 				},
 			],
 		},
@@ -125,11 +132,6 @@ const columns = columnHelper.columns([
 	columnHelper.accessor("id", {
 		header: "Task",
 		size: 110,
-		cell: ({ getValue }) => (
-			<span className="font-mono text-xs text-muted-foreground">
-				{getValue()}
-			</span>
-		),
 	}),
 	columnHelper.accessor("title", {
 		header: ({ column }) => (
@@ -173,7 +175,7 @@ const columns = columnHelper.columns([
 		size: 110,
 		meta: {
 			label: "Priority",
-			filterVariant: "multiSelect",
+			filterVariant: "select",
 			options: [
 				{ label: "High", value: "high" },
 				{ label: "Medium", value: "medium" },
@@ -204,6 +206,38 @@ const columns = columnHelper.columns([
 		},
 		cell: ({ getValue }) => (getValue() ? "Yes" : "No"),
 	}),
+	columnHelper.accessor("createdAt", {
+		header: ({ column }) => (
+			<DataTableColumnHeader column={column} title="Created" />
+		),
+		size: 130,
+		meta: {
+			label: "Created",
+			filterVariant: "date",
+		},
+		cell: ({ getValue }) =>
+			new Date(getValue()).toLocaleDateString("en-US", {
+				month: "short",
+				day: "numeric",
+				year: "numeric",
+			}),
+	}),
+	columnHelper.accessor("dueDate", {
+		header: ({ column }) => (
+			<DataTableColumnHeader column={column} title="Due Date" />
+		),
+		size: 130,
+		meta: {
+			label: "Due Date",
+			filterVariant: "dateRange",
+		},
+		cell: ({ getValue }) =>
+			new Date(getValue()).toLocaleDateString("en-US", {
+				month: "short",
+				day: "numeric",
+				year: "numeric",
+			}),
+	}),
 ]);
 
 export default function DataTableFilteringParticle() {
@@ -212,6 +246,7 @@ export default function DataTableFilteringParticle() {
 			<DataTable
 				data={ISSUES}
 				columns={columns}
+				enableColumnPinning={{ defaultStart: ["id"] }}
 				enableGlobalSearch={{ placeholder: "Search issues..." }}
 				enableFiltering={{ presets: PRESETS }}
 				enablePagination={{ pageSize: 5, pageSizeOptions: [5, 10] }}

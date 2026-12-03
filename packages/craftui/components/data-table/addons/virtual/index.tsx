@@ -627,161 +627,176 @@ export function DataTableVirtualContent<TData extends RowData = RowData>({
 									}}
 									className="hover:bg-transparent"
 								>
-									{headerGroup.headers.map((header) => {
-										const canSort =
-											header.column.getCanSort();
-										const sorted =
-											header.column.getIsSorted();
-										const ariaSort = canSort
-											? sorted === "asc"
-												? ("ascending" as const)
-												: sorted === "desc"
-													? ("descending" as const)
-													: ("none" as const)
-											: undefined;
-										const isPinned =
-											header.column.getIsPinned();
-										const pinningStyles =
-											getColumnPinningStyles(
-												header.column,
-											);
-										const meta =
-											header.column.columnDef.meta;
-										const canResize =
-											!header.isPlaceholder &&
-											resizingEnabled &&
-											header.column.getCanResize();
+									{headerGroup.headers.map(
+										(header, headerIndex) => {
+											const isLastHeader =
+												headerIndex ===
+												headerGroup.headers.length - 1;
+											const canSort =
+												header.column.getCanSort();
+											const sorted =
+												header.column.getIsSorted();
+											const ariaSort = canSort
+												? sorted === "asc"
+													? ("ascending" as const)
+													: sorted === "desc"
+														? ("descending" as const)
+														: ("none" as const)
+												: undefined;
+											const isPinned =
+												header.column.getIsPinned();
+											const pinningStyles =
+												getColumnPinningStyles(
+													header.column,
+												);
+											const meta =
+												header.column.columnDef.meta;
+											const canResize =
+												!header.isPlaceholder &&
+												resizingEnabled &&
+												header.column.getCanResize();
 
-										return (
-											<Table.Head
-												key={header.id}
-												role="columnheader"
-												scope={
-													header.colSpan > 1
-														? "colgroup"
-														: "col"
-												}
-												colSpan={header.colSpan}
-												aria-sort={ariaSort}
-												data-pinned={
-													isPinned || undefined
-												}
-												style={{
-													...pinningStyles,
-													display: "flex",
-													alignItems: "center",
-													width: `var(--header-${header.id}-size)`,
-													flexShrink: 0,
-													zIndex: isPinned
-														? 21
-														: undefined,
-												}}
-												className={cn(
-													"relative",
-													getAlignClass(meta?.align),
-													getColumnPinningClasses(
-														header.column,
-														"header",
-													),
-													meta?.headerClassName,
-												)}
-											>
-												{header.isPlaceholder ? null : (
-													<table.FlexRender
-														header={header}
-													/>
-												)}
-												{canResize && (
-													<div
-														role="separator"
-														tabIndex={0}
-														aria-orientation="vertical"
-														aria-valuenow={Math.round(
-															header.getSize(),
-														)}
-														aria-label={`Resize ${meta?.label ?? header.column.id} column`}
-														data-slot="data-table-column-resizer"
-														data-resizing={
-															header.column.getIsResizing()
-																? ""
-																: undefined
-														}
-														data-row-click-ignore=""
-														onDoubleClick={() =>
-															header.column.resetSize()
-														}
-														onKeyDown={(event) => {
-															if (
-																event.key ===
-																	"ArrowLeft" ||
-																event.key ===
-																	"ArrowRight"
-															) {
-																event.preventDefault();
-																const delta =
-																	event.key ===
-																	"ArrowRight"
-																		? 10
-																		: -10;
-																const min =
-																	header
-																		.column
-																		.columnDef
-																		.minSize ??
-																	40;
-																const max =
-																	header
-																		.column
-																		.columnDef
-																		.maxSize ??
-																	Number.MAX_SAFE_INTEGER;
-																const nextSize =
-																	Math.min(
-																		max,
-																		Math.max(
-																			min,
-																			header.getSize() +
-																				delta,
-																		),
-																	);
-																table.setColumnSizing(
-																	(prev) => ({
-																		...prev,
-																		[header
-																			.column
-																			.id]:
-																			nextSize,
-																	}),
-																);
-															} else if (
-																event.key ===
-																	"Home" ||
-																event.key ===
-																	"Enter"
-															) {
-																event.preventDefault();
-																header.column.resetSize();
-															}
-														}}
-														onMouseDown={header.getResizeHandler()}
-														onTouchStart={header.getResizeHandler()}
-														className="group/resizer absolute top-0 right-0 z-20 flex h-full w-3 translate-x-1/2 cursor-col-resize items-center justify-center select-none touch-none focus-visible:outline-none"
-													>
-														<span
-															aria-hidden="true"
-															className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-border opacity-0 transition-opacity group-hover/resizer:opacity-100 group-focus-visible/resizer:bg-ring group-focus-visible/resizer:opacity-100 group-data-resizing/resizer:bg-ring group-data-resizing/resizer:opacity-100"
+											return (
+												<Table.Head
+													key={header.id}
+													role="columnheader"
+													scope={
+														header.colSpan > 1
+															? "colgroup"
+															: "col"
+													}
+													colSpan={header.colSpan}
+													aria-sort={ariaSort}
+													data-pinned={
+														isPinned || undefined
+													}
+													style={{
+														...pinningStyles,
+														display: "flex",
+														alignItems: "center",
+														width: `var(--header-${header.id}-size)`,
+														flexShrink: 0,
+														zIndex: isPinned
+															? 21
+															: undefined,
+													}}
+													className={cn(
+														"relative",
+														getAlignClass(
+															meta?.align,
+														),
+														getColumnPinningClasses(
+															header.column,
+															"header",
+														),
+														meta?.headerClassName,
+													)}
+												>
+													{header.isPlaceholder ? null : (
+														<table.FlexRender
+															header={header}
 														/>
-														<span
-															aria-hidden="true"
-															className="relative z-10 flex h-5 w-3.5 items-center justify-center rounded-sm border border-border bg-background text-muted-foreground opacity-0 shadow-xs transition-opacity group-hover/resizer:text-foreground group-hover/resizer:opacity-100 group-focus-visible/resizer:border-ring group-focus-visible/resizer:text-foreground group-focus-visible/resizer:opacity-100 group-data-resizing/resizer:border-ring group-data-resizing/resizer:text-foreground group-data-resizing/resizer:opacity-100"
+													)}
+													{canResize && (
+														<div
+															role="separator"
+															tabIndex={0}
+															aria-orientation="vertical"
+															aria-valuenow={Math.round(
+																header.getSize(),
+															)}
+															aria-label={`Resize ${meta?.label ?? header.column.id} column`}
+															data-slot="data-table-column-resizer"
+															data-resizing={
+																header.column.getIsResizing()
+																	? ""
+																	: undefined
+															}
+															data-row-click-ignore=""
+															onDoubleClick={() =>
+																header.column.resetSize()
+															}
+															onKeyDown={(
+																event,
+															) => {
+																if (
+																	event.key ===
+																		"ArrowLeft" ||
+																	event.key ===
+																		"ArrowRight"
+																) {
+																	event.preventDefault();
+																	const delta =
+																		event.key ===
+																		"ArrowRight"
+																			? 10
+																			: -10;
+																	const min =
+																		header
+																			.column
+																			.columnDef
+																			.minSize ??
+																		40;
+																	const max =
+																		header
+																			.column
+																			.columnDef
+																			.maxSize ??
+																		Number.MAX_SAFE_INTEGER;
+																	const nextSize =
+																		Math.min(
+																			max,
+																			Math.max(
+																				min,
+																				header.getSize() +
+																					delta,
+																			),
+																		);
+																	table.setColumnSizing(
+																		(
+																			prev,
+																		) => ({
+																			...prev,
+																			[header
+																				.column
+																				.id]:
+																				nextSize,
+																		}),
+																	);
+																} else if (
+																	event.key ===
+																		"Home" ||
+																	event.key ===
+																		"Enter"
+																) {
+																	event.preventDefault();
+																	header.column.resetSize();
+																}
+															}}
+															onMouseDown={header.getResizeHandler()}
+															onTouchStart={header.getResizeHandler()}
+															className={cn(
+																"group/resizer absolute top-0 right-0 z-20 flex h-full w-3 cursor-col-resize items-center justify-center select-none touch-none focus-visible:outline-none",
+																!isLastHeader &&
+																	"translate-x-1/2",
+															)}
 														>
-															<GripVerticalIcon className="size-2.5" />
-														</span>
-													</div>
-												)}
-											</Table.Head>
-										);
-									})}
+															<span
+																aria-hidden="true"
+																className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-border opacity-0 transition-opacity group-hover/resizer:opacity-100 group-focus-visible/resizer:bg-ring group-focus-visible/resizer:opacity-100 group-data-resizing/resizer:bg-ring group-data-resizing/resizer:opacity-100"
+															/>
+															<span
+																aria-hidden="true"
+																className="relative z-10 flex h-5 w-3.5 items-center justify-center rounded-sm border border-border bg-background text-muted-foreground opacity-0 shadow-xs transition-opacity group-hover/resizer:text-foreground group-hover/resizer:opacity-100 group-focus-visible/resizer:border-ring group-focus-visible/resizer:text-foreground group-focus-visible/resizer:opacity-100 group-data-resizing/resizer:border-ring group-data-resizing/resizer:text-foreground group-data-resizing/resizer:opacity-100"
+															>
+																<GripVerticalIcon className="size-2.5" />
+															</span>
+														</div>
+													)}
+												</Table.Head>
+											);
+										},
+									)}
 								</Table.Row>
 							))}
 						</Table.Header>
