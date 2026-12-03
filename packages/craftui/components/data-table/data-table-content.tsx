@@ -249,8 +249,10 @@ export function DataTableContent<TData extends RowData = RowData>({
 										({row.subRows.length})
 									</span>
 								</div>
-							) : isAggregatedCell ? (
-								<table.FlexRender cell={cell} />
+							) : isGroupedRow ? (
+								isAggregatedCell ? (
+									<table.FlexRender cell={cell} />
+								) : null
 							) : isPlaceholderCell ? null : (
 								<table.FlexRender cell={cell} />
 							)}

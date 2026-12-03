@@ -10,6 +10,7 @@ import {
 	EllipsisVerticalIcon,
 	EyeOffIcon,
 	GripVerticalIcon,
+	LayersIcon,
 	PinIcon,
 	PinOffIcon,
 	RotateCcwIcon,
@@ -18,6 +19,7 @@ import type { Column, Header, RowData } from "@tanstack/react-table";
 import { cn } from "cn";
 import { Button } from "@craftdotui/baseui/components/button";
 import { Menu } from "@craftdotui/baseui/components/menu";
+import { toggleColumnGrouping } from "./aggregations";
 import { useOptionalDataTableContext } from "./context";
 import { SYSTEM_COLUMN_IDS } from "./system-columns";
 import type { DataTableFeatures, DataTableInstance } from "./types";
@@ -78,9 +80,14 @@ export function DataTableColumnHeader<
 	const canHide =
 		column.getCanHide() &&
 		(resolvedTable?.config.columnVisibility.enabled ?? true);
+	const canGroup =
+		Boolean(resolvedTable?.config.grouping.enabled) &&
+		column.getCanGroup() &&
+		!SYSTEM_COLUMN_ID_SET.has(column.id);
 
 	const isSorted = column.getIsSorted();
 	const isPinned = column.getIsPinned();
+	const isGrouped = canGroup && column.getIsGrouped();
 
 	const canReorder =
 		Boolean(resolvedTable) &&
@@ -126,7 +133,8 @@ export function DataTableColumnHeader<
 		});
 	};
 
-	const hasMenu = enableMenu && (canSort || canMove || canPin || canHide);
+	const hasMenu =
+		enableMenu && (canSort || canPin || canMove || canGroup || canHide);
 
 	const alignClass =
 		meta?.align === "right"
@@ -184,7 +192,14 @@ export function DataTableColumnHeader<
 							<Button
 								variant="ghost"
 								size="sm"
-								className="-ml-2 h-8 px-2 font-medium text-foreground data-popup-open:bg-muted"
+								className={cn(
+									"h-8 px-2 font-medium text-foreground data-popup-open:bg-muted",
+									meta?.align === "right"
+										? "-mr-2"
+										: meta?.align === "center"
+											? undefined
+											: "-ml-2",
+								)}
 							/>
 						}
 					>
@@ -235,9 +250,10 @@ export function DataTableColumnHeader<
 							</>
 						)}
 
-						{canSort && (canPin || canMove || canHide) && (
-							<Menu.Separator />
-						)}
+						{canSort &&
+							(canPin || canMove || canGroup || canHide) && (
+								<Menu.Separator />
+							)}
 
 						{canPin && (
 							<>
@@ -277,7 +293,9 @@ export function DataTableColumnHeader<
 							</>
 						)}
 
-						{canPin && (canMove || canHide) && <Menu.Separator />}
+						{canPin && (canMove || canGroup || canHide) && (
+							<Menu.Separator />
+						)}
 
 						{canMove && (
 							<>
@@ -304,7 +322,29 @@ export function DataTableColumnHeader<
 							</>
 						)}
 
-						{canMove && canHide && <Menu.Separator />}
+						{canMove && (canGroup || canHide) && <Menu.Separator />}
+
+						{canGroup && (
+							<Menu.Item
+								onClick={() =>
+									resolvedTable &&
+									toggleColumnGrouping(
+										resolvedTable,
+										column.id,
+									)
+								}
+							>
+								<LayersIcon
+									aria-hidden="true"
+									className="size-3.5 text-muted-foreground"
+								/>
+								<span>
+									{isGrouped ? "Ungroup" : "Group by"}
+								</span>
+							</Menu.Item>
+						)}
+
+						{canGroup && canHide && <Menu.Separator />}
 
 						{canHide && (
 							<Menu.Item

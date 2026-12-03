@@ -1016,7 +1016,7 @@ export function useDataTable<TData extends RowData>(
 		enableRowSelection: rowSelectionConfig.enabled,
 		enableMultiRowSelection:
 			rowSelectionConfig.enabled && rowSelectionConfig.mode === "multi",
-		enableExpanding: rowExpansionConfig.enabled,
+		enableExpanding: rowExpansionConfig.enabled || groupingConfig.enabled,
 		enableGrouping: groupingConfig.enabled,
 		enableRowPinning: rowPinningConfig.enabled,
 		keepPinnedRows: rowPinningConfig.keepPinnedRows,
