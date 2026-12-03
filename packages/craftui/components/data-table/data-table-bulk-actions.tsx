@@ -65,73 +65,84 @@ export function DataTableBulkActions<TData extends RowData = RowData>({
 		totalFilteredCount > selectedCount;
 
 	return (
-		<section
-			aria-label="Bulk actions"
-			data-slot="data-table-bulk-actions"
-			className={cn(
-				"sticky bottom-4 z-30 mx-auto flex w-fit max-w-full flex-wrap items-center gap-2 rounded-lg border border-border bg-background/95 px-3 py-2 text-sm shadow-lg backdrop-blur-sm",
-				className,
-			)}
-			{...props}
-		>
-			<span className="font-medium text-foreground">
-				{selectedCount} {selectedCount === 1 ? "row" : "rows"} selected
-			</span>
-
-			{(showSelectPage || showSelectAll) && (
-				<>
-					<Separator orientation="vertical" className="h-4" />
-					<div className="flex items-center gap-1">
-						{showSelectPage && (
-							<Button
-								variant="ghost"
-								size="xs"
-								onClick={() =>
-									table.toggleAllPageRowsSelected(true)
-								}
-							>
-								Select page
-							</Button>
-						)}
-						{showSelectAll && (
-							<Button
-								variant="ghost"
-								size="xs"
-								onClick={() =>
-									table.toggleAllRowsSelected(true)
-								}
-							>
-								Select all ({totalFilteredCount})
-							</Button>
-						)}
-					</div>
-				</>
-			)}
-
-			{(slots?.renderBulkActions || children) && (
-				<>
-					<Separator orientation="vertical" className="h-4" />
-					<div className="flex items-center gap-1.5">
-						{slots?.renderBulkActions?.({
-							selectedRows,
-							clearSelection,
-						})}
-						{children}
-					</div>
-				</>
-			)}
-
-			<Separator orientation="vertical" className="h-4" />
-
-			<Button
-				variant="ghost"
-				size="xs"
-				onClick={clearSelection}
-				aria-label="Clear selection"
+		<div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+			<section
+				aria-label="Bulk actions"
+				data-slot="data-table-bulk-actions"
+				className={cn(
+					"pointer-events-auto flex w-fit max-w-full origin-bottom items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-background/95 p-1.5 text-sm shadow-lg backdrop-blur-sm",
+					"transition-[transform,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]",
+					"starting:translate-y-4 starting:scale-95 starting:opacity-0",
+					className,
+				)}
+				{...props}
 			>
-				<XIcon aria-hidden="true" className="size-3.5" />
-				<span>Clear</span>
-			</Button>
-		</section>
+				<div className="inline-flex h-7 items-center rounded-md border border-border bg-background pl-2.5 pr-1 text-xs font-medium text-foreground">
+					<span>{selectedCount} selected</span>
+					<Separator
+						orientation="vertical"
+						className="h-3.5 data-[orientation=vertical]:mx-1.5"
+					/>
+					<Button
+						variant="ghost"
+						size="icon-xs"
+						onClick={clearSelection}
+						aria-label="Clear selection"
+						className="size-5 text-muted-foreground hover:text-foreground"
+					>
+						<XIcon aria-hidden="true" className="size-3.5" />
+					</Button>
+				</div>
+
+				{(showSelectPage || showSelectAll) && (
+					<>
+						<Separator
+							orientation="vertical"
+							className="h-4 data-[orientation=vertical]:mx-0.5"
+						/>
+						<div className="flex items-center gap-1.5">
+							{showSelectPage && (
+								<Button
+									variant="outline"
+									size="xs"
+									onClick={() =>
+										table.toggleAllPageRowsSelected(true)
+									}
+								>
+									Select page
+								</Button>
+							)}
+							{showSelectAll && (
+								<Button
+									variant="outline"
+									size="xs"
+									onClick={() =>
+										table.toggleAllRowsSelected(true)
+									}
+								>
+									Select all ({totalFilteredCount})
+								</Button>
+							)}
+						</div>
+					</>
+				)}
+
+				{(slots?.renderBulkActions || children) && (
+					<>
+						<Separator
+							orientation="vertical"
+							className="h-4 data-[orientation=vertical]:mx-0.5"
+						/>
+						<div className="flex items-center gap-1.5">
+							{slots?.renderBulkActions?.({
+								selectedRows,
+								clearSelection,
+							})}
+							{children}
+						</div>
+					</>
+				)}
+			</section>
+		</div>
 	);
 }

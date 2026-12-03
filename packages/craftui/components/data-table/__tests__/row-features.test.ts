@@ -209,7 +209,7 @@ describe("row selection & DataTableBulkActions", () => {
 			}),
 		);
 		expect(selectedMarkup).toContain('data-slot="data-table-bulk-actions"');
-		expect(selectedMarkup).toContain("1 row selected");
+		expect(selectedMarkup).toContain("1 selected");
 		expect(selectedMarkup).toContain("Select page");
 		expect(selectedMarkup).toContain("Select all (4)");
 		expect(selectedMarkup).toContain("Archive (1)");
@@ -232,7 +232,7 @@ describe("row selection & DataTableBulkActions", () => {
 				React.createElement("span", null, "Custom child action"),
 			),
 		);
-		expect(markup).toContain("2 rows selected");
+		expect(markup).toContain("2 selected");
 		expect(markup).toContain("Custom child action");
 	});
 });

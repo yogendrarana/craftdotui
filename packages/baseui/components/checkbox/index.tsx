@@ -80,7 +80,7 @@ function MinusIcon({ className, ...props }: React.ComponentProps<"svg">) {
 		<svg
 			fill="none"
 			stroke="currentColor"
-			strokeWidth="2"
+			strokeWidth="1.75"
 			strokeLinecap="round"
 			strokeLinejoin="round"
 			width="10"
@@ -89,7 +89,7 @@ function MinusIcon({ className, ...props }: React.ComponentProps<"svg">) {
 			{...props}
 		>
 			<title>Minus Icon</title>
-			<path d="M1 5H9" />
+			<path d="M2.5 5H7.5" />
 		</svg>
 	);
 }
