@@ -84,7 +84,7 @@ export function HatchSeparator({
 		>
 			<div
 				className={cn(
-					"max-w-7xl mx-auto border-x border-border bg-hatch relative",
+					"max-w-8xl mx-auto border-x border-border bg-hatch relative",
 					height === "sm" ? "h-6" : "h-8",
 				)}
 			>
@@ -141,7 +141,7 @@ export function RailSection({
 		>
 			<div
 				className={cn(
-					"max-w-7xl mx-auto border-x border-border relative",
+					"max-w-8xl mx-auto border-x border-border relative",
 					railClassName,
 				)}
 			>

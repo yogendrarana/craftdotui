@@ -257,7 +257,7 @@ const BASEUI_COMPONENTS: BaseUIComponentItem[] = [
 export function BaseUIShowcase() {
 	return (
 		<section className="w-full border-b border-border bg-background">
-			<div className="max-w-7xl mx-auto border-x border-border relative">
+			<div className="max-w-8xl mx-auto border-x border-border relative">
 				<CornerCrosshairs top={false} bottom />
 
 				<SectionHeader

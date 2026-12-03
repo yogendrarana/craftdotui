@@ -21,7 +21,7 @@ export default function DocsLayout({ children }: DocsLayoutProps) {
 			<Header />
 
 			<section className="w-full border-b border-border flex-1 bg-background">
-				<div className="max-w-7xl mx-auto border-x border-border relative min-h-[calc(100vh-3.5rem)]">
+				<div className="max-w-8xl mx-auto border-x border-border relative min-h-[calc(100vh-3.5rem)]">
 					<CornerCrosshairs top={false} bottom />
 
 					<div
