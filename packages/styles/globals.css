@@ -79,6 +79,9 @@
 	--radius-lg: calc(var(--radius) + 2px);
 	--radius-xl: calc(var(--radius) + 4px);
 
+	/* containers */
+	--container-8xl: 90rem;
+
 	/* spacing */
 	--spacing: var(--spacing);
 

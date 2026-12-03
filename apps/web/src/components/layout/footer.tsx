@@ -6,7 +6,7 @@ import { CornerCrosshairs } from "@/components/grid-system";
 export function Footer() {
 	return (
 		<footer className="w-full border-b border-border bg-background">
-			<div className="max-w-7xl mx-auto border-x border-border px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 relative">
+			<div className="max-w-8xl mx-auto border-x border-border px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 relative">
 				<CornerCrosshairs top={false} bottom />
 
 				<p className="text-xs text-muted-foreground">

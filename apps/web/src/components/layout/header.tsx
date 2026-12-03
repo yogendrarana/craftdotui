@@ -35,7 +35,7 @@ export function Header() {
 
 	return (
 		<header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
-			<div className="max-w-7xl mx-auto border-x border-border relative">
+			<div className="max-w-8xl mx-auto border-x border-border relative">
 				<Crosshair position="bottom-left" />
 				<Crosshair position="bottom-right" />
 
