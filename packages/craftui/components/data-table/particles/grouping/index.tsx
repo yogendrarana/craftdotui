@@ -5,7 +5,6 @@ import {
 	createDataTableColumnHelper,
 	DataTable,
 	DataTableColumnHeader,
-	DataTableGroupingControl,
 } from "@craftdotui/craftui/components/data-table";
 
 interface ProjectBudget {
@@ -214,11 +213,8 @@ export default function DataTableGroupingParticle() {
 				data={BUDGETS}
 				columns={columns}
 				enableGrouping={{ defaultGrouped: ["department"] }}
-				enableRowExpansion={{ expandAllByDefault: true }}
+				initialState={{ expanded: true }}
 				enablePagination={false}
-				slots={{
-					toolbarStart: <DataTableGroupingControl />,
-				}}
 			/>
 		</div>
 	);

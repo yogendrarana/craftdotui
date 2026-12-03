@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { Column, RowData } from "@tanstack/react-table";
 import {
+	CheckIcon,
 	ChevronsDownUpIcon,
 	ChevronsUpDownIcon,
 	LayersIcon,
@@ -10,10 +11,6 @@ import {
 } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@craftdotui/baseui/components/button";
-import {
-	CheckboxIndicator,
-	CheckboxRoot,
-} from "@craftdotui/baseui/components/checkbox";
 import {
 	PopoverContent,
 	PopoverRoot,
@@ -113,7 +110,7 @@ export function DataTableGroupingControl<TData extends RowData = RowData>({
 						size="sm"
 						data-slot="data-table-grouping-trigger"
 						className={cn(
-							"h-8 gap-1.5",
+							"gap-1.5",
 							!isGrouped && "border-dashed",
 							className,
 						)}
@@ -126,11 +123,15 @@ export function DataTableGroupingControl<TData extends RowData = RowData>({
 					<>
 						<Separator
 							orientation="vertical"
-							className="mx-0.5 h-4"
+							className="h-3.5 data-[orientation=vertical]:mx-0.5"
 						/>
 						<div className="flex items-center gap-1">
 							{grouping.length > 2 ? (
-								<Badge variant="secondary" size="sm">
+								<Badge
+									variant="secondary"
+									size="sm"
+									className="border-border"
+								>
 									{grouping.length} levels
 								</Badge>
 							) : (
@@ -139,6 +140,7 @@ export function DataTableGroupingControl<TData extends RowData = RowData>({
 										key={colId}
 										variant="secondary"
 										size="sm"
+										className="border-border"
 									>
 										{getLabelById(colId)}
 									</Badge>
@@ -153,15 +155,15 @@ export function DataTableGroupingControl<TData extends RowData = RowData>({
 				hasArrow={false}
 				positionerProps={{ align, sideOffset: 6 }}
 				data-slot="data-table-grouping-content"
-				className="w-64 p-2.5 space-y-2"
+				className="w-60 p-0"
 			>
-				<div className="flex items-center justify-between px-1 text-xs font-medium">
+				<div className="flex items-center justify-between border-b border-border px-2.5 py-2 text-xs font-medium">
 					<span>Group rows by</span>
 					{isGrouped && (
 						<button
 							type="button"
 							onClick={() => table.setGrouping([])}
-							className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+							className="inline-flex cursor-pointer items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
 						>
 							<XIcon className="size-3" />
 							Clear
@@ -169,7 +171,7 @@ export function DataTableGroupingControl<TData extends RowData = RowData>({
 					)}
 				</div>
 
-				<div className="max-h-60 overflow-y-auto space-y-0.5">
+				<div className="max-h-60 space-y-0.5 overflow-y-auto p-1.5">
 					{groupableColumns.length === 0 ? (
 						<p className="py-4 text-center text-xs text-muted-foreground">
 							No groupable columns.
@@ -179,75 +181,65 @@ export function DataTableGroupingControl<TData extends RowData = RowData>({
 							const groupIndex = grouping.indexOf(column.id);
 							const checked = groupIndex !== -1;
 							const colLabel = getColumnLabel(column);
-							const checkboxId = `group-col-${column.id}`;
 
 							return (
-								<div
+								<button
 									key={column.id}
-									className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-accent hover:text-accent-foreground"
+									type="button"
+									aria-pressed={checked}
+									onClick={() =>
+										toggleColumnGrouping(table, column.id)
+									}
+									className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors hover:bg-muted"
 								>
-									<CheckboxRoot
-										id={checkboxId}
-										checked={checked}
-										onCheckedChange={() =>
-											toggleColumnGrouping(
-												table,
-												column.id,
-											)
-										}
-									>
-										<CheckboxIndicator />
-									</CheckboxRoot>
-									<label
-										htmlFor={checkboxId}
-										className="flex flex-1 cursor-pointer items-center justify-between gap-2 truncate"
-									>
-										<span className="truncate">
-											{colLabel}
+									<span className="flex-1 truncate text-left">
+										{colLabel}
+									</span>
+									{checked && (
+										<span className="inline-flex shrink-0 items-center gap-1.5">
+											{grouping.length > 1 && (
+												<Badge
+													variant="secondary"
+													size="sm"
+													className="border-border"
+													aria-label={`Group level ${groupIndex + 1}`}
+												>
+													{groupIndex + 1}
+												</Badge>
+											)}
+											<CheckIcon className="size-3.5 text-foreground" />
 										</span>
-										{checked && (
-											<Badge
-												variant="secondary"
-												size="sm"
-												aria-label={`Group level ${groupIndex + 1}`}
-											>
-												{groupIndex + 1}
-											</Badge>
-										)}
-									</label>
-								</div>
+									)}
+								</button>
 							);
 						})
 					)}
 				</div>
 
 				{isGrouped && (
-					<>
-						<Separator />
-						<div className="grid grid-cols-2 gap-1.5">
-							<Button
-								type="button"
-								variant="ghost"
-								size="xs"
-								disabled={isAllExpanded}
-								onClick={() => expandAllGroups(table)}
-								className="justify-center gap-1 text-xs"
-							>
-								<ChevronsUpDownIcon className="size-3.5" />
-								Expand all
-							</Button>
-							<Button
-								type="button"
-								variant="ghost"
-								size="xs"
-								onClick={() => collapseAllGroups(table)}
-								className="justify-center gap-1 text-xs"
-							>
-								<ChevronsDownUpIcon className="size-3.5" />
-								Collapse all
-							</Button>
-						</div>
-					</>
+					<div className="grid grid-cols-2 gap-1.5 border-t border-border p-1.5">
+						<Button
+							type="button"
+							variant="ghost"
+							size="xs"
+							disabled={isAllExpanded}
+							onClick={() => expandAllGroups(table)}
+							className="justify-center gap-1 text-xs"
+						>
+							<ChevronsUpDownIcon className="size-3.5" />
+							Expand all
+						</Button>
+						<Button
+							type="button"
+							variant="ghost"
+							size="xs"
+							onClick={() => collapseAllGroups(table)}
+							className="justify-center gap-1 text-xs"
+						>
+							<ChevronsDownUpIcon className="size-3.5" />
+							Collapse all
+						</Button>
+					</div>
 				)}
 			</PopoverContent>
 		</PopoverRoot>
