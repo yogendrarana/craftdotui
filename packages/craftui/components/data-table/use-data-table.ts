@@ -286,7 +286,7 @@ export function useDataTable<TData extends RowData>(
 		);
 
 		const rowDensity = {
-			enabled: options.enableRowDensity ?? true,
+			enabled: options.enableRowDensity ?? false,
 		};
 
 		return {

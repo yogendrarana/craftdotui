@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Badge } from "@craftdotui/craftui/components/badge";
+import { toastManager } from "@craftdotui/baseui/components/toast";
 import {
 	DataTable,
 	createDataTableColumnHelper,
@@ -62,28 +62,53 @@ const columnHelper = createDataTableColumnHelper<InventoryItem>();
 
 export default function Particle() {
 	const [items, setItems] = React.useState<InventoryItem[]>(INITIAL_ITEMS);
-	const [lastSaved, setLastSaved] = React.useState<string | null>(null);
 
 	const updateCell = React.useCallback(
 		async (rowId: string, columnId: string, value: unknown) => {
-			// Simulate async server persistence with optimistic UI
-			await new Promise((resolve) => setTimeout(resolve, 250));
+			const saveRequest = (async () => {
+				// Simulate async server persistence with optimistic UI
+				await new Promise((resolve) => setTimeout(resolve, 600));
 
-			// Demo rollback: reject prices over $10,000 from "server"
-			if (
-				columnId === "price" &&
-				typeof value === "number" &&
-				value > 10000
-			) {
-				throw new Error("Server limit: price cannot exceed $10,000");
-			}
+				// Demo rollback: reject prices over $10,000 from "server"
+				if (
+					columnId === "price" &&
+					typeof value === "number" &&
+					value > 10000
+				) {
+					throw new Error(
+						"Server limit: price cannot exceed $10,000",
+					);
+				}
 
-			setItems((prev) =>
-				prev.map((item) =>
-					item.id === rowId ? { ...item, [columnId]: value } : item,
-				),
-			);
-			setLastSaved(`Updated ${columnId} on ${rowId}`);
+				setItems((prev) =>
+					prev.map((item) =>
+						item.id === rowId
+							? { ...item, [columnId]: value }
+							: item,
+					),
+				);
+			})();
+
+			await toastManager.promise(saveRequest, {
+				loading: {
+					title: `Updating ${columnId}...`,
+					description: `Sending ${String(value)} for ${rowId}`,
+					type: "loading",
+				},
+				success: () => ({
+					title: "Cell updated",
+					description: `Saved ${columnId} = ${String(value)} on ${rowId}`,
+					type: "success",
+				}),
+				error: (err) => ({
+					title: "Update failed",
+					description:
+						err instanceof Error
+							? err.message
+							: "Failed to update cell",
+					type: "error",
+				}),
+			});
 		},
 		[],
 	);
@@ -94,13 +119,8 @@ export default function Particle() {
 				columnHelper.accessor("sku", {
 					header: "SKU",
 					size: 110,
-					meta: { label: "SKU", editable: false },
-					cell: (info) => (
-						<DataTableEditableCell
-							cell={info.cell}
-							className="font-mono text-xs text-muted-foreground"
-						/>
-					),
+					meta: { label: "SKU" },
+					cell: (info) => <span>{info.getValue()}</span>,
 				}),
 				columnHelper.accessor("name", {
 					header: "Product Name",
@@ -209,17 +229,10 @@ export default function Particle() {
 
 	return (
 		<div className="w-full max-w-4xl space-y-2">
-			<div className="flex items-center justify-between text-xs text-muted-foreground">
-				<span>
-					Click any Product Name, Category, Price, or Stock cell to
-					edit inline. SKU is read-only.
-				</span>
-				{lastSaved ? (
-					<Badge variant="secondary" size="sm">
-						{lastSaved}
-					</Badge>
-				) : null}
-			</div>
+			<p className="text-xs text-muted-foreground">
+				Click any Product Name, Category, Price, or Stock cell to edit
+				inline. SKU is read-only.
+			</p>
 			<DataTable
 				data={items}
 				columns={columns}

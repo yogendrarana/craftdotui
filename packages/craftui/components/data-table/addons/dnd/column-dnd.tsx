@@ -162,6 +162,9 @@ function DraggableTableHead<TData extends RowData>({
 						getFlexJustifyClass(meta?.align),
 					)}
 				>
+					<div className="min-w-0">
+						<table.FlexRender header={header} />
+					</div>
 					<Button
 						variant="ghost"
 						size="icon-xs"
@@ -178,9 +181,6 @@ function DraggableTableHead<TData extends RowData>({
 							className="size-3.5"
 						/>
 					</Button>
-					<div className="min-w-0 flex-1">
-						<table.FlexRender header={header} />
-					</div>
 				</div>
 			) : (
 				<table.FlexRender header={header} />
