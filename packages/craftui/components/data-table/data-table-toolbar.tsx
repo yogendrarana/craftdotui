@@ -66,6 +66,7 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 	});
 	const showPlainFilters =
 		table.config.filtering.enabled &&
+		table.config.filtering.showPlainFilters &&
 		(hasFilterableColumns ||
 			table.config.filtering.presets.length > 0 ||
 			table.state.filters.rules.length > 0);

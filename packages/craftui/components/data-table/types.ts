@@ -221,6 +221,7 @@ export interface GlobalSearchFeatureConfig {
 export interface FilteringFeatureConfig {
 	debounceMs?: number;
 	presets?: FilterPreset[];
+	showPlainFilters?: boolean;
 }
 
 export interface ColumnVisibilityFeatureConfig {
@@ -297,6 +298,7 @@ export interface DataTableResolvedConfig<TData extends RowData = RowData> {
 		enabled: boolean;
 		debounceMs: number;
 		presets: FilterPreset[];
+		showPlainFilters: boolean;
 	};
 	columnVisibility: {
 		enabled: boolean;

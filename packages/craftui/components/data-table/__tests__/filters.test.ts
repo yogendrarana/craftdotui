@@ -515,4 +515,50 @@ describe("DataTable Phase 2 Toolbar & Client Filtering SSR", () => {
 		expect(html).toContain("Write documentation guide");
 		expect(html).not.toContain("Build faceted filter pills");
 	});
+
+	test("hides DataTablePlainFilters in default toolbar when enableFiltering.showPlainFilters is false", () => {
+		const columns = [
+			columnHelper.accessor("title", {
+				header: "Title",
+				meta: { label: "Title", filterVariant: "text" },
+			}),
+			columnHelper.accessor("status", {
+				header: "Status",
+				meta: {
+					label: "Status",
+					filterVariant: "select",
+					options: [{ label: "Done", value: "done" }],
+				},
+			}),
+		];
+
+		const html = renderToStaticMarkup(
+			React.createElement(DataTable<TaskRow>, {
+				data: TASKS,
+				columns,
+				enableFiltering: { showPlainFilters: false },
+				initialState: {
+					filters: {
+						id: "root",
+						joinOperator: "and",
+						rules: [
+							{
+								id: "r1",
+								columnId: "status",
+								operator: "eq",
+								value: "done",
+								variant: "select",
+							},
+						],
+					},
+				},
+			}),
+		);
+
+		expect(html).toContain('data-slot="data-table-toolbar"');
+		expect(html).toContain('data-slot="data-table-global-search"');
+		expect(html).not.toContain('data-slot="data-table-plain-filters"');
+		expect(html).toContain("Implement unified filter engine");
+		expect(html).not.toContain("Build faceted filter pills");
+	});
 });

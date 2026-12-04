@@ -11,7 +11,7 @@
 	],
 	"files": [
 		{
-			"path": "packages/craftui/components/data-table/addons/view-manager/particles/index.tsx",
+			"path": "packages/craftui/components/data-table/particles/view-manager/index.tsx",
 			"type": "registry:component",
 			"target": "components/particles/data-table-view-manager.tsx"
 		}

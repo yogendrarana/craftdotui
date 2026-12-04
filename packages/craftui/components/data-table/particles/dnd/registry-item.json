@@ -12,7 +12,7 @@
 	],
 	"files": [
 		{
-			"path": "packages/craftui/components/data-table/addons/dnd/particles/index.tsx",
+			"path": "packages/craftui/components/data-table/particles/dnd/index.tsx",
 			"type": "registry:component",
 			"target": "components/particles/data-table-dnd.tsx"
 		}

@@ -11,7 +11,7 @@
 	],
 	"files": [
 		{
-			"path": "packages/craftui/components/data-table/addons/cells/particles/index.tsx",
+			"path": "packages/craftui/components/data-table/particles/cells/index.tsx",
 			"type": "registry:component",
 			"target": "components/particles/data-table-cells.tsx"
 		}

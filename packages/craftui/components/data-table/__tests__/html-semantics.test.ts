@@ -17,7 +17,6 @@ import { DataTableVirtualContent } from "@craftdotui/craftui/components/data-tab
 import { DataTable } from "../data-table";
 import { DataTableColumnHeader } from "../data-table-column-header";
 import { createDataTableColumnHelper } from "../features";
-import { DataTableKitchenSinkParticle } from "../particles/kitchen-sink";
 
 /* -------------------------------------------------------------------------- */
 /* HTML Table Content-Model Validator (Tag-Stack Parser)                      */
@@ -360,10 +359,10 @@ describe("HTML table semantics — Core <DataTable />", () => {
 });
 
 /* -------------------------------------------------------------------------- */
-/* 2. Add-ons: Virtual, DnD, Cell Grid & Kitchen Sink                         */
+/* 2. Add-ons: Virtual, DnD & Cell Grid                                       */
 /* -------------------------------------------------------------------------- */
 
-describe("HTML table semantics — Virtual, DnD, Cell Grid & Kitchen Sink", () => {
+describe("HTML table semantics — Virtual, DnD & Cell Grid", () => {
 	it("emits valid semantic table HTML for DataTableVirtualContent (normal, loading, empty, error)", () => {
 		const normalHtml = renderToStaticMarkup(
 			React.createElement(
@@ -464,35 +463,5 @@ describe("HTML table semantics — Virtual, DnD, Cell Grid & Kitchen Sink", () =
 		);
 		assertValidTableHtml(emptyHtml, "DataTableCellGrid empty");
 		expect(emptyHtml).toContain('role="gridcell"');
-	});
-
-	it("emits valid semantic table HTML and deterministic SSR markup for DataTableKitchenSinkParticle", () => {
-		const workspaceHtml1 = renderToStaticMarkup(
-			React.createElement(DataTableKitchenSinkParticle, {
-				initialMode: "workspace",
-			}),
-		);
-		const workspaceHtml2 = renderToStaticMarkup(
-			React.createElement(DataTableKitchenSinkParticle, {
-				initialMode: "workspace",
-			}),
-		);
-
-		assertValidTableHtml(workspaceHtml1, "KitchenSink workspace");
-		expect(workspaceHtml1).toBe(workspaceHtml2);
-
-		const cellsHtml1 = renderToStaticMarkup(
-			React.createElement(DataTableKitchenSinkParticle, {
-				initialMode: "cells",
-			}),
-		);
-		const cellsHtml2 = renderToStaticMarkup(
-			React.createElement(DataTableKitchenSinkParticle, {
-				initialMode: "cells",
-			}),
-		);
-
-		assertValidTableHtml(cellsHtml1, "KitchenSink cells");
-		expect(cellsHtml1).toBe(cellsHtml2);
 	});
 });

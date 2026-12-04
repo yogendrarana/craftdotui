@@ -1007,24 +1007,6 @@
 			]
 		},
 		{
-			"name": "craftui-particles-data-table-cells",
-			"type": "registry:component",
-			"description": "Spreadsheet-style DataTable with TanStack Table v9 cell selection, rectangular range selection, cell spanning, keyboard navigation, and TSV clipboard copy.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-cells",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/cells/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-cells.tsx"
-				}
-			]
-		},
-		{
 			"name": "craftui-data-table-cells",
 			"type": "registry:component",
 			"description": "Optional TanStack Table v9 cell selection, range selection, cell spanning, keyboard navigation, and clipboard copy add-on for craftui-data-table.",
@@ -1045,25 +1027,6 @@
 					"path": "packages/craftui/components/data-table/addons/cells/index.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table-cells/index.tsx"
-				}
-			]
-		},
-		{
-			"name": "craftui-particles-data-table-dnd",
-			"type": "registry:component",
-			"description": "DataTable with drag-and-drop column reordering and row reordering.",
-			"dependencies": ["lucide-react"],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-dnd",
-				"@craftdotui/craftui-badge",
-				"@craftdotui/baseui-button"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/dnd/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-dnd.tsx"
 				}
 			]
 		},
@@ -1108,24 +1071,6 @@
 			]
 		},
 		{
-			"name": "craftui-particles-data-table-editable",
-			"type": "registry:component",
-			"description": "DataTable with inline editable cells, validation, optimistic async updates, rollback on failure, custom select editor, and read-only column support.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-editable",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/editable/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-editable.tsx"
-				}
-			]
-		},
-		{
 			"name": "craftui-data-table-editable",
 			"type": "registry:component",
 			"description": "Opt-in inline editable cell add-on for craftui-data-table wrapping craftui-editable with validation, optimistic updates, async rollback, custom editors, and row-click isolation.",
@@ -1140,24 +1085,6 @@
 					"path": "packages/craftui/components/data-table/addons/editable/index.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table-editable/index.tsx"
-				}
-			]
-		},
-		{
-			"name": "craftui-particles-data-table-export",
-			"type": "registry:component",
-			"description": "DataTable with zero-dependency CSV and JSON export menu in the toolbar.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-export",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/export/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-export.tsx"
 				}
 			]
 		},
@@ -1181,24 +1108,6 @@
 					"path": "packages/craftui/components/data-table/addons/export/index.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table-export/index.tsx"
-				}
-			]
-		},
-		{
-			"name": "craftui-particles-data-table-filter-builder",
-			"type": "registry:component",
-			"description": "DataTable composed with the optional DataTableFilterBuilder add-on in the toolbarEnd slot.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-filter-builder",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/filter-builder/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-filter-builder.tsx"
 				}
 			]
 		},
@@ -1243,24 +1152,6 @@
 			]
 		},
 		{
-			"name": "craftui-particles-data-table-sort-builder",
-			"type": "registry:component",
-			"description": "DataTable with multi-column drag-to-reorder Sort Builder in the toolbar.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-sort-builder",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/sort-builder/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-sort-builder.tsx"
-				}
-			]
-		},
-		{
 			"name": "craftui-data-table-sort-builder",
 			"type": "registry:component",
 			"description": "Multi-column sort builder popover add-on for craftui-data-table with drag-and-drop priority reordering.",
@@ -1284,24 +1175,6 @@
 					"path": "packages/craftui/components/data-table/addons/sort-builder/index.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table-sort-builder/index.tsx"
-				}
-			]
-		},
-		{
-			"name": "craftui-particles-data-table-view-manager",
-			"type": "registry:component",
-			"description": "DataTable with right-side View Manager sheet for saved views, row density, and column visibility/pinning.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-view-manager",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/view-manager/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-view-manager.tsx"
 				}
 			]
 		},
@@ -1338,24 +1211,6 @@
 			]
 		},
 		{
-			"name": "craftui-particles-data-table-virtual",
-			"type": "registry:component",
-			"description": "10,000-row virtualized DataTable with sticky header and pinned columns.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-virtual",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/virtual/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-virtual.tsx"
-				}
-			]
-		},
-		{
 			"name": "craftui-data-table-virtual",
 			"type": "registry:component",
 			"description": "Row virtualization add-on for craftui-data-table powered by @tanstack/react-virtual with semantic display: grid table layout, sticky headers, pinned columns, and variable-height expanded rows.",
@@ -1369,6 +1224,24 @@
 					"path": "packages/craftui/components/data-table/addons/virtual/index.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table-virtual/index.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-cells",
+			"type": "registry:component",
+			"description": "Spreadsheet-style DataTable with TanStack Table v9 cell selection, rectangular range selection, cell spanning, keyboard navigation, and TSV clipboard copy.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-cells",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/cells/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-cells.tsx"
 				}
 			]
 		},
@@ -1387,6 +1260,79 @@
 					"path": "packages/craftui/components/data-table/particles/composable/index.tsx",
 					"type": "registry:component",
 					"target": "components/particles/data-table-composable.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-dnd",
+			"type": "registry:component",
+			"description": "DataTable with drag-and-drop column reordering and row reordering.",
+			"dependencies": ["lucide-react"],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-dnd",
+				"@craftdotui/craftui-badge",
+				"@craftdotui/baseui-button"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/dnd/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-dnd.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-editable",
+			"type": "registry:component",
+			"description": "DataTable with inline editable cells, validation, optimistic async updates, rollback on failure, custom select editor, and read-only column support.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-editable",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/editable/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-editable.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-export",
+			"type": "registry:component",
+			"description": "DataTable with zero-dependency CSV and JSON export menu in the toolbar.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-export",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/export/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-export.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-filter-builder",
+			"type": "registry:component",
+			"description": "DataTable composed with the optional DataTableFilterBuilder add-on in the toolbarEnd slot.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-filter-builder",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/filter-builder/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-filter-builder.tsx"
 				}
 			]
 		},
@@ -1419,33 +1365,6 @@
 					"path": "packages/craftui/components/data-table/particles/grouping/index.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table-grouping-demo.tsx"
-				}
-			]
-		},
-		{
-			"name": "craftui-data-table-particle-kitchen-sink",
-			"type": "registry:component",
-			"description": "Comprehensive Kitchen Sink DataTable demo showcasing Phases 1-6: Global Search, Faceted Filters & Presets, Nested Filter Builder, Sort Builder, Grouping, View Manager, Export, Row Selection & Bulk Actions, Expansion, Row Pinning, Footer Aggregations, Inline Editing, Column/Row DnD, Virtualization, and TanStack Table v9 Cell Selection & Spanning.",
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-filter-builder",
-				"@craftdotui/craftui-data-table-sort-builder",
-				"@craftdotui/craftui-data-table-view-manager",
-				"@craftdotui/craftui-data-table-virtual",
-				"@craftdotui/craftui-data-table-dnd",
-				"@craftdotui/craftui-data-table-export",
-				"@craftdotui/craftui-data-table-editable",
-				"@craftdotui/craftui-data-table-cells",
-				"@craftdotui/craftui-badge",
-				"@craftdotui/baseui-button",
-				"@craftdotui/baseui-context-menu",
-				"@craftdotui/baseui-menu"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/particles/kitchen-sink/index.tsx",
-					"type": "registry:component",
-					"target": "components/ui/data-table-kitchen-sink-demo.tsx"
 				}
 			]
 		},
@@ -1504,6 +1423,24 @@
 			]
 		},
 		{
+			"name": "craftui-particles-data-table-sort-builder",
+			"type": "registry:component",
+			"description": "DataTable with multi-column drag-to-reorder Sort Builder in the toolbar.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-sort-builder",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/sort-builder/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-sort-builder.tsx"
+				}
+			]
+		},
+		{
 			"name": "craftui-particles-data-table-sortable",
 			"type": "registry:component",
 			"description": "DataTable with column header menus for sorting, pinning, hiding, and drag-to-resize columns.",
@@ -1517,6 +1454,42 @@
 					"path": "packages/craftui/components/data-table/particles/sortable/index.tsx",
 					"type": "registry:component",
 					"target": "components/particles/data-table-sortable.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-view-manager",
+			"type": "registry:component",
+			"description": "DataTable with right-side View Manager sheet for saved views, row density, and column visibility/pinning.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-view-manager",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/view-manager/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-view-manager.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-virtual",
+			"type": "registry:component",
+			"description": "10,000-row virtualized DataTable with sticky header and pinned columns.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-data-table-virtual",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/virtual/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-virtual.tsx"
 				}
 			]
 		},

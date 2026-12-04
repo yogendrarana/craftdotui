@@ -164,7 +164,8 @@ export function FilterGroupNode<TData extends RowData>({
 
 	const showRootJoinToggle =
 		isRoot &&
-		(group.rules.length > 1 || group.rules.some((n) => isFilterGroup(n)));
+		allowNestedGroups &&
+		group.rules.some((n) => isFilterGroup(n));
 
 	return (
 		<div
@@ -174,15 +175,21 @@ export function FilterGroupNode<TData extends RowData>({
 			data-depth={depth}
 			data-dragging={isDragging ? "" : undefined}
 			className={cn(
-				"space-y-2",
-				!isRoot &&
-					"rounded-md border border-border/80 border-l-2 border-l-primary/40 bg-muted/25 p-2.5",
+				"flex flex-col",
+				isRoot
+					? "gap-3"
+					: "gap-2.5 rounded-md border border-border/80 border-l-2 border-l-primary/40 bg-muted/25 p-3",
 				isDragging && "z-10 bg-popover opacity-70 shadow-sm",
 			)}
 		>
 			{/* Group header: shown for nested groups or root with multiple items */}
 			{(!isRoot || showRootJoinToggle) && (
-				<div className="flex items-center justify-between gap-2">
+				<div
+					className={cn(
+						"flex items-center justify-between gap-2",
+						isRoot && "px-4",
+					)}
+				>
 					<div className="flex items-center gap-2">
 						{!isRoot && index !== undefined && (
 							<span className="text-xs font-medium text-muted-foreground">
@@ -237,10 +244,17 @@ export function FilterGroupNode<TData extends RowData>({
 
 			{/* Rules & nested groups */}
 			{group.rules.length === 0 ? (
-				<p className="rounded-md border border-dashed border-border px-3 py-3 text-center text-xs text-muted-foreground">
+				<p
+					className={cn(
+						"rounded-md text-sm text-muted-foreground",
+						isRoot && "px-4",
+					)}
+				>
 					{isRoot
-						? "No filters applied. Add a rule or group to refine your results."
-						: "Empty group. Add a rule to this group."}
+						? allowNestedGroups
+							? "No filters applied. Add a filter or group to refine your results."
+							: "No filters applied. Add a filter to refine your results."
+						: "Empty group. Add a filter to this group."}
 				</p>
 			) : (
 				<DndContext
@@ -255,8 +269,8 @@ export function FilterGroupNode<TData extends RowData>({
 					>
 						<div
 							className={cn(
-								"space-y-2",
-								isRoot && "max-h-80 overflow-y-auto pr-0.5",
+								"flex flex-col gap-2.5",
+								isRoot && "max-h-80 overflow-y-auto px-4 py-1",
 							)}
 						>
 							{group.rules.map((node, childIndex) =>
@@ -305,32 +319,35 @@ export function FilterGroupNode<TData extends RowData>({
 			)}
 
 			{/* Group footer actions */}
-			<div className="flex items-center justify-between gap-2 pt-0.5">
-				<div className="flex items-center gap-1.5">
+			<div
+				className={cn(
+					"flex items-center gap-2",
+					isRoot ? "border-t border-border px-4 py-3" : "pt-0.5",
+				)}
+			>
+				<Button
+					type="button"
+					variant={isRoot ? "default" : "outline"}
+					size="sm"
+					onClick={() => onAddRule(group.id)}
+					className="gap-1.5 text-xs"
+				>
+					<PlusIcon className="size-3.5" />
+					Add filter
+				</Button>
+
+				{canAddNestedGroup && (
 					<Button
 						type="button"
 						variant="outline"
 						size="sm"
-						onClick={() => onAddRule(group.id)}
-						className="h-7 gap-1.5 text-xs"
+						onClick={() => onAddGroup(group.id)}
+						className="gap-1.5 text-xs"
 					>
-						<PlusIcon className="size-3.5" />
-						Add rule
+						<FolderPlusIcon className="size-3.5" />
+						Add group
 					</Button>
-
-					{canAddNestedGroup && (
-						<Button
-							type="button"
-							variant="outline"
-							size="sm"
-							onClick={() => onAddGroup(group.id)}
-							className="h-7 gap-1.5 text-xs"
-						>
-							<FolderPlusIcon className="size-3.5" />
-							Add group
-						</Button>
-					)}
-				</div>
+				)}
 
 				{footerEnd}
 			</div>

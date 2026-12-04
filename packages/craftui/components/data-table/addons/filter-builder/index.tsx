@@ -366,13 +366,13 @@ export interface DataTableFilterBuilderProps<TData extends RowData = RowData> {
 	align?: "start" | "center" | "end";
 	/** Trigger button label. Defaults to `"Filter"`. */
 	label?: string;
-	/** Enable recursive nested filter groups UI. Defaults to `true`. */
+	/** Enable recursive nested filter groups UI. Defaults to `false`. */
 	allowNestedGroups?: boolean;
 	/** Maximum nesting depth for nested filter groups. Defaults to `3`. */
 	maxDepth?: number;
 	/**
 	 * Show the human-readable filter expression preview banner.
-	 * Defaults to `true` when nested groups or more than 1 rule exist.
+	 * Defaults to `true` when nested groups exist.
 	 */
 	showExpressionPreview?: boolean;
 }
@@ -382,7 +382,7 @@ export function DataTableFilterBuilder<TData extends RowData = RowData>({
 	className,
 	align = "end",
 	label = "Filter",
-	allowNestedGroups = true,
+	allowNestedGroups = false,
 	maxDepth = 3,
 	showExpressionPreview,
 }: DataTableFilterBuilderProps<TData>) {
@@ -427,8 +427,7 @@ export function DataTableFilterBuilder<TData extends RowData = RowData>({
 
 	const expression = formatFilterExpression(filterGroup, getColumnLabel);
 	const shouldShowPreview =
-		expression.length > 0 &&
-		(showExpressionPreview ?? (hasNested || activeCount > 1));
+		expression.length > 0 && (showExpressionPreview ?? hasNested);
 
 	const createStarterRule = (): FilterRule | null => {
 		const firstColumn = filterableColumns[0];
@@ -502,7 +501,7 @@ export function DataTableFilterBuilder<TData extends RowData = RowData>({
 						variant="outline"
 						size="sm"
 						data-slot="data-table-filter-builder-trigger"
-						className={cn("h-8 gap-1.5", className)}
+						className={cn("gap-1.5", className)}
 					/>
 				}
 			>
@@ -521,63 +520,79 @@ export function DataTableFilterBuilder<TData extends RowData = RowData>({
 
 			<PopoverContent
 				hasArrow={false}
-				positionerProps={{ align, sideOffset: 6 }}
+				positionerProps={{
+					align,
+					sideOffset: 6,
+					className: cn(
+						"pointer-events-none flex h-auto",
+						allowNestedGroups
+							? "w-[min(calc(100vw-2rem),46rem)]"
+							: "w-[min(calc(100vw-2rem),44rem)]",
+						align === "end" && "justify-end",
+						align === "center" && "justify-center",
+						align === "start" && "justify-start",
+					),
+				}}
 				data-slot="data-table-filter-builder-content"
 				className={cn(
-					"space-y-3 p-3",
-					allowNestedGroups
-						? "w-[min(calc(100vw-2rem),48rem)]"
-						: "w-[min(calc(100vw-2rem),42rem)]",
+					"pointer-events-auto h-auto space-y-0 p-0 transition-[scale,opacity]",
+					!hasAnyNodes ? "w-[min(calc(100vw-2rem),22rem)]" : "w-full",
 				)}
 			>
-				<div className="flex items-center justify-between">
-					<h4 className="text-sm font-medium text-foreground">
-						Filters
-					</h4>
-					{activeCount > 0 && (
-						<span className="text-xs text-muted-foreground">
-							{activeCount} {activeCount === 1 ? "rule" : "rules"}
-						</span>
-					)}
-				</div>
-
-				{shouldShowPreview && (
-					<div
-						data-slot="data-table-filter-expression"
-						className="rounded-md border border-border/70 bg-muted/40 px-2.5 py-1.5 font-mono text-[11px] leading-relaxed text-muted-foreground"
-					>
-						{expression}
+				<div className="flex flex-col gap-3 pt-4">
+					<div className="flex items-center justify-between px-4">
+						<h4 className="text-sm font-medium text-foreground">
+							Filters
+						</h4>
+						{activeCount > 0 && (
+							<span className="text-xs text-muted-foreground">
+								{activeCount} active
+							</span>
+						)}
 					</div>
-				)}
 
-				<FilterGroupNode
-					table={table}
-					group={filterGroup}
-					depth={0}
-					maxDepth={maxDepth}
-					allowNestedGroups={allowNestedGroups}
-					filterableColumns={filterableColumns}
-					onGroupJoinOperatorChange={handleGroupJoinOperatorChange}
-					onAddRule={handleAddRule}
-					onAddGroup={handleAddGroup}
-					onUpdateRule={handleUpdateRule}
-					onRemoveNode={handleRemoveNode}
-					onReorderNodes={handleReorderNodes}
-					footerEnd={
-						(hasFilters || hasAnyNodes) && (
-							<Button
-								type="button"
-								variant="ghost"
-								size="sm"
-								onClick={resetFilters}
-								className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+					{shouldShowPreview && (
+						<div className="px-4">
+							<div
+								data-slot="data-table-filter-expression"
+								className="rounded-md border border-border/70 bg-muted/40 px-2.5 py-1.5 font-mono text-[11px] leading-relaxed text-muted-foreground"
 							>
-								<RotateCcwIcon className="size-3.5" />
-								Reset filters
-							</Button>
-						)
-					}
-				/>
+								{expression}
+							</div>
+						</div>
+					)}
+
+					<FilterGroupNode
+						table={table}
+						group={filterGroup}
+						depth={0}
+						maxDepth={maxDepth}
+						allowNestedGroups={allowNestedGroups}
+						filterableColumns={filterableColumns}
+						onGroupJoinOperatorChange={
+							handleGroupJoinOperatorChange
+						}
+						onAddRule={handleAddRule}
+						onAddGroup={handleAddGroup}
+						onUpdateRule={handleUpdateRule}
+						onRemoveNode={handleRemoveNode}
+						onReorderNodes={handleReorderNodes}
+						footerEnd={
+							(hasFilters || hasAnyNodes) && (
+								<Button
+									type="button"
+									variant="outline"
+									size="sm"
+									onClick={resetFilters}
+									className="gap-1.5 text-xs"
+								>
+									<RotateCcwIcon className="size-3.5" />
+									Reset filters
+								</Button>
+							)
+						}
+					/>
+				</div>
 			</PopoverContent>
 		</PopoverRoot>
 	);
