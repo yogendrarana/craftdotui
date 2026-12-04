@@ -4,13 +4,14 @@ import * as React from "react";
 import type { Column, RowData } from "@tanstack/react-table";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVerticalIcon, Trash2Icon } from "lucide-react";
+import {
+	CheckIcon,
+	ChevronDownIcon,
+	GripVerticalIcon,
+	Trash2Icon,
+} from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@craftdotui/baseui/components/button";
-import {
-	CheckboxIndicator,
-	CheckboxRoot,
-} from "@craftdotui/baseui/components/checkbox";
 import { Input } from "@craftdotui/baseui/components/input";
 import {
 	PopoverContent,
@@ -143,7 +144,7 @@ function TextRuleValueInput({
 			value={draft}
 			placeholder={placeholder ?? "Enter value..."}
 			aria-label="Filter value"
-			className="h-7 w-full text-xs"
+			className="w-full text-xs"
 			onChange={(event) => {
 				const next = event.target.value;
 				setDraft(next);
@@ -201,14 +202,14 @@ function NumberRuleValueInput({
 		};
 
 		return (
-			<div className="flex items-center gap-1">
+			<div className="flex items-center gap-1.5">
 				<Input
 					type="number"
 					size="sm"
 					value={extMin}
 					placeholder="Min"
 					aria-label="Minimum value"
-					className="h-7 w-full text-xs"
+					className="w-full text-xs"
 					onChange={(e) => updateBound(0, e.target.value)}
 				/>
 				<span className="text-xs text-muted-foreground">–</span>
@@ -218,7 +219,7 @@ function NumberRuleValueInput({
 					value={extMax}
 					placeholder="Max"
 					aria-label="Maximum value"
-					className="h-7 w-full text-xs"
+					className="w-full text-xs"
 					onChange={(e) => updateBound(1, e.target.value)}
 				/>
 			</div>
@@ -237,7 +238,7 @@ function NumberRuleValueInput({
 			value={externalValue}
 			placeholder={placeholder ?? "Enter number..."}
 			aria-label="Filter value"
-			className="h-7 w-full text-xs"
+			className="w-full text-xs"
 			onChange={(e) => {
 				const raw = e.target.value;
 				if (raw === "") {
@@ -278,7 +279,7 @@ function DateRuleValueInput({
 			<DateRangePicker
 				value={parsedRange}
 				placeholder="Pick a date range"
-				className="h-7 w-full px-2 text-xs"
+				className="w-full px-2.5 text-xs font-normal"
 				buttonProps={{ size: "sm" }}
 				onValueChange={(range) => {
 					if (!range?.from && !range?.to) {
@@ -310,7 +311,7 @@ function DateRuleValueInput({
 			}
 			placeholder="Pick a date"
 			formatStr="MMM d, yyyy"
-			className="h-7 w-full px-2 text-xs"
+			className="w-full px-2.5 text-xs font-normal"
 			buttonProps={{ size: "sm" }}
 			onValueChange={(date) => {
 				onChange(date ? date.toISOString() : undefined);
@@ -346,7 +347,7 @@ function BooleanRuleValueInput({
 			<SelectTrigger
 				size="sm"
 				aria-label="Boolean filter value"
-				className="w-full text-xs"
+				className="h-7.5 min-h-7.5 w-full text-xs"
 			>
 				<SelectValue placeholder="Select value..." />
 			</SelectTrigger>
@@ -411,7 +412,7 @@ function FacetSelectRuleValueInput<TData extends RowData>({
 						type="button"
 						variant="outline"
 						size="sm"
-						className="h-7 w-full justify-start gap-1 px-2 text-xs font-normal"
+						className="w-full justify-between gap-1.5 px-2.5 text-xs font-normal"
 					/>
 				}
 			>
@@ -435,61 +436,54 @@ function FacetSelectRuleValueInput<TData extends RowData>({
 						})}
 					</div>
 				)}
+				<ChevronDownIcon className="size-3.5 shrink-0 opacity-50" />
 			</PopoverTrigger>
 			<PopoverContent
 				hasArrow={false}
-				positionerProps={{ align: "start", sideOffset: 4 }}
-				className="w-56 space-y-2 p-2"
+				positionerProps={{ align: "start", sideOffset: 6 }}
+				className="w-52 p-0"
 			>
 				{options.length > 5 && (
-					<Input
-						size="xs"
-						value={search}
-						onChange={(e) => setSearch(e.target.value)}
-						placeholder={`Search ${label.toLowerCase()}...`}
-					/>
+					<div className="border-b border-border p-1.5">
+						<Input
+							size="xs"
+							value={search}
+							onChange={(e) => setSearch(e.target.value)}
+							placeholder={`Search ${label.toLowerCase()}...`}
+						/>
+					</div>
 				)}
-				<div className="max-h-48 space-y-0.5 overflow-y-auto">
+				<div className="max-h-56 space-y-0.5 overflow-y-auto p-1.5">
 					{filteredOptions.length === 0 ? (
-						<p className="py-3 text-center text-xs text-muted-foreground">
+						<p className="py-4 text-center text-xs text-muted-foreground">
 							No options found.
 						</p>
 					) : (
 						filteredOptions.map((option) => {
 							const isSelected = selectedSet.has(option.value);
 							const Icon = option.icon;
-							const checkboxId = `builder-facet-${rule.id}-${option.value}`;
 							return (
-								<div
+								<button
 									key={option.value}
-									className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-accent hover:text-accent-foreground"
+									type="button"
+									aria-pressed={isSelected}
+									onClick={() => toggleValue(option.value)}
+									className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors hover:bg-muted"
 								>
-									<CheckboxRoot
-										id={checkboxId}
-										checked={isSelected}
-										onCheckedChange={() =>
-											toggleValue(option.value)
-										}
-									>
-										<CheckboxIndicator />
-									</CheckboxRoot>
-									<label
-										htmlFor={checkboxId}
-										className="flex flex-1 cursor-pointer items-center gap-2 truncate"
-									>
-										{Icon && (
-											<Icon className="size-3.5 shrink-0 text-muted-foreground" />
-										)}
-										<span className="flex-1 truncate">
-											{option.label}
+									{Icon && (
+										<Icon className="size-3.5 shrink-0 text-muted-foreground" />
+									)}
+									<span className="flex-1 truncate text-left">
+										{option.label}
+									</span>
+									{isSelected ? (
+										<CheckIcon className="size-3.5 shrink-0 text-foreground" />
+									) : option.count !== undefined ? (
+										<span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+											{option.count}
 										</span>
-										{option.count !== undefined && (
-											<span className="font-mono text-[11px] text-muted-foreground">
-												{option.count}
-											</span>
-										)}
-									</label>
-								</div>
+									) : null}
+								</button>
 							);
 						})
 					)}
@@ -620,14 +614,14 @@ export function FilterRuleRow<TData extends RowData>({
 			data-slot="data-table-filter-rule"
 			data-dragging={isDragging ? "" : undefined}
 			className={cn(
-				"flex flex-wrap items-center gap-1.5 rounded-md sm:flex-nowrap",
+				"flex flex-wrap items-center gap-2 rounded-md sm:flex-nowrap",
 				isDragging && "z-10 bg-popover opacity-70 shadow-sm",
 			)}
 		>
 			{/* 1. Join operator column */}
-			<div className="w-16 shrink-0">
+			<div className="w-[4.5rem] shrink-0">
 				{index === 0 ? (
-					<span className="block px-1.5 text-xs font-medium text-muted-foreground">
+					<span className="block text-center text-xs font-medium text-muted-foreground">
 						Where
 					</span>
 				) : index === 1 ? (
@@ -643,7 +637,7 @@ export function FilterRuleRow<TData extends RowData>({
 						<SelectTrigger
 							size="sm"
 							aria-label="Filter join operator"
-							className="w-16 text-xs"
+							className="h-7.5 min-h-7.5 w-full text-xs"
 						>
 							<SelectValue />
 						</SelectTrigger>
@@ -653,7 +647,7 @@ export function FilterRuleRow<TData extends RowData>({
 						</SelectContent>
 					</SelectRoot>
 				) : (
-					<span className="block px-1.5 text-xs text-muted-foreground">
+					<span className="block text-center text-xs text-muted-foreground">
 						{joinOperator}
 					</span>
 				)}
@@ -669,7 +663,7 @@ export function FilterRuleRow<TData extends RowData>({
 					<SelectTrigger
 						size="sm"
 						aria-label="Filter column"
-						className="w-full text-xs"
+						className="h-7.5 min-h-7.5 w-full text-xs"
 					>
 						<SelectValue placeholder="Column" />
 					</SelectTrigger>
@@ -684,7 +678,7 @@ export function FilterRuleRow<TData extends RowData>({
 			</div>
 
 			{/* 3. Operator Select */}
-			<div className="w-36 shrink-0 sm:w-40">
+			<div className="w-32 shrink-0 sm:w-36">
 				<SelectRoot
 					value={rule.operator}
 					items={operatorItems}
@@ -693,7 +687,7 @@ export function FilterRuleRow<TData extends RowData>({
 					<SelectTrigger
 						size="sm"
 						aria-label="Filter operator"
-						className="w-full text-xs"
+						className="h-7.5 min-h-7.5 w-full text-xs"
 					>
 						<SelectValue placeholder="Operator" />
 					</SelectTrigger>
@@ -708,7 +702,7 @@ export function FilterRuleRow<TData extends RowData>({
 			</div>
 
 			{/* 4. Dynamic Value Input */}
-			<div className="min-w-[140px] flex-1">
+			<div className="min-w-[160px] flex-1">
 				{isEmptyOperator ? (
 					<Input
 						disabled
@@ -716,7 +710,7 @@ export function FilterRuleRow<TData extends RowData>({
 						value=""
 						placeholder="No value"
 						aria-label="No value required"
-						className="h-7 w-full text-xs"
+						className="w-full text-xs"
 					/>
 				) : rule.variant === "number" || rule.variant === "range" ? (
 					<NumberRuleValueInput
@@ -755,11 +749,11 @@ export function FilterRuleRow<TData extends RowData>({
 			{/* 5. Remove button */}
 			<Button
 				type="button"
-				variant="ghost"
+				variant="outline"
 				size="icon-sm"
 				aria-label="Remove filter"
 				onClick={() => onRemoveRule(rule.id)}
-				className="size-7 shrink-0 text-muted-foreground hover:text-foreground"
+				className="shrink-0 text-muted-foreground hover:text-foreground"
 			>
 				<Trash2Icon className="size-3.5" />
 			</Button>
@@ -767,10 +761,10 @@ export function FilterRuleRow<TData extends RowData>({
 			{/* 6. Drag handle */}
 			<Button
 				type="button"
-				variant="ghost"
+				variant="outline"
 				size="icon-sm"
 				aria-label="Reorder filter"
-				className="size-7 shrink-0 cursor-grab text-muted-foreground hover:text-foreground active:cursor-grabbing"
+				className="shrink-0 cursor-grab text-muted-foreground hover:text-foreground active:cursor-grabbing"
 				{...attributes}
 				{...listeners}
 			>

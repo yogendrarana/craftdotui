@@ -88,10 +88,6 @@ const table = useDataTable({ data, columns });
 
 <ComponentCodePreview name="craftui-particles-data-table-server-side" />
 
-#### Kitchen Sink
-
-<ComponentCodePreview name="craftui-data-table-particle-kitchen-sink" />
-
 ## Add-ons
 
 #### Filter Builder (`craftui-data-table-filter-builder`)
@@ -199,7 +195,7 @@ const table = useDataTable({ data, columns });
       prop: "enableFiltering",
       type: "boolean | FilteringFeatureConfig",
       default: "true",
-      description: "Enable column filtering. Config: { debounceMs, presets }.",
+      description: "Enable column filtering. Config: { debounceMs, presets, showPlainFilters }.",
     },
     {
       prop: "enableColumnVisibility",

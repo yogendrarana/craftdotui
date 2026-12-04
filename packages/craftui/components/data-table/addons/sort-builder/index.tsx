@@ -201,7 +201,7 @@ function SortableSortRow({
 			data-slot="data-table-sort-builder-row"
 			data-dragging={isDragging ? "" : undefined}
 			className={cn(
-				"flex items-center gap-1.5 rounded-md",
+				"flex items-center gap-2 rounded-md",
 				isDragging && "z-10 bg-popover opacity-80 shadow-sm",
 			)}
 		>
@@ -217,7 +217,7 @@ function SortableSortRow({
 				<Select.Trigger
 					size="sm"
 					aria-label="Sort column"
-					className="h-8 w-full min-w-0 flex-1 text-xs"
+					className="h-7.5 min-h-7.5 w-full min-w-0 flex-1 text-xs"
 				>
 					<Select.Value>{currentLabel}</Select.Value>
 				</Select.Trigger>
@@ -242,7 +242,7 @@ function SortableSortRow({
 				<Select.Trigger
 					size="sm"
 					aria-label={`Sort direction for ${currentLabel}`}
-					className="h-8 w-24 shrink-0 text-xs"
+					className="h-7.5 min-h-7.5 w-24 shrink-0 text-xs"
 				>
 					<Select.Value>{directionLabel}</Select.Value>
 				</Select.Trigger>
@@ -254,9 +254,9 @@ function SortableSortRow({
 
 			<Button
 				variant="ghost"
-				size="icon-xs"
+				size="icon-sm"
 				aria-label={`Remove ${currentLabel} sort`}
-				className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
+				className="shrink-0 text-muted-foreground hover:text-destructive"
 				onClick={() => onRemove(sort.id)}
 			>
 				<Trash2Icon className="size-3.5" />
@@ -264,9 +264,9 @@ function SortableSortRow({
 
 			<Button
 				variant="ghost"
-				size="icon-xs"
+				size="icon-sm"
 				aria-label={`Drag to reorder ${currentLabel} sort`}
-				className="size-8 shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
+				className="shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
 				{...attributes}
 				{...listeners}
 			>
@@ -408,7 +408,7 @@ export function DataTableSortBuilder<TData extends RowData = RowData>({
 						variant="outline"
 						size="sm"
 						data-slot="data-table-sort-builder-trigger"
-						className={cn("h-8 gap-1.5", className)}
+						className={cn("gap-1.5", className)}
 					/>
 				}
 			>
@@ -428,90 +428,95 @@ export function DataTableSortBuilder<TData extends RowData = RowData>({
 
 			<Popover.Content
 				hasArrow={false}
-				positionerProps={{ align }}
+				positionerProps={{ align, sideOffset: 6 }}
 				data-slot="data-table-sort-builder-content"
 				className={cn(
-					"w-96 max-w-[calc(100vw-2rem)] p-3 space-y-3",
+					"w-96 max-w-[calc(100vw-2rem)] space-y-0 p-0",
 					contentClassName,
 				)}
 			>
-				<div className="flex items-center justify-between gap-2">
-					<Popover.Title className="text-sm font-medium">
-						Sort by
-					</Popover.Title>
-					{sorting.length > 0 && (
-						<span className="text-xs text-muted-foreground">
-							Drag to reorder priority
-						</span>
-					)}
-				</div>
-
-				{sorting.length === 0 ? (
-					<div
-						data-slot="data-table-sort-builder-empty"
-						className="rounded-md border border-dashed border-border px-3 py-4 text-center text-xs text-muted-foreground"
-					>
-						No sorting applied. Add a sort rule to order rows by one
-						or more columns.
+				<div className="flex flex-col gap-3 pt-4">
+					<div className="flex items-center justify-between gap-2 px-4">
+						<Popover.Title className="text-sm font-medium">
+							Sort by
+						</Popover.Title>
+						{sorting.length > 0 && (
+							<span className="text-xs text-muted-foreground">
+								Drag to reorder priority
+							</span>
+						)}
 					</div>
-				) : (
-					<DndContext
-						sensors={sensors}
-						collisionDetection={closestCenter}
-						modifiers={[restrictToVerticalAxis]}
-						onDragEnd={handleDragEnd}
-					>
-						<SortableContext
-							items={sorting.map((item) => item.id)}
-							strategy={verticalListSortingStrategy}
+
+					{sorting.length === 0 ? (
+						<p
+							data-slot="data-table-sort-builder-empty"
+							className="px-4 text-sm text-muted-foreground"
 						>
-							<ol
-								aria-label="Active sort rules"
-								className="m-0 flex list-none flex-col gap-2 p-0"
+							No sorting applied. Add a sort rule to order rows by
+							one or more columns.
+						</p>
+					) : (
+						<DndContext
+							sensors={sensors}
+							collisionDetection={closestCenter}
+							modifiers={[restrictToVerticalAxis]}
+							onDragEnd={handleDragEnd}
+						>
+							<SortableContext
+								items={sorting.map((item) => item.id)}
+								strategy={verticalListSortingStrategy}
 							>
-								{sorting.map((sort) => {
-									const availableColumns =
-										sortableColumns.filter(
-											(col) =>
-												col.id === sort.id ||
-												!activeSortIds.has(col.id),
+								<ol
+									aria-label="Active sort rules"
+									className="m-0 flex list-none flex-col gap-2.5 px-4 py-0"
+								>
+									{sorting.map((sort) => {
+										const availableColumns =
+											sortableColumns.filter(
+												(col) =>
+													col.id === sort.id ||
+													!activeSortIds.has(col.id),
+											);
+										return (
+											<SortableSortRow
+												key={sort.id}
+												sort={sort}
+												availableColumns={
+													availableColumns
+												}
+												columnLabelMap={columnLabelMap}
+												onUpdate={handleUpdateSort}
+												onRemove={handleRemoveSort}
+											/>
 										);
-									return (
-										<SortableSortRow
-											key={sort.id}
-											sort={sort}
-											availableColumns={availableColumns}
-											columnLabelMap={columnLabelMap}
-											onUpdate={handleUpdateSort}
-											onRemove={handleRemoveSort}
-										/>
-									);
-								})}
-							</ol>
-						</SortableContext>
-					</DndContext>
-				)}
+									})}
+								</ol>
+							</SortableContext>
+						</DndContext>
+					)}
 
-				<div className="flex items-center justify-between gap-2 pt-1 border-t border-border">
-					<Button
-						variant="outline"
-						size="xs"
-						disabled={!canAddSort}
-						onClick={handleAddSort}
-					>
-						<PlusIcon className="size-3.5" />
-						<span>Add sort</span>
-					</Button>
+					<div className="flex items-center gap-2 border-t border-border px-4 py-3">
+						<Button
+							variant="default"
+							size="sm"
+							disabled={!canAddSort}
+							onClick={handleAddSort}
+						>
+							<PlusIcon className="size-3.5" />
+							<span>Add sort</span>
+						</Button>
 
-					<Button
-						variant="ghost"
-						size="xs"
-						disabled={sorting.length === 0}
-						onClick={handleResetSorting}
-					>
-						<RotateCcwIcon className="size-3.5" />
-						<span>Reset sorting</span>
-					</Button>
+						{sorting.length > 0 && (
+							<Button
+								variant="outline"
+								size="sm"
+								onClick={handleResetSorting}
+							>
+								<RotateCcwIcon className="size-3.5" />
+								<span>Reset sorting</span>
+							</Button>
+						)}
+					</div>
 				</div>
 			</Popover.Content>
 		</Popover.Root>

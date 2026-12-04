@@ -68,7 +68,7 @@ const deals: Deal[] = [
 	},
 ];
 
-const INITIAL_NESTED_FILTERS: FilterGroup = {
+const INITIAL_FILTERS: FilterGroup = {
 	id: "root",
 	joinOperator: "and",
 	rules: [
@@ -80,24 +80,11 @@ const INITIAL_NESTED_FILTERS: FilterGroup = {
 			variant: "select",
 		},
 		{
-			id: "group-high-value-or-enterprise",
-			joinOperator: "or",
-			rules: [
-				{
-					id: "rule-value-high",
-					columnId: "value",
-					operator: "gte",
-					value: 50000,
-					variant: "number",
-				},
-				{
-					id: "rule-enterprise-true",
-					columnId: "enterprise",
-					operator: "eq",
-					value: true,
-					variant: "boolean",
-				},
-			],
+			id: "rule-value-high",
+			columnId: "value",
+			operator: "gte",
+			value: 30000,
+			variant: "number",
 		},
 	],
 };
@@ -183,16 +170,11 @@ export default function Particle() {
 			<DataTable
 				data={deals}
 				columns={columns}
-				initialState={{ filters: INITIAL_NESTED_FILTERS }}
+				initialState={{ filters: INITIAL_FILTERS }}
+				enableFiltering={{ showPlainFilters: false }}
 				enablePagination={{ pageSize: 5, pageSizeOptions: [5, 10] }}
 				slots={{
-					toolbarEnd: (
-						<DataTableFilterBuilder
-							allowNestedGroups
-							maxDepth={3}
-							showExpressionPreview
-						/>
-					),
+					toolbarEnd: <DataTableFilterBuilder />,
 				}}
 			/>
 		</div>

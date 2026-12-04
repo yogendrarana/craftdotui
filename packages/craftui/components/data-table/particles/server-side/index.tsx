@@ -152,7 +152,7 @@ export default function Particle() {
 	);
 
 	return (
-		<div className="w-full max-w-3xl">
+		<div className="w-full">
 			<DataTable
 				mode="server"
 				data={rows}
@@ -164,27 +164,28 @@ export default function Particle() {
 					fetchPage(query, trigger);
 				}}
 				slots={{
-					toolbarStart: (
-						<span className="text-xs text-muted-foreground">
-							Last server trigger:{" "}
-							<code className="rounded bg-muted px-1.5 py-0.5 text-foreground">
-								{lastTrigger}
-							</code>
-						</span>
-					),
 					toolbarEnd: (
-						<Button
-							variant="outline"
-							size="sm"
-							onClick={() =>
-								fetchPage(
-									lastQueryRef.current,
-									"manual-refresh",
-								)
-							}
-						>
-							Refresh
-						</Button>
+						<div>
+							<span className="mr-2 text-xs text-muted-foreground">
+								Last server trigger:{" "}
+								<code className="rounded bg-muted px-1.5 py-0.5 text-foreground">
+									{lastTrigger}
+								</code>
+							</span>
+
+							<Button
+								variant="outline"
+								size="sm"
+								onClick={() =>
+									fetchPage(
+										lastQueryRef.current,
+										"manual-refresh",
+									)
+								}
+							>
+								Refresh
+							</Button>
+						</div>
 					),
 				}}
 			/>

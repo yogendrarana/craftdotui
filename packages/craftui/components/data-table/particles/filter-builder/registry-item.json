@@ -11,7 +11,7 @@
 	],
 	"files": [
 		{
-			"path": "packages/craftui/components/data-table/addons/filter-builder/particles/index.tsx",
+			"path": "packages/craftui/components/data-table/particles/filter-builder/index.tsx",
 			"type": "registry:component",
 			"target": "components/particles/data-table-filter-builder.tsx"
 		}

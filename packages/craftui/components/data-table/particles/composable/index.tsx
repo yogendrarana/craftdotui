@@ -136,7 +136,7 @@ function ExternalProviderSection() {
 
 export default function Particle() {
 	return (
-		<div className="flex w-full max-w-3xl flex-col gap-8">
+		<div className="flex w-full flex-col gap-8">
 			<div className="space-y-2">
 				<p className="text-xs font-medium text-muted-foreground">
 					Pattern B: Inline Compound Composition

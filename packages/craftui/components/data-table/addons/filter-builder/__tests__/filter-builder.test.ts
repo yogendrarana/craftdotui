@@ -834,7 +834,7 @@ describe("nested AND/OR client-side evaluation & SSR", () => {
 		expect(htmlDepth2).toContain('data-depth="0"');
 		expect(htmlDepth2).toContain('data-depth="1"');
 		expect(htmlDepth2).toContain("Remove group");
-		expect(htmlDepth2).toContain("Add rule");
+		expect(htmlDepth2).toContain("Add filter");
 		expect(htmlDepth2.match(/Add group/g)?.length).toBe(2);
 
 		// With maxDepth=1, only root (depth=0) renders "Add group"; depth=1 cannot nest further

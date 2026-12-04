@@ -11,7 +11,7 @@
 	],
 	"files": [
 		{
-			"path": "packages/craftui/components/data-table/addons/sort-builder/particles/index.tsx",
+			"path": "packages/craftui/components/data-table/particles/sort-builder/index.tsx",
 			"type": "registry:component",
 			"target": "components/particles/data-table-sort-builder.tsx"
 		}

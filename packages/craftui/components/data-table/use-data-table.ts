@@ -190,6 +190,7 @@ export function useDataTable<TData extends RowData>(
 			{
 				debounceMs: DEFAULT_DEBOUNCE_MS,
 				presets: [],
+				showPlainFilters: true,
 			},
 		);
 
