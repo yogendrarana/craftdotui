@@ -285,6 +285,10 @@ export function useDataTable<TData extends RowData>(
 			},
 		);
 
+		const rowDensity = {
+			enabled: options.enableRowDensity ?? true,
+		};
+
 		return {
 			mode,
 			sorting,
@@ -299,6 +303,7 @@ export function useDataTable<TData extends RowData>(
 			rowExpansion,
 			grouping,
 			rowPinning,
+			rowDensity,
 		};
 	}, [
 		mode,
@@ -314,6 +319,7 @@ export function useDataTable<TData extends RowData>(
 		options.enableRowExpansion,
 		options.enableGrouping,
 		options.enableRowPinning,
+		options.enableRowDensity,
 	]);
 
 	const {

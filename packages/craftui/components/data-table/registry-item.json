@@ -124,6 +124,11 @@
 			"target": "components/ui/data-table/data-table-grouping.tsx"
 		},
 		{
+			"path": "packages/craftui/components/data-table/data-table-row-density-control.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-row-density-control.tsx"
+		},
+		{
 			"path": "packages/craftui/components/data-table/data-table.tsx",
 			"type": "registry:component",
 			"target": "components/ui/data-table/data-table.tsx"

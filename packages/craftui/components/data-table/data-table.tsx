@@ -7,6 +7,7 @@ import { DataTableProvider } from "./context";
 import { DataTableBulkActions } from "./data-table-bulk-actions";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableContent } from "./data-table-content";
+import { DataTableRowDensityControl } from "./data-table-row-density-control";
 import { DataTableGlobalSearch } from "./data-table-global-search";
 import { DataTableGroupingControl } from "./data-table-grouping";
 import { DataTablePagination } from "./data-table-pagination";
@@ -172,6 +173,7 @@ export const DataTable = Object.assign(DataTableRoot, {
 	BulkActions: DataTableBulkActions,
 	RowActions: DataTableRowActions,
 	GroupingControl: DataTableGroupingControl,
+	RowDensityControl: DataTableRowDensityControl,
 	LoadingState: DataTableLoadingState,
 	EmptyState: DataTableEmptyState,
 	ErrorState: DataTableErrorState,

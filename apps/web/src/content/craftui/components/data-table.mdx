@@ -23,7 +23,6 @@ Install only the add-ons you need (e.g. `npx shadcn@latest add @craftdotui/craft
 | :--- | :--- | :--- |
 | `craftui-data-table-filter-builder` | Nested `AND`/`OR` visual filter builder | `@dnd-kit/*` |
 | `craftui-data-table-sort-builder` | Multi-column sort priority popover | `@dnd-kit/*` |
-| `craftui-data-table-view-manager` | Density, column controls, and saved views | None |
 | `craftui-data-table-virtual` | Row virtualization for large datasets | `@tanstack/react-virtual` |
 | `craftui-data-table-dnd` | Column and row drag-and-drop reordering | `@dnd-kit/*` |
 | `craftui-data-table-export` | CSV, JSON, and pluggable Excel export | None |
@@ -97,10 +96,6 @@ const table = useDataTable({ data, columns });
 #### Sort Builder (`craftui-data-table-sort-builder`)
 
 <ComponentCodePreview name="craftui-particles-data-table-sort-builder" />
-
-#### View Manager (`craftui-data-table-view-manager`)
-
-<ComponentCodePreview name="craftui-particles-data-table-view-manager" />
 
 #### Virtualization (`craftui-data-table-virtual`)
 
@@ -244,6 +239,12 @@ const table = useDataTable({ data, columns });
       type: "boolean | RowPinningFeatureConfig",
       default: "false",
       description: "Enable pinning rows to top or bottom. Config: { keepPinnedRows }.",
+    },
+    {
+      prop: "enableRowDensity",
+      type: "boolean",
+      default: "true",
+      description: "Show the built-in row density control popover in the toolbar.",
     },
     {
       prop: "state",
