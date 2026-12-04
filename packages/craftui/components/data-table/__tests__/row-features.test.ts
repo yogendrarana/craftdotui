@@ -391,25 +391,25 @@ describe("row actions, context menu, and density", () => {
 		}
 	});
 
-	it("renders DataTableRowDensityControl in toolbar by default and hides it when enableRowDensity is false", () => {
+	it("hides DataTableRowDensityControl by default and renders it when enableRowDensity is true", () => {
 		const defaultMarkup = renderToStaticMarkup(
 			React.createElement(DataTable<TaskRow>, {
 				data: TASKS,
 				columns: COLUMNS,
 			}),
 		);
-		expect(defaultMarkup).toContain(
+		expect(defaultMarkup).not.toContain(
 			'data-slot="data-table-row-density-control-trigger"',
 		);
 
-		const hiddenMarkup = renderToStaticMarkup(
+		const shownMarkup = renderToStaticMarkup(
 			React.createElement(DataTable<TaskRow>, {
 				data: TASKS,
 				columns: COLUMNS,
-				enableRowDensity: false,
+				enableRowDensity: true,
 			}),
 		);
-		expect(hiddenMarkup).not.toContain(
+		expect(shownMarkup).toContain(
 			'data-slot="data-table-row-density-control-trigger"',
 		);
 	});

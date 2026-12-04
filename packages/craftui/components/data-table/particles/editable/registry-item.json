@@ -7,7 +7,7 @@
 	"registryDependencies": [
 		"@craftdotui/craftui-data-table",
 		"@craftdotui/craftui-data-table-editable",
-		"@craftdotui/craftui-badge"
+		"@craftdotui/baseui-toast"
 	],
 	"files": [
 		{

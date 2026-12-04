@@ -209,6 +209,19 @@ export function DataTableEditableCell<TData extends RowData, TValue = unknown>({
 	const columnMeta = cell.column.columnDef.meta;
 	const isReadOnly = columnMeta?.editable === false;
 	const columnLabel = columnMeta?.label ?? cell.column.id;
+	const align = columnMeta?.align;
+	const alignTextClass =
+		align === "right"
+			? "text-right"
+			: align === "center"
+				? "text-center"
+				: "text-left";
+	const alignJustifyClass =
+		align === "right"
+			? "justify-end"
+			: align === "center"
+				? "justify-center"
+				: "justify-start";
 
 	const serverValue = cell.getValue();
 
@@ -329,7 +342,9 @@ export function DataTableEditableCell<TData extends RowData, TValue = unknown>({
 				data-slot="data-table-editable-cell"
 				data-readonly=""
 				className={cn(
-					"inline-flex min-h-7 w-full min-w-0 items-center truncate px-2 text-sm text-foreground",
+					"-mx-2 inline-flex min-h-7 w-[calc(100%+1rem)] min-w-0 items-center truncate px-2 text-sm text-foreground",
+					alignJustifyClass,
+					alignTextClass,
 					isEmpty && "text-muted-foreground",
 					className,
 				)}
@@ -354,7 +369,7 @@ export function DataTableEditableCell<TData extends RowData, TValue = unknown>({
 			data-pending={isPending ? "" : undefined}
 			data-invalid={error ? "" : undefined}
 			aria-busy={isPending || undefined}
-			className={cn("min-w-0 w-full", className)}
+			className={cn("-mx-2 w-[calc(100%+1rem)] min-w-0", className)}
 		>
 			{renderEditor ? (
 				isEditing ? (
@@ -402,7 +417,9 @@ export function DataTableEditableCell<TData extends RowData, TValue = unknown>({
 							}
 						}}
 						className={cn(
-							"flex min-h-7 w-full min-w-0 cursor-text items-center justify-between gap-1.5 rounded-md border border-transparent bg-transparent px-2 py-0.5 text-left text-sm text-foreground transition-colors outline-none",
+							"flex min-h-7 w-full min-w-0 cursor-text items-center gap-1.5 rounded-md border border-transparent bg-transparent px-2 py-0.5 text-sm text-foreground transition-colors outline-none",
+							isPending ? "justify-between" : alignJustifyClass,
+							alignTextClass,
 							"hover:border-input hover:bg-muted/40",
 							"focus-visible:ring-2 focus-visible:ring-ring/50",
 							isEmpty && "text-muted-foreground",
@@ -448,10 +465,18 @@ export function DataTableEditableCell<TData extends RowData, TValue = unknown>({
 							size="sm"
 							className={cn(
 								"px-2 text-sm",
+								alignTextClass,
 								isPending && "cursor-wait opacity-70",
 							)}
 						>
-							<span className="flex w-full min-w-0 items-center justify-between gap-1.5">
+							<span
+								className={cn(
+									"flex w-full min-w-0 items-center gap-1.5",
+									isPending
+										? "justify-between"
+										: alignJustifyClass,
+								)}
+							>
 								<span className="truncate">
 									{isEmpty ? placeholder : formattedDisplay}
 								</span>
@@ -466,7 +491,7 @@ export function DataTableEditableCell<TData extends RowData, TValue = unknown>({
 						<Editable.Input
 							size="sm"
 							aria-label={`Edit ${columnLabel}`}
-							className="px-2 text-sm"
+							className={cn("px-2 text-sm", alignTextClass)}
 						/>
 					</Editable.Area>
 					{showActions ? (
