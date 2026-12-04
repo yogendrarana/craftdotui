@@ -1179,38 +1179,6 @@
 			]
 		},
 		{
-			"name": "craftui-data-table-view-manager",
-			"type": "registry:component",
-			"description": "Right-side View Manager sheet add-on for craftui-data-table with saved views, density toggle, column visibility/pinning/width reset, JSON import/export, and optional persistence adapters.",
-			"dependencies": ["lucide-react", "cn"],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-sheet",
-				"@craftdotui/craftui-badge",
-				"@craftdotui/baseui-button",
-				"@craftdotui/baseui-input",
-				"@craftdotui/baseui-separator",
-				"@craftdotui/baseui-switch"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/addons/view-manager/types.ts",
-					"type": "registry:component",
-					"target": "components/ui/data-table-view-manager/types.ts"
-				},
-				{
-					"path": "packages/craftui/components/data-table/addons/view-manager/persistence-adapters.ts",
-					"type": "registry:component",
-					"target": "components/ui/data-table-view-manager/persistence-adapters.ts"
-				},
-				{
-					"path": "packages/craftui/components/data-table/addons/view-manager/index.tsx",
-					"type": "registry:component",
-					"target": "components/ui/data-table-view-manager/index.tsx"
-				}
-			]
-		},
-		{
 			"name": "craftui-data-table-virtual",
 			"type": "registry:component",
 			"description": "Row virtualization add-on for craftui-data-table powered by @tanstack/react-virtual with semantic display: grid table layout, sticky headers, pinned columns, and variable-height expanded rows.",
@@ -1458,24 +1426,6 @@
 			]
 		},
 		{
-			"name": "craftui-particles-data-table-view-manager",
-			"type": "registry:component",
-			"description": "DataTable with right-side View Manager sheet for saved views, row density, and column visibility/pinning.",
-			"dependencies": [],
-			"registryDependencies": [
-				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-data-table-view-manager",
-				"@craftdotui/craftui-badge"
-			],
-			"files": [
-				{
-					"path": "packages/craftui/components/data-table/particles/view-manager/index.tsx",
-					"type": "registry:component",
-					"target": "components/particles/data-table-view-manager.tsx"
-				}
-			]
-		},
-		{
 			"name": "craftui-particles-data-table-virtual",
 			"type": "registry:component",
 			"description": "10,000-row virtualized DataTable with sticky header and pinned columns.",
@@ -1616,6 +1566,11 @@
 					"path": "packages/craftui/components/data-table/data-table-grouping.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table/data-table-grouping.tsx"
+				},
+				{
+					"path": "packages/craftui/components/data-table/data-table-row-density-control.tsx",
+					"type": "registry:component",
+					"target": "components/ui/data-table/data-table-row-density-control.tsx"
 				},
 				{
 					"path": "packages/craftui/components/data-table/data-table.tsx",

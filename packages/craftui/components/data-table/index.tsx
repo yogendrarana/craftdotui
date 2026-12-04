@@ -181,6 +181,11 @@ export {
 	type DataTableGroupingControlProps,
 } from "./data-table-grouping";
 
+export {
+	DataTableRowDensityControl,
+	type DataTableRowDensityControlProps,
+} from "./data-table-row-density-control";
+
 /* -------------------------------------------------------------------------- */
 /* Layer 3: Dual-Mode <DataTable /> Facade                                    */
 /* -------------------------------------------------------------------------- */

@@ -334,6 +334,9 @@ export interface DataTableResolvedConfig<TData extends RowData = RowData> {
 		enabled: boolean;
 		keepPinnedRows: boolean;
 	};
+	rowDensity: {
+		enabled: boolean;
+	};
 }
 
 /* -------------------------------------------------------------------------- */
@@ -425,6 +428,7 @@ export interface UseDataTableOptions<TData extends RowData> {
 	enableRowExpansion?: FeatureProp<RowExpansionFeatureConfig<TData>>;
 	enableGrouping?: FeatureProp<GroupingFeatureConfig>;
 	enableRowPinning?: FeatureProp<RowPinningFeatureConfig>;
+	enableRowDensity?: boolean;
 
 	/* Partial controlled / uncontrolled state */
 	state?: Partial<DataTableState>;
