@@ -183,6 +183,15 @@ export interface TableViewState {
 	pageSize: number;
 }
 
+export interface SavedTableView {
+	id: string;
+	name: string;
+	state: TableViewState;
+	isDefault?: boolean;
+	createdAt: string;
+	updatedAt: string;
+}
+
 export interface StatePersistenceAdapter {
 	read: () => Partial<TableViewState> | null;
 	write: (state: TableViewState) => void;
@@ -273,6 +282,15 @@ export interface RowPinningFeatureConfig {
 	keepPinnedRows?: boolean;
 }
 
+export interface ViewsFeatureConfig {
+	/** `localStorage` key prefix used for saved views and auto-persisted state. */
+	storageKey?: string;
+	/** Auto-persist the current `TableViewState` to `localStorage` on change. Defaults to `true`. */
+	persistCurrentState?: boolean;
+	/** Initial preset views seeded when no saved views exist yet. */
+	defaultViews?: SavedTableView[];
+}
+
 export interface DataTableResolvedConfig<TData extends RowData = RowData> {
 	mode: DataTableMode;
 	sorting: {
@@ -336,6 +354,12 @@ export interface DataTableResolvedConfig<TData extends RowData = RowData> {
 	};
 	rowDensity: {
 		enabled: boolean;
+	};
+	views: {
+		enabled: boolean;
+		storageKey: string;
+		persistCurrentState: boolean;
+		defaultViews: SavedTableView[];
 	};
 }
 
@@ -429,6 +453,7 @@ export interface UseDataTableOptions<TData extends RowData> {
 	enableGrouping?: FeatureProp<GroupingFeatureConfig>;
 	enableRowPinning?: FeatureProp<RowPinningFeatureConfig>;
 	enableRowDensity?: boolean;
+	enableViews?: FeatureProp<ViewsFeatureConfig>;
 
 	/* Partial controlled / uncontrolled state */
 	state?: Partial<DataTableState>;

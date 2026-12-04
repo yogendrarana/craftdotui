@@ -25,7 +25,8 @@
 		"@craftdotui/baseui-popover",
 		"@craftdotui/baseui-select",
 		"@craftdotui/baseui-separator",
-		"@craftdotui/baseui-slider"
+		"@craftdotui/baseui-slider",
+		"@craftdotui/baseui-tooltip"
 	],
 	"files": [
 		{
@@ -127,6 +128,11 @@
 			"path": "packages/craftui/components/data-table/data-table-row-density-control.tsx",
 			"type": "registry:component",
 			"target": "components/ui/data-table/data-table-row-density-control.tsx"
+		},
+		{
+			"path": "packages/craftui/components/data-table/data-table-views-control.tsx",
+			"type": "registry:component",
+			"target": "components/ui/data-table/data-table-views-control.tsx"
 		},
 		{
 			"path": "packages/craftui/components/data-table/data-table.tsx",

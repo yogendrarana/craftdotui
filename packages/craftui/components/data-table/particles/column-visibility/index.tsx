@@ -7,7 +7,6 @@ import {
 	DataTable,
 	DataTableColumnHeader,
 	createDataTableColumnHelper,
-	type ColumnVisibilityState,
 } from "@craftdotui/craftui/components/data-table";
 
 interface Release {
@@ -100,8 +99,9 @@ const columns = columnHelper.columns([
 ]);
 
 export default function Particle() {
-	const [columnVisibility, setColumnVisibility] =
-		React.useState<ColumnVisibilityState>({ region: false });
+	const [columnVisibility, setColumnVisibility] = React.useState<
+		Record<string, boolean>
+	>({ region: false });
 
 	const hasHiddenColumns = Object.values(columnVisibility).some(
 		(visible) => visible === false,

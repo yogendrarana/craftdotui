@@ -1681,6 +1681,23 @@
 			]
 		},
 		{
+			"name": "craftui-particles-data-table-views",
+			"type": "registry:component",
+			"description": "DataTable with built-in Views popover for persisting table configuration and saving multiple named views in localStorage.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/views/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-views.tsx"
+				}
+			]
+		},
+		{
 			"name": "craftui-particles-data-table-virtual",
 			"type": "registry:component",
 			"description": "10,000-row virtualized DataTable with sticky header and pinned columns.",
@@ -1724,7 +1741,8 @@
 				"@craftdotui/baseui-popover",
 				"@craftdotui/baseui-select",
 				"@craftdotui/baseui-separator",
-				"@craftdotui/baseui-slider"
+				"@craftdotui/baseui-slider",
+				"@craftdotui/baseui-tooltip"
 			],
 			"files": [
 				{
@@ -1826,6 +1844,11 @@
 					"path": "packages/craftui/components/data-table/data-table-row-density-control.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table/data-table-row-density-control.tsx"
+				},
+				{
+					"path": "packages/craftui/components/data-table/data-table-views-control.tsx",
+					"type": "registry:component",
+					"target": "components/ui/data-table/data-table-views-control.tsx"
 				},
 				{
 					"path": "packages/craftui/components/data-table/data-table.tsx",
