@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-global-search",
+	"type": "registry:component",
+	"description": "DataTable with debounced global search across all columns.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/global-search/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-global-search.tsx"
+		}
+	]
+}

@@ -3,7 +3,6 @@
 import type * as React from "react";
 import { AlertCircleIcon, InboxIcon, RotateCcwIcon } from "lucide-react";
 import { cn } from "cn";
-import { Alert } from "@craftdotui/craftui/components/alert";
 import { Empty } from "@craftdotui/craftui/components/empty";
 import { Skeleton } from "@craftdotui/craftui/components/skeleton";
 import { Button } from "@craftdotui/baseui/components/button";
@@ -128,32 +127,40 @@ export function DataTableErrorState({
 	...props
 }: DataTableErrorStateProps) {
 	return (
-		<div
+		<Empty.Root
+			role="alert"
 			data-slot="data-table-error-state"
-			className={cn("mx-auto w-full max-w-md py-6", className)}
+			className={cn("py-10 md:py-12", className)}
 			{...props}
 		>
-			<Alert.Root variant="destructive">
-				<AlertCircleIcon aria-hidden="true" className="size-4" />
-				<Alert.Title>{title}</Alert.Title>
-				<Alert.Description className="gap-3">
-					<p>{error.message || "Failed to load table data."}</p>
-					{onRetry && (
-						<Button
-							type="button"
-							variant="outline"
-							size="sm"
-							onClick={onRetry}
-						>
-							<RotateCcwIcon
-								aria-hidden="true"
-								className="size-3.5"
-							/>
-							{retryLabel}
-						</Button>
-					)}
-				</Alert.Description>
-			</Alert.Root>
-		</div>
+			<Empty.Header className="gap-1">
+				<Empty.Media
+					variant="icon"
+					className="border-destructive/30 bg-destructive/10 text-destructive"
+				>
+					<AlertCircleIcon aria-hidden="true" className="size-5" />
+				</Empty.Media>
+				{title && <Empty.Title>{title}</Empty.Title>}
+				<Empty.Description>
+					{error.message || "Failed to load table data."}
+				</Empty.Description>
+			</Empty.Header>
+			{onRetry && (
+				<Empty.Content>
+					<Button
+						type="button"
+						variant="outline"
+						size="sm"
+						onClick={onRetry}
+					>
+						<RotateCcwIcon
+							aria-hidden="true"
+							className="size-3.5"
+						/>
+						{retryLabel}
+					</Button>
+				</Empty.Content>
+			)}
+		</Empty.Root>
 	);
 }

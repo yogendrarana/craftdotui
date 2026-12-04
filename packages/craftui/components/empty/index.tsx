@@ -56,7 +56,7 @@ function EmptyHeader({ className, render, ...props }: EmptyHeaderProps) {
 	const defaultProps = {
 		"data-slot": "empty-header",
 		className: cn(
-			"flex max-w-sm flex-col items-center gap-2 text-center",
+			"flex max-w-sm flex-col items-center gap-1 text-center",
 			className,
 		),
 	};

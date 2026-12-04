@@ -61,59 +61,119 @@ const table = useDataTable({ data, columns });
 </DataTable.Provider>
 ```
 
-## Demo
+## Examples
 
-#### Sorting
+### Pagination
+
+<ComponentCodePreview name="craftui-particles-data-table-pagination" />
+
+### Sorting
 
 <ComponentCodePreview name="craftui-particles-data-table-sortable" />
 
-#### Filtering & Global Search
+### Column Pinning
 
-<ComponentCodePreview name="craftui-data-table-particle-filtering" />
+<ComponentCodePreview name="craftui-particles-data-table-column-pinning" />
 
-#### Row Selection, Expansion & Actions
+### Column Visibility
 
-<ComponentCodePreview name="craftui-data-table-particle-row-features" />
+<ComponentCodePreview name="craftui-particles-data-table-column-visibility" />
 
-#### Grouping & Aggregations
+### Column Resizing
 
-<ComponentCodePreview name="craftui-data-table-particle-grouping" />
+<ComponentCodePreview name="craftui-particles-data-table-column-resizing" />
 
-#### Composable & External Hook
+### Column Grouping & Aggregations
+
+<ComponentCodePreview name="craftui-particles-data-table-grouping" />
+
+### Global Search
+
+<ComponentCodePreview name="craftui-particles-data-table-global-search" />
+
+### Column Filtering
+
+<ComponentCodePreview name="craftui-particles-data-table-filtering" />
+
+### Filter Presets
+
+<ComponentCodePreview name="craftui-particles-data-table-filter-presets" />
+
+### Row Selection & Bulk Actions
+
+<ComponentCodePreview name="craftui-particles-data-table-row-selection" />
+
+### Row Expansion
+
+<ComponentCodePreview name="craftui-particles-data-table-row-expansion" />
+
+### Row Pinning
+
+<ComponentCodePreview name="craftui-particles-data-table-row-pinning" />
+
+### Row Actions
+
+<ComponentCodePreview name="craftui-particles-data-table-row-actions" />
+
+### Row Context Menu
+
+<ComponentCodePreview name="craftui-particles-data-table-row-context-menu" />
+
+### Row Click
+
+<ComponentCodePreview name="craftui-particles-data-table-row-click" />
+
+### Row Density
+
+<ComponentCodePreview name="craftui-particles-data-table-row-density" />
+
+### Sticky Header & Footer
+
+<ComponentCodePreview name="craftui-particles-data-table-sticky-header-footer" />
+
+### Loading, Empty & Error States
+
+<ComponentCodePreview name="craftui-particles-data-table-states" />
+
+### Compound Composition
 
 <ComponentCodePreview name="craftui-particles-data-table-composable" />
 
-#### Server-Side Mode
+### External Hook
+
+<ComponentCodePreview name="craftui-particles-data-table-external-hook" />
+
+### Server-Side Mode
 
 <ComponentCodePreview name="craftui-particles-data-table-server-side" />
 
 ## Add-ons
 
-#### Filter Builder (`craftui-data-table-filter-builder`)
+### Filter Builder
 
 <ComponentCodePreview name="craftui-particles-data-table-filter-builder" />
 
-#### Sort Builder (`craftui-data-table-sort-builder`)
+### Sort Builder
 
 <ComponentCodePreview name="craftui-particles-data-table-sort-builder" />
 
-#### Virtualization (`craftui-data-table-virtual`)
-
-<ComponentCodePreview name="craftui-particles-data-table-virtual" />
-
-#### Drag & Drop (`craftui-data-table-dnd`)
-
-<ComponentCodePreview name="craftui-particles-data-table-dnd" />
-
-#### Export (`craftui-data-table-export`)
+### Export
 
 <ComponentCodePreview name="craftui-particles-data-table-export" />
 
-#### Inline Editing (`craftui-data-table-editable`)
+### Inline Editing
 
 <ComponentCodePreview name="craftui-particles-data-table-editable" />
 
-#### Cell Selection & Spanning (`craftui-data-table-cells`)
+### Drag & Drop
+
+<ComponentCodePreview name="craftui-particles-data-table-dnd" />
+
+### Virtualization
+
+<ComponentCodePreview name="craftui-particles-data-table-virtual" />
+
+### Cell Selection & Spanning
 
 <ComponentCodePreview name="craftui-particles-data-table-cells" />
 
@@ -126,9 +186,9 @@ const table = useDataTable({ data, columns });
 - **Row clicks**: Interactive elements (`button`, `a`, `input`, checkboxes) are ignored by `onRowClick`; add `data-row-click-ignore=""` to custom clickable elements.
 - **Adapters & tree-shaking**: Pass a `StatePersistenceAdapter` to `persistence`, an `ExcelExportAdapter` to `<DataTableExportMenu />`, or use `createDataTableHook` for a custom minimal TanStack feature subset.
 
-## Props
+## API Reference
 
-#### DataTable
+### DataTable
 
 <PropsTable
   data={[
@@ -208,7 +268,7 @@ const table = useDataTable({ data, columns });
       prop: "enableColumnPinning",
       type: "boolean | ColumnPinningFeatureConfig",
       default: "true",
-      description: "Enable sticky column pinning. Config: { defaultLeft, defaultRight }.",
+      description: "Enable sticky column pinning. Config: { defaultStart, defaultEnd }.",
     },
     {
       prop: "enableColumnOrdering",
@@ -333,7 +393,7 @@ const table = useDataTable({ data, columns });
   ]}
 />
 
-#### DataTableColumnMeta
+### DataTableColumnMeta
 
 <PropsTable
   data={[
@@ -341,7 +401,7 @@ const table = useDataTable({ data, columns });
       prop: "label",
       type: "string",
       default: "undefined",
-      description: "Display label for filters, builders, view manager, and exports.",
+      description: "Display label for filters, builders, grouping, and exports.",
     },
     {
       prop: "icon",
@@ -424,7 +484,7 @@ const table = useDataTable({ data, columns });
   ]}
 />
 
-#### DataTableSlots
+### DataTableSlots
 
 <PropsTable
   data={[
@@ -467,7 +527,7 @@ const table = useDataTable({ data, columns });
   ]}
 />
 
-#### DataTableComponentOverrides
+### DataTableComponentOverrides
 
 <PropsTable
   data={[
@@ -506,6 +566,56 @@ const table = useDataTable({ data, columns });
       type: "React.ComponentType<{ error: Error; onRetry?: () => void }>",
       default: "DataTableErrorState",
       description: "Replaces the error state view.",
+    },
+  ]}
+/>
+
+### DataTableColumnHeader
+
+<PropsTable
+  data={[
+    {
+      prop: "column",
+      type: "Column<DataTableFeatures, TData, unknown>",
+      default: "required",
+      description: "TanStack column instance passed from the column header render function.",
+    },
+    {
+      prop: "title",
+      type: "string",
+      default: "required",
+      description: "Header label displayed in the trigger button.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes for the header wrapper.",
+    },
+  ]}
+/>
+
+### DataTableRowDensityControl
+
+<PropsTable
+  data={[
+    {
+      prop: "table",
+      type: "DataTableInstance<TData>",
+      default: "context",
+      description: "Optional explicit table instance; defaults to DataTableProvider context.",
+    },
+    {
+      prop: "align",
+      type: '"start" | "center" | "end"',
+      default: '"end"',
+      description: "Popover alignment relative to the row density trigger button.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes for the trigger button.",
     },
   ]}
 />

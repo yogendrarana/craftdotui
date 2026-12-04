@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-filter-presets",
+	"type": "registry:component",
+	"description": "DataTable with quick one-click FilterPreset pills in the toolbar.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/filter-presets/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-filter-presets.tsx"
+		}
+	]
+}

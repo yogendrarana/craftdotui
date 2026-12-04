@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-row-pinning",
+	"description": "DataTable with sticky top and bottom row pinning.",
+	"dependencies": ["lucide-react"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/baseui-button"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-pinning/index.tsx",
+			"content": "\"use client\";\n\nimport { PinIcon, PinOffIcon } from \"lucide-react\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n}\n\nconst tasks: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t},\n\t{\n\t\tid: \"TASK-105\",\n\t\ttitle: \"Polish compact & comfortable density\",\n\t\towner: \"Ethan Kim\",\n\t\tstatus: \"done\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.display({\n\t\tid: \"pin\",\n\t\theader: \"Pin\",\n\t\tsize: 90,\n\t\tmeta: { align: \"left\" },\n\t\tcell: ({ row }) => {\n\t\t\tconst pinned = row.getIsPinned();\n\t\t\treturn (\n\t\t\t\t<Button\n\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\tsize=\"icon-xs\"\n\t\t\t\t\taria-label={pinned ? \"Unpin row\" : \"Pin row to top\"}\n\t\t\t\t\tonClick={() => row.pin(pinned ? false : \"top\")}\n\t\t\t\t>\n\t\t\t\t\t{pinned ? (\n\t\t\t\t\t\t<PinOffIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<PinIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t)}\n\t\t\t\t</Button>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 260,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 140,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableRowPinning\n\t\t\tinitialState={{\n\t\t\t\trowPinning: { top: [\"TASK-103\"], bottom: [] },\n\t\t\t}}\n\t\t\tcontainerClassName=\"max-h-64\"\n\t\t/>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/data-table-row-pinning.tsx"
+		}
+	],
+	"type": "registry:component"
+}

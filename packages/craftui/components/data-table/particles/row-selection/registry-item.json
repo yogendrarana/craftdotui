@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-row-selection",
+	"type": "registry:component",
+	"description": "DataTable with multi-row selection checkboxes and floating bulk actions bar.",
+	"dependencies": ["lucide-react"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/baseui-button"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-selection/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-row-selection.tsx"
+		}
+	]
+}

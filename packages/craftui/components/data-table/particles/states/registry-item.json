@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-states",
+	"type": "registry:component",
+	"description": "DataTable demonstrating built-in loading skeleton, empty state, and error state with retry.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/baseui-button"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/states/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-states.tsx"
+		}
+	]
+}

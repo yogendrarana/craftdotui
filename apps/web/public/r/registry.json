@@ -1214,14 +1214,61 @@
 			]
 		},
 		{
-			"name": "craftui-particles-data-table-composable",
+			"name": "craftui-particles-data-table-column-pinning",
 			"type": "registry:component",
-			"description": "Composable DataTable demonstrating inline compound children (Pattern B) and external useDataTable with DataTableProvider (Pattern C).",
+			"description": "DataTable with sticky left/right column pinning via defaultStart, defaultEnd, and column header menus.",
 			"dependencies": [],
 			"registryDependencies": [
 				"@craftdotui/craftui-data-table",
-				"@craftdotui/craftui-badge",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/column-pinning/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-column-pinning.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-column-resizing",
+			"type": "registry:component",
+			"description": "DataTable with drag-to-resize column headers and double-click width reset.",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-data-table"],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/column-resizing/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-column-resizing.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-column-visibility",
+			"type": "registry:component",
+			"description": "DataTable demonstrating column visibility toggling via column header menus and controlled columnVisibility state.",
+			"dependencies": ["lucide-react"],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
 				"@craftdotui/baseui-button"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/column-visibility/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-column-visibility.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-composable",
+			"type": "registry:component",
+			"description": "Composable DataTable demonstrating inline compound children (DataTable.Root, Toolbar, Content, and Pagination).",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
 			],
 			"files": [
 				{
@@ -1287,6 +1334,24 @@
 			]
 		},
 		{
+			"name": "craftui-particles-data-table-external-hook",
+			"type": "registry:component",
+			"description": "DataTable driven by an external useDataTable hook instance and DataTableProvider.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge",
+				"@craftdotui/baseui-button"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/external-hook/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-external-hook.tsx"
+				}
+			]
+		},
+		{
 			"name": "craftui-particles-data-table-filter-builder",
 			"type": "registry:component",
 			"description": "DataTable composed with the optional DataTableFilterBuilder add-on in the toolbarEnd slot.",
@@ -1305,9 +1370,26 @@
 			]
 		},
 		{
-			"name": "craftui-data-table-particle-filtering",
+			"name": "craftui-particles-data-table-filter-presets",
 			"type": "registry:component",
-			"description": "DataTable with global search, faceted multi-select pills, range slider, boolean filter, and filter presets.",
+			"description": "DataTable with quick one-click FilterPreset pills in the toolbar.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/filter-presets/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-filter-presets.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-filtering",
+			"type": "registry:component",
+			"description": "DataTable with plain column filter pills (text, select, multiSelect, range, boolean, date, and dateRange).",
 			"registryDependencies": [
 				"@craftdotui/craftui-data-table",
 				"@craftdotui/craftui-badge"
@@ -1316,12 +1398,29 @@
 				{
 					"path": "packages/craftui/components/data-table/particles/filtering/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-filtering-demo.tsx"
+					"target": "components/particles/data-table-filtering.tsx"
 				}
 			]
 		},
 		{
-			"name": "craftui-data-table-particle-grouping",
+			"name": "craftui-particles-data-table-global-search",
+			"type": "registry:component",
+			"description": "DataTable with debounced global search across all columns.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/global-search/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-global-search.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-grouping",
 			"type": "registry:component",
 			"description": "DataTable with multi-level row grouping, group expand/collapse controls, and column footer aggregations.",
 			"registryDependencies": [
@@ -1332,7 +1431,24 @@
 				{
 					"path": "packages/craftui/components/data-table/particles/grouping/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-grouping-demo.tsx"
+					"target": "components/particles/data-table-grouping.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-pagination",
+			"type": "registry:component",
+			"description": "DataTable with configurable page size, page size options, page numbers, and first/last navigation.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/pagination/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-pagination.tsx"
 				}
 			]
 		},
@@ -1354,21 +1470,126 @@
 			]
 		},
 		{
-			"name": "craftui-data-table-particle-row-features",
+			"name": "craftui-particles-data-table-row-actions",
 			"type": "registry:component",
-			"description": "DataTable showcasing multi-row selection, floating bulk actions, expandable detail sub-components, top/bottom row pinning, row actions, and context menu.",
+			"description": "DataTable with a right-pinned row actions dropdown menu via slots.renderRowActions.",
+			"dependencies": ["lucide-react"],
 			"registryDependencies": [
 				"@craftdotui/craftui-data-table",
 				"@craftdotui/craftui-badge",
-				"@craftdotui/baseui-button",
-				"@craftdotui/baseui-context-menu",
 				"@craftdotui/baseui-menu"
 			],
 			"files": [
 				{
-					"path": "packages/craftui/components/data-table/particles/row-features/index.tsx",
+					"path": "packages/craftui/components/data-table/particles/row-actions/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-row-features-demo.tsx"
+					"target": "components/particles/data-table-row-actions.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-row-click",
+			"type": "registry:component",
+			"description": "DataTable with onRowClick opening a detail Sheet while ignoring interactive row controls.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge",
+				"@craftdotui/craftui-sheet"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/row-click/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-row-click.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-row-context-menu",
+			"type": "registry:component",
+			"description": "DataTable with right-click row context menus via slots.renderRowContextMenu.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge",
+				"@craftdotui/baseui-context-menu"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/row-context-menu/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-row-context-menu.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-row-density",
+			"type": "registry:component",
+			"description": "DataTable with built-in row density control popover (compact, default, comfortable).",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/row-density/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-row-density.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-row-expansion",
+			"type": "registry:component",
+			"description": "DataTable with expandable rows and inline detail sub-components.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/row-expansion/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-row-expansion.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-row-pinning",
+			"type": "registry:component",
+			"description": "DataTable with sticky top and bottom row pinning.",
+			"dependencies": ["lucide-react"],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge",
+				"@craftdotui/baseui-button"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/row-pinning/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-row-pinning.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-row-selection",
+			"type": "registry:component",
+			"description": "DataTable with multi-row selection checkboxes and floating bulk actions bar.",
+			"dependencies": ["lucide-react"],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge",
+				"@craftdotui/baseui-button"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/row-selection/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-row-selection.tsx"
 				}
 			]
 		},
@@ -1422,6 +1643,40 @@
 					"path": "packages/craftui/components/data-table/particles/sortable/index.tsx",
 					"type": "registry:component",
 					"target": "components/particles/data-table-sortable.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-states",
+			"type": "registry:component",
+			"description": "DataTable demonstrating built-in loading skeleton, empty state, and error state with retry.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/baseui-button"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/states/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-states.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-data-table-sticky-header-footer",
+			"type": "registry:component",
+			"description": "DataTable with a scrollable body, sticky header, and sticky aggregation footer.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-data-table",
+				"@craftdotui/craftui-badge"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/data-table/particles/sticky-header-footer/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/data-table-sticky-header-footer.tsx"
 				}
 			]
 		},

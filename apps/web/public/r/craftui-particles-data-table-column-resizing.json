@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-column-resizing",
+	"description": "DataTable with drag-to-resize column headers and double-click width reset.",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-data-table"],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/column-resizing/index.tsx",
+			"content": "\"use client\";\n\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface LogEntry {\n\tid: string;\n\ttimestamp: string;\n\tservice: string;\n\tmessage: string;\n\tlatencyMs: number;\n}\n\nconst logs: LogEntry[] = [\n\t{\n\t\tid: \"LOG-101\",\n\t\ttimestamp: \"10:42:01.114\",\n\t\tservice: \"auth-api\",\n\t\tmessage: \"Issued OAuth2 refresh token for session ses_81a\",\n\t\tlatencyMs: 24,\n\t},\n\t{\n\t\tid: \"LOG-102\",\n\t\ttimestamp: \"10:42:03.409\",\n\t\tservice: \"billing-worker\",\n\t\tmessage: \"Reconciled invoice INV-402 with Stripe webhook evt_19c\",\n\t\tlatencyMs: 89,\n\t},\n\t{\n\t\tid: \"LOG-103\",\n\t\ttimestamp: \"10:42:05.872\",\n\t\tservice: \"search-indexer\",\n\t\tmessage: \"Indexed 1,240 catalog records into shard #04\",\n\t\tlatencyMs: 142,\n\t},\n\t{\n\t\tid: \"LOG-104\",\n\t\ttimestamp: \"10:42:08.015\",\n\t\tservice: \"edge-router\",\n\t\tmessage: \"Served cached manifest bundle (HIT, 14.2 KB)\",\n\t\tlatencyMs: 6,\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<LogEntry>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 100,\n\t\tminSize: 80,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"timestamp\", {\n\t\theader: \"Timestamp\",\n\t\tsize: 140,\n\t\tminSize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"service\", {\n\t\theader: \"Service\",\n\t\tsize: 150,\n\t\tminSize: 100,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"message\", {\n\t\theader: \"Message\",\n\t\tsize: 320,\n\t\tminSize: 160,\n\t}),\n\tcolumnHelper.accessor(\"latencyMs\", {\n\t\theader: \"Latency\",\n\t\tsize: 100,\n\t\tminSize: 80,\n\t\tmeta: { align: \"right\" },\n\t\tcell: (info) => <span className=\"font-mono\">{info.getValue()}ms</span>,\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={logs}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableColumnResizing={{ mode: \"onChange\" }}\n\t\t\tslots={{\n\t\t\t\ttoolbarStart: (\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tDrag any header border handle to resize columns.\n\t\t\t\t\t\tDouble-click to reset.\n\t\t\t\t\t</span>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/data-table-column-resizing.tsx"
+		}
+	],
+	"type": "registry:component"
+}

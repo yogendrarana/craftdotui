@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-column-resizing",
+	"type": "registry:component",
+	"description": "DataTable with drag-to-resize column headers and double-click width reset.",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-data-table"],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/column-resizing/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-column-resizing.tsx"
+		}
+	]
+}

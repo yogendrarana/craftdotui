@@ -4,8 +4,6 @@ import { Badge } from "@craftdotui/craftui/components/badge";
 import {
 	createDataTableColumnHelper,
 	DataTable,
-	DataTableColumnHeader,
-	type FilterPreset,
 } from "@craftdotui/craftui/components/data-table";
 
 interface Issue {
@@ -89,43 +87,6 @@ const STATUS_BADGE = {
 	canceled: "destructive",
 } as const;
 
-const PRESETS: FilterPreset[] = [
-	{
-		id: "open",
-		label: "Open",
-		filters: {
-			id: "preset-open",
-			joinOperator: "and",
-			rules: [
-				{
-					id: "open-status",
-					columnId: "status",
-					operator: "in",
-					value: ["todo", "in-progress"],
-					variant: "multiSelect",
-				},
-			],
-		},
-	},
-	{
-		id: "high-priority",
-		label: "High Priority",
-		filters: {
-			id: "preset-high-priority",
-			joinOperator: "and",
-			rules: [
-				{
-					id: "hp-priority",
-					columnId: "priority",
-					operator: "in",
-					value: ["high"],
-					variant: "select",
-				},
-			],
-		},
-	},
-];
-
 const columnHelper = createDataTableColumnHelper<Issue>();
 
 const columns = columnHelper.columns([
@@ -134,9 +95,7 @@ const columns = columnHelper.columns([
 		size: 110,
 	}),
 	columnHelper.accessor("title", {
-		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Title" />
-		),
+		header: "Title",
 		size: 280,
 		meta: {
 			label: "Title",
@@ -145,9 +104,7 @@ const columns = columnHelper.columns([
 		},
 	}),
 	columnHelper.accessor("status", {
-		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Status" />
-		),
+		header: "Status",
 		size: 130,
 		cell: ({ getValue }) => {
 			const val = getValue();
@@ -169,9 +126,7 @@ const columns = columnHelper.columns([
 		},
 	}),
 	columnHelper.accessor("priority", {
-		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Priority" />
-		),
+		header: "Priority",
 		size: 110,
 		meta: {
 			label: "Priority",
@@ -184,9 +139,7 @@ const columns = columnHelper.columns([
 		},
 	}),
 	columnHelper.accessor("hours", {
-		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Est. Hours" />
-		),
+		header: "Est. Hours",
 		size: 110,
 		meta: {
 			label: "Est. Hours",
@@ -207,9 +160,7 @@ const columns = columnHelper.columns([
 		cell: ({ getValue }) => (getValue() ? "Yes" : "No"),
 	}),
 	columnHelper.accessor("createdAt", {
-		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Created" />
-		),
+		header: "Created",
 		size: 130,
 		meta: {
 			label: "Created",
@@ -223,9 +174,7 @@ const columns = columnHelper.columns([
 			}),
 	}),
 	columnHelper.accessor("dueDate", {
-		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Due Date" />
-		),
+		header: "Due Date",
 		size: 130,
 		meta: {
 			label: "Due Date",
@@ -246,10 +195,10 @@ export default function DataTableFilteringParticle() {
 			<DataTable
 				data={ISSUES}
 				columns={columns}
-				enableColumnPinning={{ defaultStart: ["id"] }}
-				enableGlobalSearch={{ placeholder: "Search issues..." }}
-				enableFiltering={{ presets: PRESETS }}
-				enablePagination={{ pageSize: 5, pageSizeOptions: [5, 10] }}
+				enableGlobalSearch={false}
+				enablePagination={false}
+				enableSorting={false}
+				enableColumnPinning={false}
 			/>
 		</div>
 	);

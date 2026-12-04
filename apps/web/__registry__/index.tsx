@@ -3085,19 +3085,148 @@ export const Registry: Record<string, any> = {
 							return LazyComp;
 						})(),
           },
-          "craftui-particles-data-table-composable": {
-            name: "craftui-particles-data-table-composable",
-            description: "Composable DataTable demonstrating inline compound children (Pattern B) and external useDataTable with DataTableProvider (Pattern C).",
+          "craftui-particles-data-table-column-pinning": {
+            name: "craftui-particles-data-table-column-pinning",
+            description: "DataTable with sticky left/right column pinning via defaultStart, defaultEnd, and column header menus.",
             type: "registry:component",
             dependencies: [],
             devDependencies: undefined,
-            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/baseui-button"],
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/column-pinning/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-column-pinning.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tDataTableColumnHeader,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ServiceEndpoint {\n\tservice: string;\n\tregion: string;\n\tmethod: string;\n\tlatencyMs: number;\n\tuptime: string;\n\tstatus: \"Healthy\" | \"Degraded\";\n\towner: string;\n}\n\nconst endpoints: ServiceEndpoint[] = [\n\t{\n\t\tservice: \"auth-api\",\n\t\tregion: \"us-east-1\",\n\t\tmethod: \"POST\",\n\t\tlatencyMs: 38,\n\t\tuptime: \"99.98%\",\n\t\tstatus: \"Healthy\",\n\t\towner: \"Maya Lin\",\n\t},\n\t{\n\t\tservice: \"billing-worker\",\n\t\tregion: \"eu-west-1\",\n\t\tmethod: \"POST\",\n\t\tlatencyMs: 112,\n\t\tuptime: \"99.91%\",\n\t\tstatus: \"Healthy\",\n\t\towner: \"Liam Patel\",\n\t},\n\t{\n\t\tservice: \"search-indexer\",\n\t\tregion: \"us-west-2\",\n\t\tmethod: \"GET\",\n\t\tlatencyMs: 245,\n\t\tuptime: \"98.40%\",\n\t\tstatus: \"Degraded\",\n\t\towner: \"Aria Chen\",\n\t},\n\t{\n\t\tservice: \"webhook-dispatcher\",\n\t\tregion: \"ap-south-1\",\n\t\tmethod: \"POST\",\n\t\tlatencyMs: 64,\n\t\tuptime: \"99.95%\",\n\t\tstatus: \"Healthy\",\n\t\towner: \"Noah Brooks\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ServiceEndpoint>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"service\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Service\" />\n\t\t),\n\t\tsize: 180,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"region\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Region\" />\n\t\t),\n\t\tsize: 160,\n\t}),\n\tcolumnHelper.accessor(\"method\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Method\" />\n\t\t),\n\t\tsize: 140,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"latencyMs\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Latency\" />\n\t\t),\n\t\tsize: 150,\n\t\tmeta: { align: \"right\" },\n\t\tcell: (info) => <span className=\"font-mono\">{info.getValue()}ms</span>,\n\t}),\n\tcolumnHelper.accessor(\"uptime\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Uptime\" />\n\t\t),\n\t\tsize: 140,\n\t\tmeta: { align: \"right\" },\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Owner\" />\n\t\t),\n\t\tsize: 160,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Status\" />\n\t\t),\n\t\tsize: 130,\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={status === \"Healthy\" ? \"success\" : \"warning\"}\n\t\t\t\t\tsize=\"sm\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={endpoints}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableColumnVisibility={false}\n\t\t\tenableColumnPinning={{\n\t\t\t\tdefaultStart: [\"service\"],\n\t\t\t\tdefaultEnd: [\"status\"],\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-column-pinning',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/column-pinning/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-column-resizing": {
+            name: "craftui-particles-data-table-column-resizing",
+            description: "DataTable with drag-to-resize column headers and double-click width reset.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/column-resizing/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-column-resizing.tsx",
+    "content": "\"use client\";\n\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface LogEntry {\n\tid: string;\n\ttimestamp: string;\n\tservice: string;\n\tmessage: string;\n\tlatencyMs: number;\n}\n\nconst logs: LogEntry[] = [\n\t{\n\t\tid: \"LOG-101\",\n\t\ttimestamp: \"10:42:01.114\",\n\t\tservice: \"auth-api\",\n\t\tmessage: \"Issued OAuth2 refresh token for session ses_81a\",\n\t\tlatencyMs: 24,\n\t},\n\t{\n\t\tid: \"LOG-102\",\n\t\ttimestamp: \"10:42:03.409\",\n\t\tservice: \"billing-worker\",\n\t\tmessage: \"Reconciled invoice INV-402 with Stripe webhook evt_19c\",\n\t\tlatencyMs: 89,\n\t},\n\t{\n\t\tid: \"LOG-103\",\n\t\ttimestamp: \"10:42:05.872\",\n\t\tservice: \"search-indexer\",\n\t\tmessage: \"Indexed 1,240 catalog records into shard #04\",\n\t\tlatencyMs: 142,\n\t},\n\t{\n\t\tid: \"LOG-104\",\n\t\ttimestamp: \"10:42:08.015\",\n\t\tservice: \"edge-router\",\n\t\tmessage: \"Served cached manifest bundle (HIT, 14.2 KB)\",\n\t\tlatencyMs: 6,\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<LogEntry>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 100,\n\t\tminSize: 80,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"timestamp\", {\n\t\theader: \"Timestamp\",\n\t\tsize: 140,\n\t\tminSize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"service\", {\n\t\theader: \"Service\",\n\t\tsize: 150,\n\t\tminSize: 100,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"message\", {\n\t\theader: \"Message\",\n\t\tsize: 320,\n\t\tminSize: 160,\n\t}),\n\tcolumnHelper.accessor(\"latencyMs\", {\n\t\theader: \"Latency\",\n\t\tsize: 100,\n\t\tminSize: 80,\n\t\tmeta: { align: \"right\" },\n\t\tcell: (info) => <span className=\"font-mono\">{info.getValue()}ms</span>,\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={logs}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableColumnResizing={{ mode: \"onChange\" }}\n\t\t\tslots={{\n\t\t\t\ttoolbarStart: (\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tDrag any header border handle to resize columns.\n\t\t\t\t\t\tDouble-click to reset.\n\t\t\t\t\t</span>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-column-resizing',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/column-resizing/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-column-visibility": {
+            name: "craftui-particles-data-table-column-visibility",
+            description: "DataTable demonstrating column visibility toggling via column header menus and controlled columnVisibility state.",
+            type: "registry:component",
+            dependencies: ["lucide-react"],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/baseui-button"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/column-visibility/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-column-visibility.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { RotateCcwIcon } from \"lucide-react\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport {\n\tDataTable,\n\tDataTableColumnHeader,\n\tcreateDataTableColumnHelper,\n\ttype ColumnVisibilityState,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Release {\n\tversion: string;\n\tchannel: string;\n\tauthor: string;\n\tregion: string;\n\tcommits: number;\n\treleasedAt: string;\n}\n\nconst releases: Release[] = [\n\t{\n\t\tversion: \"v2.14.0\",\n\t\tchannel: \"Stable\",\n\t\tauthor: \"Maya Lin\",\n\t\tregion: \"us-east-1\",\n\t\tcommits: 24,\n\t\treleasedAt: \"2026-02-18\",\n\t},\n\t{\n\t\tversion: \"v2.14.1-rc.1\",\n\t\tchannel: \"Canary\",\n\t\tauthor: \"Liam Patel\",\n\t\tregion: \"eu-west-1\",\n\t\tcommits: 7,\n\t\treleasedAt: \"2026-02-20\",\n\t},\n\t{\n\t\tversion: \"v2.13.4\",\n\t\tchannel: \"Stable\",\n\t\tauthor: \"Aria Chen\",\n\t\tregion: \"ap-south-1\",\n\t\tcommits: 12,\n\t\treleasedAt: \"2026-02-10\",\n\t},\n\t{\n\t\tversion: \"v2.13.3\",\n\t\tchannel: \"LTS\",\n\t\tauthor: \"Noah Brooks\",\n\t\tregion: \"us-west-2\",\n\t\tcommits: 5,\n\t\treleasedAt: \"2026-02-02\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Release>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"version\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Version\" />\n\t\t),\n\t\tsize: 140,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono font-medium\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"channel\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Channel\" />\n\t\t),\n\t\tsize: 120,\n\t}),\n\tcolumnHelper.accessor(\"author\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Author\" />\n\t\t),\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"region\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Region\" />\n\t\t),\n\t\tsize: 130,\n\t}),\n\tcolumnHelper.accessor(\"commits\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Commits\" />\n\t\t),\n\t\tsize: 110,\n\t\tmeta: { align: \"right\" },\n\t}),\n\tcolumnHelper.accessor(\"releasedAt\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Released\" />\n\t\t),\n\t\tsize: 130,\n\t}),\n]);\n\nexport default function Particle() {\n\tconst [columnVisibility, setColumnVisibility] =\n\t\tReact.useState<ColumnVisibilityState>({ region: false });\n\n\tconst hasHiddenColumns = Object.values(columnVisibility).some(\n\t\t(visible) => visible === false,\n\t);\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={releases}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableColumnPinning={false}\n\t\t\tenableColumnVisibility={{ defaultHidden: [\"region\"] }}\n\t\t\tstate={{ columnVisibility }}\n\t\t\tonColumnVisibilityChange={setColumnVisibility}\n\t\t\tslots={{\n\t\t\t\ttoolbarStart: (\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tOpen any column header menu to hide columns.{\" \"}\n\t\t\t\t\t\t<code>region</code> starts hidden.\n\t\t\t\t\t</span>\n\t\t\t\t),\n\t\t\t\ttoolbarEnd: hasHiddenColumns ? (\n\t\t\t\t\t<Button\n\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\tonClick={() => setColumnVisibility({})}\n\t\t\t\t\t>\n\t\t\t\t\t\t<RotateCcwIcon className=\"size-3.5\" />\n\t\t\t\t\t\t<span>Show all columns</span>\n\t\t\t\t\t</Button>\n\t\t\t\t) : null,\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-column-visibility',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/column-visibility/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-composable": {
+            name: "craftui-particles-data-table-composable",
+            description: "Composable DataTable demonstrating inline compound children (DataTable.Root, Toolbar, Content, and Pagination).",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
             files: [
   {
     "path": "packages/craftui/components/data-table/particles/composable/index.tsx",
     "type": "registry:component",
     "target": "components/particles/data-table-composable.tsx",
-    "content": "\"use client\";\n\nimport { Button } from \"@/components/baseui/components/button\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tDataTableColumnHeader,\n\tDataTableContent,\n\tDataTablePagination,\n\tDataTableProvider,\n\tcreateDataTableColumnHelper,\n\tuseDataTable,\n\tuseDataTableSelector,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Member {\n\tid: string;\n\tname: string;\n\trole: string;\n\tdepartment: string;\n}\n\nconst members: Member[] = [\n\t{\n\t\tid: \"m1\",\n\t\tname: \"Ada Lovelace\",\n\t\trole: \"Staff Engineer\",\n\t\tdepartment: \"Core\",\n\t},\n\t{\n\t\tid: \"m2\",\n\t\tname: \"Grace Hopper\",\n\t\trole: \"Principal Architect\",\n\t\tdepartment: \"Platform\",\n\t},\n\t{ id: \"m3\", name: \"Alan Turing\", role: \"Research Lead\", department: \"AI\" },\n\t{\n\t\tid: \"m4\",\n\t\tname: \"Margaret Hamilton\",\n\t\trole: \"Director\",\n\t\tdepartment: \"Reliability\",\n\t},\n\t{\n\t\tid: \"m5\",\n\t\tname: \"Linus Torvalds\",\n\t\trole: \"Maintainer\",\n\t\tdepartment: \"Systems\",\n\t},\n\t{\n\t\tid: \"m6\",\n\t\tname: \"Barbara Liskov\",\n\t\trole: \"Distinguished Engineer\",\n\t\tdepartment: \"Core\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Member>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"name\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Name\" />\n\t\t),\n\t\tsize: 180,\n\t}),\n\tcolumnHelper.accessor(\"role\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Role\" />\n\t\t),\n\t\tsize: 190,\n\t}),\n\tcolumnHelper.accessor(\"department\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Department\" />\n\t\t),\n\t\tsize: 130,\n\t\tcell: (info) => (\n\t\t\t<Badge variant=\"outline\" size=\"sm\">\n\t\t\t\t{info.getValue()}\n\t\t\t</Badge>\n\t\t),\n\t}),\n]);\n\nfunction SortSummaryBadge() {\n\tconst sorting = useDataTableSelector((state) => state.sorting);\n\tconst label =\n\t\tsorting.length === 0\n\t\t\t? \"Unsorted\"\n\t\t\t: sorting\n\t\t\t\t\t.map((s) => `${s.id} (${s.desc ? \"desc\" : \"asc\"})`)\n\t\t\t\t\t.join(\", \");\n\n\treturn (\n\t\t<Badge variant=\"secondary\" size=\"sm\">\n\t\t\tSort: {label}\n\t\t</Badge>\n\t);\n}\n\nfunction ExternalProviderSection() {\n\tconst table = useDataTable({\n\t\tdata: members,\n\t\tcolumns,\n\t\tenablePagination: { pageSize: 3, pageSizeOptions: [3, 6] },\n\t});\n\n\treturn (\n\t\t<div className=\"space-y-2\">\n\t\t\t<div className=\"flex items-center justify-between gap-2\">\n\t\t\t\t<p className=\"text-xs font-medium text-muted-foreground\">\n\t\t\t\t\tPattern C: useDataTable + DataTableProvider\n\t\t\t\t</p>\n\t\t\t\t<div className=\"flex items-center gap-2\">\n\t\t\t\t\t<Button\n\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\tonClick={() => table.resetAll()}\n\t\t\t\t\t>\n\t\t\t\t\t\tReset table\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<DataTableProvider table={table}>\n\t\t\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t<SortSummaryBadge />\n\t\t\t\t\t</div>\n\t\t\t\t\t<DataTableContent />\n\t\t\t\t\t<DataTablePagination />\n\t\t\t\t</div>\n\t\t\t</DataTableProvider>\n\t\t</div>\n\t);\n}\n\nexport default function Particle() {\n\treturn (\n\t\t<div className=\"flex w-full flex-col gap-8\">\n\t\t\t<div className=\"space-y-2\">\n\t\t\t\t<p className=\"text-xs font-medium text-muted-foreground\">\n\t\t\t\t\tPattern B: Inline Compound Composition\n\t\t\t\t</p>\n\t\t\t\t<DataTable\n\t\t\t\t\tdata={members}\n\t\t\t\t\tcolumns={columns}\n\t\t\t\t\tenablePagination={{ pageSize: 3, pageSizeOptions: [3, 6] }}\n\t\t\t\t>\n\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t<SortSummaryBadge />\n\t\t\t\t\t</div>\n\t\t\t\t\t<DataTable.Content />\n\t\t\t\t\t<DataTable.Pagination />\n\t\t\t\t</DataTable>\n\t\t\t</div>\n\n\t\t\t<ExternalProviderSection />\n\t\t</div>\n\t);\n}"
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tDataTableColumnHeader,\n\tcreateDataTableColumnHelper,\n\tuseDataTableSelector,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Member {\n\tid: string;\n\tname: string;\n\trole: string;\n\tdepartment: string;\n}\n\nconst members: Member[] = [\n\t{\n\t\tid: \"m1\",\n\t\tname: \"Ada Lovelace\",\n\t\trole: \"Staff Engineer\",\n\t\tdepartment: \"Core\",\n\t},\n\t{\n\t\tid: \"m2\",\n\t\tname: \"Grace Hopper\",\n\t\trole: \"Principal Architect\",\n\t\tdepartment: \"Platform\",\n\t},\n\t{ id: \"m3\", name: \"Alan Turing\", role: \"Research Lead\", department: \"AI\" },\n\t{\n\t\tid: \"m4\",\n\t\tname: \"Margaret Hamilton\",\n\t\trole: \"Director\",\n\t\tdepartment: \"Reliability\",\n\t},\n\t{\n\t\tid: \"m5\",\n\t\tname: \"Linus Torvalds\",\n\t\trole: \"Maintainer\",\n\t\tdepartment: \"Systems\",\n\t},\n\t{\n\t\tid: \"m6\",\n\t\tname: \"Barbara Liskov\",\n\t\trole: \"Distinguished Engineer\",\n\t\tdepartment: \"Core\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Member>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"name\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Name\" />\n\t\t),\n\t\tsize: 180,\n\t}),\n\tcolumnHelper.accessor(\"role\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Role\" />\n\t\t),\n\t\tsize: 190,\n\t}),\n\tcolumnHelper.accessor(\"department\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Department\" />\n\t\t),\n\t\tsize: 130,\n\t\tcell: (info) => (\n\t\t\t<Badge variant=\"outline\" size=\"sm\">\n\t\t\t\t{info.getValue()}\n\t\t\t</Badge>\n\t\t),\n\t}),\n]);\n\nfunction SortSummaryBadge() {\n\tconst sorting = useDataTableSelector((state) => state.sorting);\n\tconst label =\n\t\tsorting.length === 0\n\t\t\t? \"Unsorted\"\n\t\t\t: sorting\n\t\t\t\t\t.map((s) => `${s.id} (${s.desc ? \"desc\" : \"asc\"})`)\n\t\t\t\t\t.join(\", \");\n\n\treturn (\n\t\t<Badge variant=\"secondary\" size=\"sm\">\n\t\t\tSort: {label}\n\t\t</Badge>\n\t);\n}\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable.Root\n\t\t\tdata={members}\n\t\t\tcolumns={columns}\n\t\t\tenablePagination={{ pageSize: 3, pageSizeOptions: [3, 6] }}\n\t\t>\n\t\t\t<DataTable.Toolbar>\n\t\t\t\t<DataTable.GlobalSearch />\n\t\t\t\t<SortSummaryBadge />\n\t\t\t</DataTable.Toolbar>\n\t\t\t<DataTable.Content />\n\t\t\t<DataTable.Pagination />\n\t\t</DataTable.Root>\n\t);\n}"
   }
 ],
             keywords: [],
@@ -3257,6 +3386,49 @@ export const Registry: Record<string, any> = {
 							return LazyComp;
 						})(),
           },
+          "craftui-particles-data-table-external-hook": {
+            name: "craftui-particles-data-table-external-hook",
+            description: "DataTable driven by an external useDataTable hook instance and DataTableProvider.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/baseui-button"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/external-hook/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-external-hook.tsx",
+    "content": "\"use client\";\n\nimport { Button } from \"@/components/baseui/components/button\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTableColumnHeader,\n\tDataTableContent,\n\tDataTablePagination,\n\tDataTableProvider,\n\tcreateDataTableColumnHelper,\n\tuseDataTable,\n\tuseDataTableSelector,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Member {\n\tid: string;\n\tname: string;\n\trole: string;\n\tdepartment: string;\n}\n\nconst members: Member[] = [\n\t{\n\t\tid: \"m1\",\n\t\tname: \"Ada Lovelace\",\n\t\trole: \"Staff Engineer\",\n\t\tdepartment: \"Core\",\n\t},\n\t{\n\t\tid: \"m2\",\n\t\tname: \"Grace Hopper\",\n\t\trole: \"Principal Architect\",\n\t\tdepartment: \"Platform\",\n\t},\n\t{ id: \"m3\", name: \"Alan Turing\", role: \"Research Lead\", department: \"AI\" },\n\t{\n\t\tid: \"m4\",\n\t\tname: \"Margaret Hamilton\",\n\t\trole: \"Director\",\n\t\tdepartment: \"Reliability\",\n\t},\n\t{\n\t\tid: \"m5\",\n\t\tname: \"Linus Torvalds\",\n\t\trole: \"Maintainer\",\n\t\tdepartment: \"Systems\",\n\t},\n\t{\n\t\tid: \"m6\",\n\t\tname: \"Barbara Liskov\",\n\t\trole: \"Distinguished Engineer\",\n\t\tdepartment: \"Core\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Member>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"name\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Name\" />\n\t\t),\n\t\tsize: 180,\n\t}),\n\tcolumnHelper.accessor(\"role\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Role\" />\n\t\t),\n\t\tsize: 190,\n\t}),\n\tcolumnHelper.accessor(\"department\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Department\" />\n\t\t),\n\t\tsize: 130,\n\t\tcell: (info) => (\n\t\t\t<Badge variant=\"outline\" size=\"sm\">\n\t\t\t\t{info.getValue()}\n\t\t\t</Badge>\n\t\t),\n\t}),\n]);\n\nfunction SortSummaryBadge() {\n\tconst sorting = useDataTableSelector((state) => state.sorting);\n\tconst label =\n\t\tsorting.length === 0\n\t\t\t? \"Unsorted\"\n\t\t\t: sorting\n\t\t\t\t\t.map((s) => `${s.id} (${s.desc ? \"desc\" : \"asc\"})`)\n\t\t\t\t\t.join(\", \");\n\n\treturn (\n\t\t<Badge variant=\"secondary\" size=\"sm\">\n\t\t\tSort: {label}\n\t\t</Badge>\n\t);\n}\n\nexport default function Particle() {\n\tconst table = useDataTable({\n\t\tdata: members,\n\t\tcolumns,\n\t\tenablePagination: { pageSize: 3, pageSizeOptions: [3, 6] },\n\t});\n\n\treturn (\n\t\t<DataTableProvider table={table}>\n\t\t\t<div className=\"flex w-full flex-col gap-3\">\n\t\t\t\t<div className=\"flex items-center justify-between gap-2\">\n\t\t\t\t\t<SortSummaryBadge />\n\t\t\t\t\t<Button\n\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\tonClick={() => table.resetAll()}\n\t\t\t\t\t>\n\t\t\t\t\t\tReset table\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t\t<DataTableContent />\n\t\t\t\t<DataTablePagination />\n\t\t\t</div>\n\t\t</DataTableProvider>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-external-hook',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/external-hook/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
           "craftui-particles-data-table-filter-builder": {
             name: "craftui-particles-data-table-filter-builder",
             description: "DataTable composed with the optional DataTableFilterBuilder add-on in the toolbarEnd slot.",
@@ -3300,9 +3472,52 @@ export const Registry: Record<string, any> = {
 							return LazyComp;
 						})(),
           },
-          "craftui-data-table-particle-filtering": {
-            name: "craftui-data-table-particle-filtering",
-            description: "DataTable with global search, faceted multi-select pills, range slider, boolean filter, and filter presets.",
+          "craftui-particles-data-table-filter-presets": {
+            name: "craftui-particles-data-table-filter-presets",
+            description: "DataTable with quick one-click FilterPreset pills in the toolbar.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/filter-presets/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-filter-presets.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n\ttype FilterPreset,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Ticket {\n\tid: string;\n\ttitle: string;\n\tstatus: \"open\" | \"in-progress\" | \"closed\";\n\tpriority: \"low\" | \"medium\" | \"high\";\n\thours: number;\n}\n\nconst tickets: Ticket[] = [\n\t{\n\t\tid: \"TCK-101\",\n\t\ttitle: \"Fix sticky header z-index overlap\",\n\t\tstatus: \"open\",\n\t\tpriority: \"high\",\n\t\thours: 4,\n\t},\n\t{\n\t\tid: \"TCK-102\",\n\t\ttitle: \"Add keyboard shortcut to clear search\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"medium\",\n\t\thours: 2,\n\t},\n\t{\n\t\tid: \"TCK-103\",\n\t\ttitle: \"Optimize virtualized row measurements\",\n\t\tstatus: \"closed\",\n\t\tpriority: \"low\",\n\t\thours: 6,\n\t},\n\t{\n\t\tid: \"TCK-104\",\n\t\ttitle: \"Support custom Excel exporter adapter\",\n\t\tstatus: \"open\",\n\t\tpriority: \"high\",\n\t\thours: 8,\n\t},\n\t{\n\t\tid: \"TCK-105\",\n\t\ttitle: \"Polish pagination page-size selector\",\n\t\tstatus: \"closed\",\n\t\tpriority: \"medium\",\n\t\thours: 3,\n\t},\n];\n\nconst presets: FilterPreset[] = [\n\t{\n\t\tid: \"open\",\n\t\tlabel: \"Open\",\n\t\tfilters: {\n\t\t\tid: \"preset-open\",\n\t\t\tjoinOperator: \"and\",\n\t\t\trules: [\n\t\t\t\t{\n\t\t\t\t\tid: \"open-status\",\n\t\t\t\t\tcolumnId: \"status\",\n\t\t\t\t\toperator: \"in\",\n\t\t\t\t\tvalue: [\"open\", \"in-progress\"],\n\t\t\t\t\tvariant: \"multiSelect\",\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t},\n\t{\n\t\tid: \"high-priority\",\n\t\tlabel: \"High Priority\",\n\t\tfilters: {\n\t\t\tid: \"preset-high-priority\",\n\t\t\tjoinOperator: \"and\",\n\t\t\trules: [\n\t\t\t\t{\n\t\t\t\t\tid: \"hp-priority\",\n\t\t\t\t\tcolumnId: \"priority\",\n\t\t\t\t\toperator: \"in\",\n\t\t\t\t\tvalue: [\"high\"],\n\t\t\t\t\tvariant: \"select\",\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t},\n];\n\nconst statusVariantMap = {\n\topen: \"info\",\n\t\"in-progress\": \"warning\",\n\tclosed: \"success\",\n} as const;\n\nconst columnHelper = createDataTableColumnHelper<Ticket>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 100,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Title\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={statusVariantMap[status]} size=\"sm\">\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"priority\", {\n\t\theader: \"Priority\",\n\t\tsize: 110,\n\t}),\n\tcolumnHelper.accessor(\"hours\", {\n\t\theader: \"Est. Hours\",\n\t\tsize: 100,\n\t\tmeta: { align: \"right\" },\n\t\tcell: (info) => `${info.getValue()}h`,\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tickets}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableFiltering={{ presets }}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-filter-presets',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/filter-presets/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-filtering": {
+            name: "craftui-particles-data-table-filtering",
+            description: "DataTable with plain column filter pills (text, select, multiSelect, range, boolean, date, and dateRange).",
             type: "registry:component",
             dependencies: undefined,
             devDependencies: undefined,
@@ -3311,12 +3526,12 @@ export const Registry: Record<string, any> = {
   {
     "path": "packages/craftui/components/data-table/particles/filtering/index.tsx",
     "type": "registry:component",
-    "target": "components/ui/data-table-filtering-demo.tsx",
-    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n\tDataTableColumnHeader,\n\ttype FilterPreset,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Issue {\n\tid: string;\n\ttitle: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\" | \"canceled\";\n\tpriority: \"low\" | \"medium\" | \"high\";\n\thours: number;\n\tbillable: boolean;\n\tcreatedAt: string;\n\tdueDate: string;\n}\n\nconst ISSUES: Issue[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement TanStack Table v9 core hook\",\n\t\tstatus: \"done\",\n\t\tpriority: \"high\",\n\t\thours: 14,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-05T09:00:00.000Z\",\n\t\tdueDate: \"2026-11-12T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Build faceted multi-select filter pills\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"high\",\n\t\thours: 8,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-12T10:30:00.000Z\",\n\t\tdueDate: \"2026-11-20T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Add range slider filter for estimated hours\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"medium\",\n\t\thours: 5,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-14T14:00:00.000Z\",\n\t\tdueDate: \"2026-11-24T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Document server-side query serialization\",\n\t\tstatus: \"todo\",\n\t\tpriority: \"low\",\n\t\thours: 3,\n\t\tbillable: false,\n\t\tcreatedAt: \"2026-11-18T11:00:00.000Z\",\n\t\tdueDate: \"2026-11-28T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-105\",\n\t\ttitle: \"Audit keyboard navigation and ARIA roles\",\n\t\tstatus: \"todo\",\n\t\tpriority: \"medium\",\n\t\thours: 6,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-20T16:00:00.000Z\",\n\t\tdueDate: \"2026-12-02T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-106\",\n\t\ttitle: \"Remove legacy v8 table adapter\",\n\t\tstatus: \"canceled\",\n\t\tpriority: \"low\",\n\t\thours: 2,\n\t\tbillable: false,\n\t\tcreatedAt: \"2026-11-21T08:15:00.000Z\",\n\t\tdueDate: \"2026-12-05T17:00:00.000Z\",\n\t},\n];\n\nconst STATUS_BADGE = {\n\ttodo: \"outline\",\n\t\"in-progress\": \"info\",\n\tdone: \"success\",\n\tcanceled: \"destructive\",\n} as const;\n\nconst PRESETS: FilterPreset[] = [\n\t{\n\t\tid: \"open\",\n\t\tlabel: \"Open\",\n\t\tfilters: {\n\t\t\tid: \"preset-open\",\n\t\t\tjoinOperator: \"and\",\n\t\t\trules: [\n\t\t\t\t{\n\t\t\t\t\tid: \"open-status\",\n\t\t\t\t\tcolumnId: \"status\",\n\t\t\t\t\toperator: \"in\",\n\t\t\t\t\tvalue: [\"todo\", \"in-progress\"],\n\t\t\t\t\tvariant: \"multiSelect\",\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t},\n\t{\n\t\tid: \"high-priority\",\n\t\tlabel: \"High Priority\",\n\t\tfilters: {\n\t\t\tid: \"preset-high-priority\",\n\t\t\tjoinOperator: \"and\",\n\t\t\trules: [\n\t\t\t\t{\n\t\t\t\t\tid: \"hp-priority\",\n\t\t\t\t\tcolumnId: \"priority\",\n\t\t\t\t\toperator: \"in\",\n\t\t\t\t\tvalue: [\"high\"],\n\t\t\t\t\tvariant: \"select\",\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Issue>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"Task\",\n\t\tsize: 110,\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Title\" />\n\t\t),\n\t\tsize: 280,\n\t\tmeta: {\n\t\t\tlabel: \"Title\",\n\t\t\tfilterVariant: \"text\",\n\t\t\tplaceholder: \"Contains text...\",\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Status\" />\n\t\t),\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst val = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={STATUS_BADGE[val]} size=\"sm\">\n\t\t\t\t\t{val}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t\tmeta: {\n\t\t\tlabel: \"Status\",\n\t\t\tfilterVariant: \"multiSelect\",\n\t\t\toptions: [\n\t\t\t\t{ label: \"Todo\", value: \"todo\" },\n\t\t\t\t{ label: \"In Progress\", value: \"in-progress\" },\n\t\t\t\t{ label: \"Done\", value: \"done\" },\n\t\t\t\t{ label: \"Canceled\", value: \"canceled\" },\n\t\t\t],\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"priority\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Priority\" />\n\t\t),\n\t\tsize: 110,\n\t\tmeta: {\n\t\t\tlabel: \"Priority\",\n\t\t\tfilterVariant: \"select\",\n\t\t\toptions: [\n\t\t\t\t{ label: \"High\", value: \"high\" },\n\t\t\t\t{ label: \"Medium\", value: \"medium\" },\n\t\t\t\t{ label: \"Low\", value: \"low\" },\n\t\t\t],\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"hours\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Est. Hours\" />\n\t\t),\n\t\tsize: 110,\n\t\tmeta: {\n\t\t\tlabel: \"Est. Hours\",\n\t\t\tfilterVariant: \"range\",\n\t\t\trange: [0, 20],\n\t\t\tunit: \"h\",\n\t\t\talign: \"right\",\n\t\t},\n\t\tcell: ({ getValue }) => `${getValue()}h`,\n\t}),\n\tcolumnHelper.accessor(\"billable\", {\n\t\theader: \"Billable\",\n\t\tsize: 100,\n\t\tmeta: {\n\t\t\tlabel: \"Billable\",\n\t\t\tfilterVariant: \"boolean\",\n\t\t},\n\t\tcell: ({ getValue }) => (getValue() ? \"Yes\" : \"No\"),\n\t}),\n\tcolumnHelper.accessor(\"createdAt\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Created\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: {\n\t\t\tlabel: \"Created\",\n\t\t\tfilterVariant: \"date\",\n\t\t},\n\t\tcell: ({ getValue }) =>\n\t\t\tnew Date(getValue()).toLocaleDateString(\"en-US\", {\n\t\t\t\tmonth: \"short\",\n\t\t\t\tday: \"numeric\",\n\t\t\t\tyear: \"numeric\",\n\t\t\t}),\n\t}),\n\tcolumnHelper.accessor(\"dueDate\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Due Date\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: {\n\t\t\tlabel: \"Due Date\",\n\t\t\tfilterVariant: \"dateRange\",\n\t\t},\n\t\tcell: ({ getValue }) =>\n\t\t\tnew Date(getValue()).toLocaleDateString(\"en-US\", {\n\t\t\t\tmonth: \"short\",\n\t\t\t\tday: \"numeric\",\n\t\t\t\tyear: \"numeric\",\n\t\t\t}),\n\t}),\n]);\n\nexport default function DataTableFilteringParticle() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<DataTable\n\t\t\t\tdata={ISSUES}\n\t\t\t\tcolumns={columns}\n\t\t\t\tenableColumnPinning={{ defaultStart: [\"id\"] }}\n\t\t\t\tenableGlobalSearch={{ placeholder: \"Search issues...\" }}\n\t\t\t\tenableFiltering={{ presets: PRESETS }}\n\t\t\t\tenablePagination={{ pageSize: 5, pageSizeOptions: [5, 10] }}\n\t\t\t/>\n\t\t</div>\n\t);\n}"
+    "target": "components/particles/data-table-filtering.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Issue {\n\tid: string;\n\ttitle: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\" | \"canceled\";\n\tpriority: \"low\" | \"medium\" | \"high\";\n\thours: number;\n\tbillable: boolean;\n\tcreatedAt: string;\n\tdueDate: string;\n}\n\nconst ISSUES: Issue[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement TanStack Table v9 core hook\",\n\t\tstatus: \"done\",\n\t\tpriority: \"high\",\n\t\thours: 14,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-05T09:00:00.000Z\",\n\t\tdueDate: \"2026-11-12T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Build faceted multi-select filter pills\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"high\",\n\t\thours: 8,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-12T10:30:00.000Z\",\n\t\tdueDate: \"2026-11-20T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Add range slider filter for estimated hours\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"medium\",\n\t\thours: 5,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-14T14:00:00.000Z\",\n\t\tdueDate: \"2026-11-24T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Document server-side query serialization\",\n\t\tstatus: \"todo\",\n\t\tpriority: \"low\",\n\t\thours: 3,\n\t\tbillable: false,\n\t\tcreatedAt: \"2026-11-18T11:00:00.000Z\",\n\t\tdueDate: \"2026-11-28T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-105\",\n\t\ttitle: \"Audit keyboard navigation and ARIA roles\",\n\t\tstatus: \"todo\",\n\t\tpriority: \"medium\",\n\t\thours: 6,\n\t\tbillable: true,\n\t\tcreatedAt: \"2026-11-20T16:00:00.000Z\",\n\t\tdueDate: \"2026-12-02T17:00:00.000Z\",\n\t},\n\t{\n\t\tid: \"TASK-106\",\n\t\ttitle: \"Remove legacy v8 table adapter\",\n\t\tstatus: \"canceled\",\n\t\tpriority: \"low\",\n\t\thours: 2,\n\t\tbillable: false,\n\t\tcreatedAt: \"2026-11-21T08:15:00.000Z\",\n\t\tdueDate: \"2026-12-05T17:00:00.000Z\",\n\t},\n];\n\nconst STATUS_BADGE = {\n\ttodo: \"outline\",\n\t\"in-progress\": \"info\",\n\tdone: \"success\",\n\tcanceled: \"destructive\",\n} as const;\n\nconst columnHelper = createDataTableColumnHelper<Issue>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"Task\",\n\t\tsize: 110,\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Title\",\n\t\tsize: 280,\n\t\tmeta: {\n\t\t\tlabel: \"Title\",\n\t\t\tfilterVariant: \"text\",\n\t\t\tplaceholder: \"Contains text...\",\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst val = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={STATUS_BADGE[val]} size=\"sm\">\n\t\t\t\t\t{val}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t\tmeta: {\n\t\t\tlabel: \"Status\",\n\t\t\tfilterVariant: \"multiSelect\",\n\t\t\toptions: [\n\t\t\t\t{ label: \"Todo\", value: \"todo\" },\n\t\t\t\t{ label: \"In Progress\", value: \"in-progress\" },\n\t\t\t\t{ label: \"Done\", value: \"done\" },\n\t\t\t\t{ label: \"Canceled\", value: \"canceled\" },\n\t\t\t],\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"priority\", {\n\t\theader: \"Priority\",\n\t\tsize: 110,\n\t\tmeta: {\n\t\t\tlabel: \"Priority\",\n\t\t\tfilterVariant: \"select\",\n\t\t\toptions: [\n\t\t\t\t{ label: \"High\", value: \"high\" },\n\t\t\t\t{ label: \"Medium\", value: \"medium\" },\n\t\t\t\t{ label: \"Low\", value: \"low\" },\n\t\t\t],\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"hours\", {\n\t\theader: \"Est. Hours\",\n\t\tsize: 110,\n\t\tmeta: {\n\t\t\tlabel: \"Est. Hours\",\n\t\t\tfilterVariant: \"range\",\n\t\t\trange: [0, 20],\n\t\t\tunit: \"h\",\n\t\t\talign: \"right\",\n\t\t},\n\t\tcell: ({ getValue }) => `${getValue()}h`,\n\t}),\n\tcolumnHelper.accessor(\"billable\", {\n\t\theader: \"Billable\",\n\t\tsize: 100,\n\t\tmeta: {\n\t\t\tlabel: \"Billable\",\n\t\t\tfilterVariant: \"boolean\",\n\t\t},\n\t\tcell: ({ getValue }) => (getValue() ? \"Yes\" : \"No\"),\n\t}),\n\tcolumnHelper.accessor(\"createdAt\", {\n\t\theader: \"Created\",\n\t\tsize: 130,\n\t\tmeta: {\n\t\t\tlabel: \"Created\",\n\t\t\tfilterVariant: \"date\",\n\t\t},\n\t\tcell: ({ getValue }) =>\n\t\t\tnew Date(getValue()).toLocaleDateString(\"en-US\", {\n\t\t\t\tmonth: \"short\",\n\t\t\t\tday: \"numeric\",\n\t\t\t\tyear: \"numeric\",\n\t\t\t}),\n\t}),\n\tcolumnHelper.accessor(\"dueDate\", {\n\t\theader: \"Due Date\",\n\t\tsize: 130,\n\t\tmeta: {\n\t\t\tlabel: \"Due Date\",\n\t\t\tfilterVariant: \"dateRange\",\n\t\t},\n\t\tcell: ({ getValue }) =>\n\t\t\tnew Date(getValue()).toLocaleDateString(\"en-US\", {\n\t\t\t\tmonth: \"short\",\n\t\t\t\tday: \"numeric\",\n\t\t\t\tyear: \"numeric\",\n\t\t\t}),\n\t}),\n]);\n\nexport default function DataTableFilteringParticle() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<DataTable\n\t\t\t\tdata={ISSUES}\n\t\t\t\tcolumns={columns}\n\t\t\t\tenableGlobalSearch={false}\n\t\t\t\tenablePagination={false}\n\t\t\t\tenableSorting={false}\n\t\t\t\tenableColumnPinning={false}\n\t\t\t/>\n\t\t</div>\n\t);\n}"
   }
 ],
             keywords: [],
-            command: '@craftdotui/craftui-data-table-particle-filtering',
+            command: '@craftdotui/craftui-particles-data-table-filtering',
             component: (() => {
 							const LazyComp = React.lazy(async () => {
 								const mod = await import("@craftdotui/craftui/components/data-table/particles/filtering/index.tsx");
@@ -3343,8 +3558,51 @@ export const Registry: Record<string, any> = {
 							return LazyComp;
 						})(),
           },
-          "craftui-data-table-particle-grouping": {
-            name: "craftui-data-table-particle-grouping",
+          "craftui-particles-data-table-global-search": {
+            name: "craftui-particles-data-table-global-search",
+            description: "DataTable with debounced global search across all columns.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/global-search/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-global-search.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Member {\n\tid: string;\n\tname: string;\n\temail: string;\n\trole: \"Admin\" | \"Editor\" | \"Viewer\";\n\tdepartment: string;\n}\n\nconst members: Member[] = [\n\t{\n\t\tid: \"USR-101\",\n\t\tname: \"Maya Lin\",\n\t\temail: \"maya@craftdotui.dev\",\n\t\trole: \"Admin\",\n\t\tdepartment: \"Engineering\",\n\t},\n\t{\n\t\tid: \"USR-102\",\n\t\tname: \"Liam Patel\",\n\t\temail: \"liam@craftdotui.dev\",\n\t\trole: \"Editor\",\n\t\tdepartment: \"Design\",\n\t},\n\t{\n\t\tid: \"USR-103\",\n\t\tname: \"Aria Chen\",\n\t\temail: \"aria@craftdotui.dev\",\n\t\trole: \"Admin\",\n\t\tdepartment: \"Product\",\n\t},\n\t{\n\t\tid: \"USR-104\",\n\t\tname: \"Noah Brooks\",\n\t\temail: \"noah@craftdotui.dev\",\n\t\trole: \"Viewer\",\n\t\tdepartment: \"Operations\",\n\t},\n\t{\n\t\tid: \"USR-105\",\n\t\tname: \"Sofia Alvarez\",\n\t\temail: \"sofia@craftdotui.dev\",\n\t\trole: \"Editor\",\n\t\tdepartment: \"Engineering\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Member>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"name\", {\n\t\theader: \"Name\",\n\t\tsize: 160,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"email\", {\n\t\theader: \"Email\",\n\t\tsize: 220,\n\t\tcell: (info) => (\n\t\t\t<span className=\"text-muted-foreground\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"department\", {\n\t\theader: \"Department\",\n\t\tsize: 140,\n\t}),\n\tcolumnHelper.accessor(\"role\", {\n\t\theader: \"Role\",\n\t\tsize: 100,\n\t\tcell: (info) => (\n\t\t\t<Badge variant=\"outline\" size=\"sm\">\n\t\t\t\t{info.getValue()}\n\t\t\t</Badge>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={members}\n\t\t\tcolumns={columns}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableGlobalSearch={{\n\t\t\t\tplaceholder: \"Search by name, email, or department...\",\n\t\t\t\tdebounceMs: 150,\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-global-search',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/global-search/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-grouping": {
+            name: "craftui-particles-data-table-grouping",
             description: "DataTable with multi-level row grouping, group expand/collapse controls, and column footer aggregations.",
             type: "registry:component",
             dependencies: undefined,
@@ -3354,15 +3612,58 @@ export const Registry: Record<string, any> = {
   {
     "path": "packages/craftui/components/data-table/particles/grouping/index.tsx",
     "type": "registry:component",
-    "target": "components/ui/data-table-grouping-demo.tsx",
+    "target": "components/particles/data-table-grouping.tsx",
     "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n\tDataTableColumnHeader,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectBudget {\n\tid: string;\n\tproject: string;\n\tdepartment: \"Engineering\" | \"Design\" | \"Operations\";\n\tregion: \"North America\" | \"Europe\" | \"APAC\";\n\tstatus: \"active\" | \"planned\" | \"completed\";\n\theadcount: number;\n\tbudget: number;\n\tutilization: number;\n}\n\nconst BUDGETS: ProjectBudget[] = [\n\t{\n\t\tid: \"PRJ-01\",\n\t\tproject: \"Core Platform v2\",\n\t\tdepartment: \"Engineering\",\n\t\tregion: \"North America\",\n\t\tstatus: \"active\",\n\t\theadcount: 12,\n\t\tbudget: 420000,\n\t\tutilization: 88,\n\t},\n\t{\n\t\tid: \"PRJ-02\",\n\t\tproject: \"Realtime Sync Engine\",\n\t\tdepartment: \"Engineering\",\n\t\tregion: \"Europe\",\n\t\tstatus: \"active\",\n\t\theadcount: 8,\n\t\tbudget: 280000,\n\t\tutilization: 92,\n\t},\n\t{\n\t\tid: \"PRJ-03\",\n\t\tproject: \"Edge Caching Layer\",\n\t\tdepartment: \"Engineering\",\n\t\tregion: \"North America\",\n\t\tstatus: \"completed\",\n\t\theadcount: 5,\n\t\tbudget: 165000,\n\t\tutilization: 76,\n\t},\n\t{\n\t\tid: \"PRJ-04\",\n\t\tproject: \"Design System Refresh\",\n\t\tdepartment: \"Design\",\n\t\tregion: \"Europe\",\n\t\tstatus: \"active\",\n\t\theadcount: 6,\n\t\tbudget: 190000,\n\t\tutilization: 84,\n\t},\n\t{\n\t\tid: \"PRJ-05\",\n\t\tproject: \"Mobile Onboarding UX\",\n\t\tdepartment: \"Design\",\n\t\tregion: \"APAC\",\n\t\tstatus: \"planned\",\n\t\theadcount: 4,\n\t\tbudget: 110000,\n\t\tutilization: 65,\n\t},\n\t{\n\t\tid: \"PRJ-06\",\n\t\tproject: \"SOC2 Automation\",\n\t\tdepartment: \"Operations\",\n\t\tregion: \"North America\",\n\t\tstatus: \"active\",\n\t\theadcount: 5,\n\t\tbudget: 145000,\n\t\tutilization: 91,\n\t},\n\t{\n\t\tid: \"PRJ-07\",\n\t\tproject: \"Vendor Procurement Hub\",\n\t\tdepartment: \"Operations\",\n\t\tregion: \"APAC\",\n\t\tstatus: \"completed\",\n\t\theadcount: 3,\n\t\tbudget: 95000,\n\t\tutilization: 78,\n\t},\n];\n\nconst STATUS_BADGE = {\n\tactive: \"success\",\n\tplanned: \"info\",\n\tcompleted: \"secondary\",\n} as const;\n\nconst currencyFormatter = new Intl.NumberFormat(\"en-US\", {\n\tstyle: \"currency\",\n\tcurrency: \"USD\",\n\tmaximumFractionDigits: 0,\n});\n\nconst columnHelper = createDataTableColumnHelper<ProjectBudget>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"department\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Department\" />\n\t\t),\n\t\tsize: 150,\n\t\tmeta: { label: \"Department\" },\n\t}),\n\tcolumnHelper.accessor(\"region\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Region\" />\n\t\t),\n\t\tsize: 150,\n\t\tmeta: { label: \"Region\" },\n\t}),\n\tcolumnHelper.accessor(\"project\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Project\" />\n\t\t),\n\t\tsize: 220,\n\t\tenableGrouping: false,\n\t\tmeta: {\n\t\t\tlabel: \"Project\",\n\t\t\taggregation: \"count\",\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Status\" />\n\t\t),\n\t\tsize: 120,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst val = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={STATUS_BADGE[val]} size=\"sm\">\n\t\t\t\t\t{val}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t\tmeta: { label: \"Status\" },\n\t}),\n\tcolumnHelper.accessor(\"headcount\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Headcount\" />\n\t\t),\n\t\tsize: 120,\n\t\tenableGrouping: false,\n\t\taggregationFn: \"sum\",\n\t\tmeta: {\n\t\t\tlabel: \"Headcount\",\n\t\t\talign: \"right\",\n\t\t\taggregation: \"sum\",\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"budget\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Budget\" />\n\t\t),\n\t\tsize: 140,\n\t\tenableGrouping: false,\n\t\taggregationFn: \"sum\",\n\t\tcell: ({ getValue }) => currencyFormatter.format(getValue()),\n\t\taggregatedCell: ({ getValue }) => (\n\t\t\t<span className=\"font-medium\">\n\t\t\t\t{currencyFormatter.format(Number(getValue() ?? 0))}\n\t\t\t</span>\n\t\t),\n\t\tmeta: {\n\t\t\tlabel: \"Budget\",\n\t\t\talign: \"right\",\n\t\t\taggregation: (rows) => {\n\t\t\t\tconst total = (rows as ProjectBudget[]).reduce(\n\t\t\t\t\t(sum, row) => sum + row.budget,\n\t\t\t\t\t0,\n\t\t\t\t);\n\t\t\t\treturn (\n\t\t\t\t\t<span className=\"font-medium\">\n\t\t\t\t\t\t{currencyFormatter.format(total)}\n\t\t\t\t\t</span>\n\t\t\t\t);\n\t\t\t},\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"utilization\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Utilization\" />\n\t\t),\n\t\tsize: 130,\n\t\tenableGrouping: false,\n\t\taggregationFn: \"mean\",\n\t\tcell: ({ getValue }) => `${Math.round(getValue())}%`,\n\t\taggregatedCell: ({ getValue }) =>\n\t\t\t`${Math.round(Number(getValue() ?? 0))}%`,\n\t\tmeta: {\n\t\t\tlabel: \"Utilization\",\n\t\t\talign: \"right\",\n\t\t\taggregation: \"avg\",\n\t\t},\n\t}),\n]);\n\nexport default function DataTableGroupingParticle() {\n\treturn (\n\t\t<div className=\"w-full\">\n\t\t\t<DataTable\n\t\t\t\tdata={BUDGETS}\n\t\t\t\tcolumns={columns}\n\t\t\t\tenableGrouping={{ defaultGrouped: [\"department\"] }}\n\t\t\t\tinitialState={{ expanded: true }}\n\t\t\t\tenablePagination={false}\n\t\t\t/>\n\t\t</div>\n\t);\n}"
   }
 ],
             keywords: [],
-            command: '@craftdotui/craftui-data-table-particle-grouping',
+            command: '@craftdotui/craftui-particles-data-table-grouping',
             component: (() => {
 							const LazyComp = React.lazy(async () => {
 								const mod = await import("@craftdotui/craftui/components/data-table/particles/grouping/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-pagination": {
+            name: "craftui-particles-data-table-pagination",
+            description: "DataTable with configurable page size, page size options, page numbers, and first/last navigation.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/pagination/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-pagination.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Invoice {\n\tid: string;\n\tcustomer: string;\n\tstatus: \"Paid\" | \"Pending\" | \"Overdue\";\n\tamount: number;\n\tdueDate: string;\n}\n\nconst invoices: Invoice[] = [\n\t{\n\t\tid: \"INV-001\",\n\t\tcustomer: \"Acme Corp\",\n\t\tstatus: \"Paid\",\n\t\tamount: 1250,\n\t\tdueDate: \"2026-02-01\",\n\t},\n\t{\n\t\tid: \"INV-002\",\n\t\tcustomer: \"Globex Inc\",\n\t\tstatus: \"Pending\",\n\t\tamount: 840,\n\t\tdueDate: \"2026-02-08\",\n\t},\n\t{\n\t\tid: \"INV-003\",\n\t\tcustomer: \"Initech\",\n\t\tstatus: \"Paid\",\n\t\tamount: 2100,\n\t\tdueDate: \"2026-02-14\",\n\t},\n\t{\n\t\tid: \"INV-004\",\n\t\tcustomer: \"Stark Industries\",\n\t\tstatus: \"Overdue\",\n\t\tamount: 4600,\n\t\tdueDate: \"2026-01-25\",\n\t},\n\t{\n\t\tid: \"INV-005\",\n\t\tcustomer: \"Umbrella Co\",\n\t\tstatus: \"Paid\",\n\t\tamount: 920,\n\t\tdueDate: \"2026-02-19\",\n\t},\n\t{\n\t\tid: \"INV-006\",\n\t\tcustomer: \"Wayne Enterprises\",\n\t\tstatus: \"Pending\",\n\t\tamount: 3350,\n\t\tdueDate: \"2026-02-26\",\n\t},\n\t{\n\t\tid: \"INV-007\",\n\t\tcustomer: \"Soylent Labs\",\n\t\tstatus: \"Paid\",\n\t\tamount: 610,\n\t\tdueDate: \"2026-03-02\",\n\t},\n\t{\n\t\tid: \"INV-008\",\n\t\tcustomer: \"Hooli\",\n\t\tstatus: \"Overdue\",\n\t\tamount: 1780,\n\t\tdueDate: \"2026-01-30\",\n\t},\n\t{\n\t\tid: \"INV-009\",\n\t\tcustomer: \"Pied Piper\",\n\t\tstatus: \"Paid\",\n\t\tamount: 1490,\n\t\tdueDate: \"2026-03-05\",\n\t},\n];\n\nconst statusVariantMap = {\n\tPaid: \"success\",\n\tPending: \"warning\",\n\tOverdue: \"destructive\",\n} as const;\n\nconst columnHelper = createDataTableColumnHelper<Invoice>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"Invoice\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"customer\", {\n\t\theader: \"Customer\",\n\t\tsize: 200,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={statusVariantMap[status]} size=\"sm\">\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"dueDate\", {\n\t\theader: \"Due Date\",\n\t\tsize: 130,\n\t}),\n\tcolumnHelper.accessor(\"amount\", {\n\t\theader: \"Amount\",\n\t\tsize: 120,\n\t\tmeta: { align: \"right\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono\">\n\t\t\t\t${info.getValue().toLocaleString(\"en-US\")}\n\t\t\t</span>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={invoices}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={{\n\t\t\t\tpageSize: 4,\n\t\t\t\tpageSizeOptions: [4, 8, 12],\n\t\t\t\tshowPageNumbers: true,\n\t\t\t\tshowFirstLast: true,\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-pagination',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/pagination/index.tsx");
 								let Comp = mod.default;
 
 								if (!Comp) {
@@ -3429,26 +3730,284 @@ export const Registry: Record<string, any> = {
 							return LazyComp;
 						})(),
           },
-          "craftui-data-table-particle-row-features": {
-            name: "craftui-data-table-particle-row-features",
-            description: "DataTable showcasing multi-row selection, floating bulk actions, expandable detail sub-components, top/bottom row pinning, row actions, and context menu.",
+          "craftui-particles-data-table-row-actions": {
+            name: "craftui-particles-data-table-row-actions",
+            description: "DataTable with a right-pinned row actions dropdown menu via slots.renderRowActions.",
             type: "registry:component",
-            dependencies: undefined,
+            dependencies: ["lucide-react"],
             devDependencies: undefined,
-            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/baseui-button","@craftdotui/baseui-context-menu","@craftdotui/baseui-menu"],
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/baseui-menu"],
             files: [
   {
-    "path": "packages/craftui/components/data-table/particles/row-features/index.tsx",
+    "path": "packages/craftui/components/data-table/particles/row-actions/index.tsx",
     "type": "registry:component",
-    "target": "components/ui/data-table-row-features-demo.tsx",
-    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { CopyIcon, EyeIcon, Trash2Icon } from \"lucide-react\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport { ContextMenu } from \"@/components/baseui/components/context-menu\";\nimport { Menu } from \"@/components/baseui/components/menu\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n\tDataTableColumnHeader,\n\tDataTableRowActions,\n\tSYSTEM_COLUMN_IDS,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n\tpriority: \"low\" | \"medium\" | \"high\";\n\testimateHours: number;\n\tnotes: string;\n}\n\nconst INITIAL_TASKS: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t\tpriority: \"high\",\n\t\testimateHours: 6,\n\t\tnotes: \"Supports single and multi-row selection with select-page and select-all controls.\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"high\",\n\t\testimateHours: 4,\n\t\tnotes: \"Renders rich sub-component details inline beneath any expanded row.\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"medium\",\n\t\testimateHours: 5,\n\t\tnotes: \"Keeps critical rows pinned at the top or bottom of the viewport.\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t\tpriority: \"medium\",\n\t\testimateHours: 3,\n\t\tnotes: \"Wraps rows in baseui-context-menu when slots.renderRowContextMenu is provided.\",\n\t},\n\t{\n\t\tid: \"TASK-105\",\n\t\ttitle: \"Polish compact & comfortable density\",\n\t\towner: \"Ethan Kim\",\n\t\tstatus: \"done\",\n\t\tpriority: \"low\",\n\t\testimateHours: 2,\n\t\tnotes: \"Uses data-density attribute on the table container for zero-JS padding switches.\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"ID\" />\n\t\t),\n\t\tsize: 110,\n\t\tmeta: { label: \"ID\", filterVariant: \"text\" },\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Task\" />\n\t\t),\n\t\tsize: 260,\n\t\tmeta: { label: \"Task\", filterVariant: \"text\" },\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Owner\" />\n\t\t),\n\t\tsize: 150,\n\t\tmeta: { label: \"Owner\", filterVariant: \"text\" },\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Status\" />\n\t\t),\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t\tmeta: { label: \"Status\", filterVariant: \"select\" },\n\t}),\n\tcolumnHelper.accessor(\"estimateHours\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Est. (h)\" />\n\t\t),\n\t\tsize: 100,\n\t\tmeta: {\n\t\t\tlabel: \"Est. (h)\",\n\t\t\talign: \"right\",\n\t\t\tfilterVariant: \"number\",\n\t\t\taggregation: \"sum\",\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\tconst [tasks, setTasks] = React.useState<ProjectTask[]>(INITIAL_TASKS);\n\n\tconst handleDeleteSelected = (\n\t\tids: string[],\n\t\tclearSelection: () => void,\n\t) => {\n\t\tsetTasks((prev) => prev.filter((item) => !ids.includes(item.id)));\n\t\tclearSelection();\n\t};\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableRowSelection={{ mode: \"multi\", enableSelectAll: true }}\n\t\t\tenableRowExpansion\n\t\t\tenableRowPinning\n\t\t\tenableColumnPinning={{ defaultEnd: [SYSTEM_COLUMN_IDS.ACTIONS] }}\n\t\t\tslots={{\n\t\t\t\trenderSubComponent: ({ row }) => (\n\t\t\t\t\t<div className=\"flex flex-col gap-1 text-sm\">\n\t\t\t\t\t\t<div className=\"text-foreground\">\n\t\t\t\t\t\t\t{row.original.id} - {row.original.title}\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<p className=\"text-muted-foreground\">\n\t\t\t\t\t\t\t{row.original.notes}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"text-muted-foreground\">\n\t\t\t\t\t\t\tOwner: {row.original.owner} · Priority:{\" \"}\n\t\t\t\t\t\t\t{row.original.priority} · Estimate:{\" \"}\n\t\t\t\t\t\t\t{row.original.estimateHours}h\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t),\n\t\t\t\trenderBulkActions: ({ selectedRows, clearSelection }) => (\n\t\t\t\t\t<Button\n\t\t\t\t\t\tvariant=\"destructive\"\n\t\t\t\t\t\tsize=\"xs\"\n\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\thandleDeleteSelected(\n\t\t\t\t\t\t\t\tselectedRows.map((r) => r.original.id),\n\t\t\t\t\t\t\t\tclearSelection,\n\t\t\t\t\t\t\t)\n\t\t\t\t\t\t}\n\t\t\t\t\t>\n\t\t\t\t\t\t<Trash2Icon className=\"size-3.5\" />\n\t\t\t\t\t\t<span>Delete</span>\n\t\t\t\t\t</Button>\n\t\t\t\t),\n\t\t\t\trenderRowActions: ({ row }) => (\n\t\t\t\t\t<DataTableRowActions row={row}>\n\t\t\t\t\t\t<Menu.Item onClick={() => row.toggleExpanded()}>\n\t\t\t\t\t\t\t<EyeIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t\t\t<span>View details</span>\n\t\t\t\t\t\t</Menu.Item>\n\t\t\t\t\t\t<Menu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\tnavigator.clipboard?.writeText(row.original.id)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<CopyIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t\t\t<span>Copy ID</span>\n\t\t\t\t\t\t</Menu.Item>\n\t\t\t\t\t</DataTableRowActions>\n\t\t\t\t),\n\t\t\t\trenderRowContextMenu: ({ row }) => (\n\t\t\t\t\t<>\n\t\t\t\t\t\t<ContextMenu.Item onClick={() => row.toggleExpanded()}>\n\t\t\t\t\t\t\t{row.getIsExpanded()\n\t\t\t\t\t\t\t\t? \"Collapse details\"\n\t\t\t\t\t\t\t\t: \"Expand details\"}\n\t\t\t\t\t\t</ContextMenu.Item>\n\t\t\t\t\t\t<ContextMenu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\trow.pin(\n\t\t\t\t\t\t\t\t\trow.getIsPinned() === \"top\" ? false : \"top\",\n\t\t\t\t\t\t\t\t)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t{row.getIsPinned() === \"top\"\n\t\t\t\t\t\t\t\t? \"Unpin row\"\n\t\t\t\t\t\t\t\t: \"Pin to top\"}\n\t\t\t\t\t\t</ContextMenu.Item>\n\t\t\t\t\t</>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
+    "target": "components/particles/data-table-row-actions.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { CopyIcon, Trash2Icon } from \"lucide-react\";\nimport { Menu } from \"@/components/baseui/components/menu\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n\tDataTableRowActions,\n\tSYSTEM_COLUMN_IDS,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n}\n\nconst INITIAL_TASKS: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\tconst [tasks, setTasks] = React.useState<ProjectTask[]>(INITIAL_TASKS);\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableColumnPinning={{ defaultEnd: [SYSTEM_COLUMN_IDS.ACTIONS] }}\n\t\t\tslots={{\n\t\t\t\trenderRowActions: ({ row }) => (\n\t\t\t\t\t<DataTableRowActions row={row}>\n\t\t\t\t\t\t<Menu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\tnavigator.clipboard?.writeText(row.original.id)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<CopyIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t\t\t<span>Copy ID</span>\n\t\t\t\t\t\t</Menu.Item>\n\t\t\t\t\t\t<Menu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\tsetTasks((prev) =>\n\t\t\t\t\t\t\t\t\tprev.filter(\n\t\t\t\t\t\t\t\t\t\t(item) => item.id !== row.original.id,\n\t\t\t\t\t\t\t\t\t),\n\t\t\t\t\t\t\t\t)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<Trash2Icon className=\"size-3.5 text-destructive\" />\n\t\t\t\t\t\t\t<span>Delete</span>\n\t\t\t\t\t\t</Menu.Item>\n\t\t\t\t\t</DataTableRowActions>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
   }
 ],
             keywords: [],
-            command: '@craftdotui/craftui-data-table-particle-row-features',
+            command: '@craftdotui/craftui-particles-data-table-row-actions',
             component: (() => {
 							const LazyComp = React.lazy(async () => {
-								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-features/index.tsx");
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-actions/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-row-click": {
+            name: "craftui-particles-data-table-row-click",
+            description: "DataTable with onRowClick opening a detail Sheet while ignoring interactive row controls.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/craftui-sheet"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/row-click/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-row-click.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\nimport {\n\tSheetContent,\n\tSheetDescription,\n\tSheetHeader,\n\tSheetPanel,\n\tSheetRoot,\n\tSheetTitle,\n} from \"@/components/craftui/components/sheet\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n\tpriority: \"low\" | \"medium\" | \"high\";\n\testimateHours: number;\n\tnotes: string;\n}\n\nconst tasks: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t\tpriority: \"high\",\n\t\testimateHours: 6,\n\t\tnotes: \"Supports single and multi-row selection with select-page and select-all controls.\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"high\",\n\t\testimateHours: 4,\n\t\tnotes: \"Renders rich sub-component details inline beneath any expanded row.\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"medium\",\n\t\testimateHours: 5,\n\t\tnotes: \"Keeps critical rows pinned at the top or bottom of the viewport.\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t\tpriority: \"medium\",\n\t\testimateHours: 3,\n\t\tnotes: \"Wraps rows in baseui-context-menu when slots.renderRowContextMenu is provided.\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\tconst [selectedTask, setSelectedTask] = React.useState<ProjectTask | null>(\n\t\tnull,\n\t);\n\n\treturn (\n\t\t<>\n\t\t\t<DataTable\n\t\t\t\tdata={tasks}\n\t\t\t\tcolumns={columns}\n\t\t\t\tgetRowId={(row) => row.id}\n\t\t\t\tenableGlobalSearch={false}\n\t\t\t\tenableFiltering={false}\n\t\t\t\tenablePagination={false}\n\t\t\t\tenableSorting={false}\n\t\t\t\tonRowClick={(row) => setSelectedTask(row.original)}\n\t\t\t\tslots={{\n\t\t\t\t\ttoolbarStart: (\n\t\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\tClick any row to open its details in a sheet.\n\t\t\t\t\t\t</span>\n\t\t\t\t\t),\n\t\t\t\t}}\n\t\t\t/>\n\n\t\t\t<SheetRoot\n\t\t\t\topen={Boolean(selectedTask)}\n\t\t\t\tonOpenChange={(open) => {\n\t\t\t\t\tif (!open) setSelectedTask(null);\n\t\t\t\t}}\n\t\t\t>\n\t\t\t\t<SheetContent side=\"right\">\n\t\t\t\t\t{selectedTask && (\n\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t<SheetHeader className=\"border-b border-border pb-4\">\n\t\t\t\t\t\t\t\t<SheetTitle>{selectedTask.title}</SheetTitle>\n\t\t\t\t\t\t\t\t<SheetDescription>\n\t\t\t\t\t\t\t\t\t{selectedTask.id} · Assigned to{\" \"}\n\t\t\t\t\t\t\t\t\t{selectedTask.owner}\n\t\t\t\t\t\t\t\t</SheetDescription>\n\t\t\t\t\t\t\t</SheetHeader>\n\t\t\t\t\t\t\t<SheetPanel className=\"gap-4 text-sm\">\n\t\t\t\t\t\t\t\t<div className=\"grid grid-cols-2 gap-3\">\n\t\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t\t\tStatus\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"mt-1\">\n\t\t\t\t\t\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\t\t\t\t\t\tvariant={\n\t\t\t\t\t\t\t\t\t\t\t\t\tselectedTask.status ===\n\t\t\t\t\t\t\t\t\t\t\t\t\t\"done\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t: selectedTask.status ===\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\"in-progress\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\t\t\t\t{selectedTask.status}\n\t\t\t\t\t\t\t\t\t\t\t</Badge>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t\t\tPriority\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"mt-1 font-medium capitalize\">\n\t\t\t\t\t\t\t\t\t\t\t{selectedTask.priority}\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t\t\tEstimate\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"mt-1 font-mono\">\n\t\t\t\t\t\t\t\t\t\t\t{selectedTask.estimateHours}h\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t\t\tOwner\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t<div className=\"mt-1\">\n\t\t\t\t\t\t\t\t\t\t\t{selectedTask.owner}\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t\t\t<div className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t\tNotes\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<p className=\"mt-1 leading-relaxed text-foreground\">\n\t\t\t\t\t\t\t\t\t\t{selectedTask.notes}\n\t\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</SheetPanel>\n\t\t\t\t\t\t</>\n\t\t\t\t\t)}\n\t\t\t\t</SheetContent>\n\t\t\t</SheetRoot>\n\t\t</>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-row-click',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-click/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-row-context-menu": {
+            name: "craftui-particles-data-table-row-context-menu",
+            description: "DataTable with right-click row context menus via slots.renderRowContextMenu.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/baseui-context-menu"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/row-context-menu/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-row-context-menu.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ContextMenu } from \"@/components/baseui/components/context-menu\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n}\n\nconst INITIAL_TASKS: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\tconst [tasks, setTasks] = React.useState<ProjectTask[]>(INITIAL_TASKS);\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tslots={{\n\t\t\t\ttoolbarStart: (\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tRight-click any row to open its context menu.\n\t\t\t\t\t</span>\n\t\t\t\t),\n\t\t\t\trenderRowContextMenu: ({ row }) => (\n\t\t\t\t\t<>\n\t\t\t\t\t\t<ContextMenu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\tnavigator.clipboard?.writeText(row.original.id)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\tCopy ID ({row.original.id})\n\t\t\t\t\t\t</ContextMenu.Item>\n\t\t\t\t\t\t<ContextMenu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\tsetTasks((prev) =>\n\t\t\t\t\t\t\t\t\tprev.map((item) =>\n\t\t\t\t\t\t\t\t\t\titem.id === row.original.id\n\t\t\t\t\t\t\t\t\t\t\t? {\n\t\t\t\t\t\t\t\t\t\t\t\t\t...item,\n\t\t\t\t\t\t\t\t\t\t\t\t\tstatus:\n\t\t\t\t\t\t\t\t\t\t\t\t\t\titem.status === \"done\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t? \"todo\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t: \"done\",\n\t\t\t\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t\t\t: item,\n\t\t\t\t\t\t\t\t\t),\n\t\t\t\t\t\t\t\t)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t{row.original.status === \"done\"\n\t\t\t\t\t\t\t\t? \"Reopen task\"\n\t\t\t\t\t\t\t\t: \"Mark as done\"}\n\t\t\t\t\t\t</ContextMenu.Item>\n\t\t\t\t\t</>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-row-context-menu',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-context-menu/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-row-density": {
+            name: "craftui-particles-data-table-row-density",
+            description: "DataTable with built-in row density control popover (compact, default, comfortable).",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/row-density/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-row-density.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n}\n\nconst tasks: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Polish compact & comfortable density\",\n\t\towner: \"Ethan Kim\",\n\t\tstatus: \"done\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableRowDensity\n\t\t\tslots={{\n\t\t\t\ttoolbarStart: (\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tUse the row density icon on the right to switch between\n\t\t\t\t\t\tCompact, Default, and Comfortable.\n\t\t\t\t\t</span>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-row-density',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-density/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-row-expansion": {
+            name: "craftui-particles-data-table-row-expansion",
+            description: "DataTable with expandable rows and inline detail sub-components.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/row-expansion/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-row-expansion.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n\tpriority: \"low\" | \"medium\" | \"high\";\n\testimateHours: number;\n\tnotes: string;\n}\n\nconst tasks: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t\tpriority: \"high\",\n\t\testimateHours: 6,\n\t\tnotes: \"Supports single and multi-row selection with select-page and select-all controls.\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"high\",\n\t\testimateHours: 4,\n\t\tnotes: \"Renders rich sub-component details inline beneath any expanded row.\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t\tpriority: \"medium\",\n\t\testimateHours: 5,\n\t\tnotes: \"Keeps critical rows pinned at the top or bottom of the viewport.\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableRowExpansion\n\t\t\tslots={{\n\t\t\t\trenderSubComponent: ({ row }) => (\n\t\t\t\t\t<div className=\"flex flex-col gap-1 text-sm\">\n\t\t\t\t\t\t<div className=\"font-medium text-foreground\">\n\t\t\t\t\t\t\t{row.original.id} — {row.original.title}\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<p className=\"text-muted-foreground\">\n\t\t\t\t\t\t\t{row.original.notes}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\tOwner: {row.original.owner} · Priority:{\" \"}\n\t\t\t\t\t\t\t{row.original.priority} · Estimate:{\" \"}\n\t\t\t\t\t\t\t{row.original.estimateHours}h\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-row-expansion',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-expansion/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-row-pinning": {
+            name: "craftui-particles-data-table-row-pinning",
+            description: "DataTable with sticky top and bottom row pinning.",
+            type: "registry:component",
+            dependencies: ["lucide-react"],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/baseui-button"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/row-pinning/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-row-pinning.tsx",
+    "content": "\"use client\";\n\nimport { PinIcon, PinOffIcon } from \"lucide-react\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n}\n\nconst tasks: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t},\n\t{\n\t\tid: \"TASK-105\",\n\t\ttitle: \"Polish compact & comfortable density\",\n\t\towner: \"Ethan Kim\",\n\t\tstatus: \"done\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.display({\n\t\tid: \"pin\",\n\t\theader: \"Pin\",\n\t\tsize: 90,\n\t\tmeta: { align: \"left\" },\n\t\tcell: ({ row }) => {\n\t\t\tconst pinned = row.getIsPinned();\n\t\t\treturn (\n\t\t\t\t<Button\n\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\tsize=\"icon-xs\"\n\t\t\t\t\taria-label={pinned ? \"Unpin row\" : \"Pin row to top\"}\n\t\t\t\t\tonClick={() => row.pin(pinned ? false : \"top\")}\n\t\t\t\t>\n\t\t\t\t\t{pinned ? (\n\t\t\t\t\t\t<PinOffIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<PinIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t)}\n\t\t\t\t</Button>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 260,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 140,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableRowPinning\n\t\t\tinitialState={{\n\t\t\t\trowPinning: { top: [\"TASK-103\"], bottom: [] },\n\t\t\t}}\n\t\t\tcontainerClassName=\"max-h-64\"\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-row-pinning',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-pinning/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-row-selection": {
+            name: "craftui-particles-data-table-row-selection",
+            description: "DataTable with multi-row selection checkboxes and floating bulk actions bar.",
+            type: "registry:component",
+            dependencies: ["lucide-react"],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge","@craftdotui/baseui-button"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/row-selection/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-row-selection.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Trash2Icon } from \"lucide-react\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n}\n\nconst INITIAL_TASKS: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\tconst [tasks, setTasks] = React.useState<ProjectTask[]>(INITIAL_TASKS);\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableRowSelection={{ mode: \"multi\", enableSelectAll: true }}\n\t\t\tslots={{\n\t\t\t\trenderBulkActions: ({ selectedRows, clearSelection }) => (\n\t\t\t\t\t<Button\n\t\t\t\t\t\tvariant=\"destructive\"\n\t\t\t\t\t\tsize=\"xs\"\n\t\t\t\t\t\tonClick={() => {\n\t\t\t\t\t\t\tconst ids = new Set(\n\t\t\t\t\t\t\t\tselectedRows.map((r) => r.original.id),\n\t\t\t\t\t\t\t);\n\t\t\t\t\t\t\tsetTasks((prev) =>\n\t\t\t\t\t\t\t\tprev.filter((item) => !ids.has(item.id)),\n\t\t\t\t\t\t\t);\n\t\t\t\t\t\t\tclearSelection();\n\t\t\t\t\t\t}}\n\t\t\t\t\t>\n\t\t\t\t\t\t<Trash2Icon className=\"size-3.5\" />\n\t\t\t\t\t\t<span>Delete</span>\n\t\t\t\t\t</Button>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-row-selection',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/row-selection/index.tsx");
 								let Comp = mod.default;
 
 								if (!Comp) {
@@ -3570,7 +4129,7 @@ export const Registry: Record<string, any> = {
     "path": "packages/craftui/components/data-table/particles/sortable/index.tsx",
     "type": "registry:component",
     "target": "components/particles/data-table-sortable.tsx",
-    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tDataTableColumnHeader,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Deployment {\n\tid: string;\n\tservice: string;\n\tbranch: string;\n\tcommit: string;\n\tversion: string;\n\tenvironment: \"Production\" | \"Preview\" | \"Staging\";\n\tstatus: \"Ready\" | \"Building\" | \"Failed\";\n\tauthor: string;\n\tdurationMs: number;\n\tregion: string;\n\tdeployedAt: string;\n}\n\nconst deployments: Deployment[] = [\n\t{\n\t\tid: \"dpl_8f92a1\",\n\t\tservice: \"web-app\",\n\t\tbranch: \"main\",\n\t\tcommit: \"a3f9c21\",\n\t\tversion: \"v2.14.3\",\n\t\tenvironment: \"Production\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Alex Chen\",\n\t\tdurationMs: 42000,\n\t\tregion: \"us-east-1\",\n\t\tdeployedAt: \"2m ago\",\n\t},\n\t{\n\t\tid: \"dpl_3b41e9\",\n\t\tservice: \"api-gateway\",\n\t\tbranch: \"feat/data-table\",\n\t\tcommit: \"9e41b08\",\n\t\tversion: \"v3.2.0-rc.1\",\n\t\tenvironment: \"Preview\",\n\t\tstatus: \"Building\",\n\t\tauthor: \"Maya Patel\",\n\t\tdurationMs: 18500,\n\t\tregion: \"eu-west-1\",\n\t\tdeployedAt: \"5m ago\",\n\t},\n\t{\n\t\tid: \"dpl_7c19f0\",\n\t\tservice: \"docs-site\",\n\t\tbranch: \"fix/header-menu\",\n\t\tcommit: \"4d7c12a\",\n\t\tversion: \"v1.8.4\",\n\t\tenvironment: \"Preview\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Liam Brooks\",\n\t\tdurationMs: 31200,\n\t\tregion: \"us-west-2\",\n\t\tdeployedAt: \"18m ago\",\n\t},\n\t{\n\t\tid: \"dpl_1e55b2\",\n\t\tservice: \"billing-worker\",\n\t\tbranch: \"chore/deps\",\n\t\tcommit: \"c02e88f\",\n\t\tversion: \"v2.6.1\",\n\t\tenvironment: \"Staging\",\n\t\tstatus: \"Failed\",\n\t\tauthor: \"Sofia Rossi\",\n\t\tdurationMs: 12400,\n\t\tregion: \"us-east-1\",\n\t\tdeployedAt: \"41m ago\",\n\t},\n\t{\n\t\tid: \"dpl_9a44d7\",\n\t\tservice: \"auth-service\",\n\t\tbranch: \"main\",\n\t\tcommit: \"7b19d4e\",\n\t\tversion: \"v4.0.2\",\n\t\tenvironment: \"Production\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Noah Kim\",\n\t\tdurationMs: 51800,\n\t\tregion: \"ap-south-1\",\n\t\tdeployedAt: \"1h ago\",\n\t},\n\t{\n\t\tid: \"dpl_5d81c3\",\n\t\tservice: \"search-indexer\",\n\t\tbranch: \"perf/query-plan\",\n\t\tcommit: \"f83a51c\",\n\t\tversion: \"v1.12.0\",\n\t\tenvironment: \"Staging\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Elena Park\",\n\t\tdurationMs: 64300,\n\t\tregion: \"eu-central-1\",\n\t\tdeployedAt: \"2h ago\",\n\t},\n];\n\nconst statusVariantMap = {\n\tReady: \"success\",\n\tBuilding: \"warning\",\n\tFailed: \"destructive\",\n} as const;\n\nconst columnHelper = createDataTableColumnHelper<Deployment>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"service\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Service\" />\n\t\t),\n\t\tsize: 160,\n\t\tmeta: { label: \"Service\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-medium text-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Deployment\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Deployment\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"branch\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Branch\" />\n\t\t),\n\t\tsize: 170,\n\t\tmeta: { label: \"Branch\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"commit\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Commit\" />\n\t\t),\n\t\tsize: 110,\n\t\tmeta: { label: \"Commit\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"version\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Version\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Version\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"environment\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Environment\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Environment\" },\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Status\" />\n\t\t),\n\t\tsize: 120,\n\t\tmeta: { label: \"Status\" },\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={statusVariantMap[status]} size=\"sm\">\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"author\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Author\" />\n\t\t),\n\t\tsize: 140,\n\t\tmeta: { label: \"Author\" },\n\t}),\n\tcolumnHelper.accessor(\"region\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Region\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Region\" },\n\t}),\n\tcolumnHelper.accessor(\"durationMs\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Duration\" />\n\t\t),\n\t\tsize: 120,\n\t\tmeta: { label: \"Duration\", align: \"right\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{(info.getValue() / 1000).toFixed(1)}s\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"deployedAt\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Deployed\" />\n\t\t),\n\t\tsize: 120,\n\t\tmeta: { label: \"Deployed\", align: \"right\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"text-muted-foreground\">{info.getValue()}</span>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={deployments}\n\t\t\tcolumns={columns}\n\t\t\tenableSorting={{ multiSort: true }}\n\t\t\tenableColumnPinning={{ defaultStart: [\"service\"] }}\n\t\t\tenableColumnResizing={{ mode: \"onChange\" }}\n\t\t\tenablePagination={{ pageSize: 5, pageSizeOptions: [5, 10] }}\n\t\t\tinitialState={{\n\t\t\t\tsorting: [{ id: \"durationMs\", desc: true }],\n\t\t\t}}\n\t\t/>\n\t);\n}"
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tDataTableColumnHeader,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Deployment {\n\tid: string;\n\tservice: string;\n\tbranch: string;\n\tcommit: string;\n\tversion: string;\n\tenvironment: \"Production\" | \"Preview\" | \"Staging\";\n\tstatus: \"Ready\" | \"Building\" | \"Failed\";\n\tauthor: string;\n\tdurationMs: number;\n\tregion: string;\n\tdeployedAt: string;\n}\n\nconst deployments: Deployment[] = [\n\t{\n\t\tid: \"dpl_8f92a1\",\n\t\tservice: \"web-app\",\n\t\tbranch: \"main\",\n\t\tcommit: \"a3f9c21\",\n\t\tversion: \"v2.14.3\",\n\t\tenvironment: \"Production\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Alex Chen\",\n\t\tdurationMs: 42000,\n\t\tregion: \"us-east-1\",\n\t\tdeployedAt: \"2m ago\",\n\t},\n\t{\n\t\tid: \"dpl_3b41e9\",\n\t\tservice: \"api-gateway\",\n\t\tbranch: \"feat/data-table\",\n\t\tcommit: \"9e41b08\",\n\t\tversion: \"v3.2.0-rc.1\",\n\t\tenvironment: \"Preview\",\n\t\tstatus: \"Building\",\n\t\tauthor: \"Maya Patel\",\n\t\tdurationMs: 18500,\n\t\tregion: \"eu-west-1\",\n\t\tdeployedAt: \"5m ago\",\n\t},\n\t{\n\t\tid: \"dpl_7c19f0\",\n\t\tservice: \"docs-site\",\n\t\tbranch: \"fix/header-menu\",\n\t\tcommit: \"4d7c12a\",\n\t\tversion: \"v1.8.4\",\n\t\tenvironment: \"Preview\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Liam Brooks\",\n\t\tdurationMs: 31200,\n\t\tregion: \"us-west-2\",\n\t\tdeployedAt: \"18m ago\",\n\t},\n\t{\n\t\tid: \"dpl_1e55b2\",\n\t\tservice: \"billing-worker\",\n\t\tbranch: \"chore/deps\",\n\t\tcommit: \"c02e88f\",\n\t\tversion: \"v2.6.1\",\n\t\tenvironment: \"Staging\",\n\t\tstatus: \"Failed\",\n\t\tauthor: \"Sofia Rossi\",\n\t\tdurationMs: 12400,\n\t\tregion: \"us-east-1\",\n\t\tdeployedAt: \"41m ago\",\n\t},\n\t{\n\t\tid: \"dpl_9a44d7\",\n\t\tservice: \"auth-service\",\n\t\tbranch: \"main\",\n\t\tcommit: \"7b19d4e\",\n\t\tversion: \"v4.0.2\",\n\t\tenvironment: \"Production\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Noah Kim\",\n\t\tdurationMs: 51800,\n\t\tregion: \"ap-south-1\",\n\t\tdeployedAt: \"1h ago\",\n\t},\n\t{\n\t\tid: \"dpl_5d81c3\",\n\t\tservice: \"search-indexer\",\n\t\tbranch: \"perf/query-plan\",\n\t\tcommit: \"f83a51c\",\n\t\tversion: \"v1.12.0\",\n\t\tenvironment: \"Staging\",\n\t\tstatus: \"Ready\",\n\t\tauthor: \"Elena Park\",\n\t\tdurationMs: 64300,\n\t\tregion: \"eu-central-1\",\n\t\tdeployedAt: \"2h ago\",\n\t},\n];\n\nconst statusVariantMap = {\n\tReady: \"success\",\n\tBuilding: \"warning\",\n\tFailed: \"destructive\",\n} as const;\n\nconst columnHelper = createDataTableColumnHelper<Deployment>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"service\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Service\" />\n\t\t),\n\t\tsize: 160,\n\t\tmeta: { label: \"Service\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-medium text-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Deployment\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Deployment\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"branch\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Branch\" />\n\t\t),\n\t\tsize: 170,\n\t\tmeta: { label: \"Branch\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"commit\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Commit\" />\n\t\t),\n\t\tsize: 110,\n\t\tmeta: { label: \"Commit\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"version\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Version\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Version\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"environment\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Environment\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Environment\" },\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Status\" />\n\t\t),\n\t\tsize: 120,\n\t\tmeta: { label: \"Status\" },\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={statusVariantMap[status]} size=\"sm\">\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"author\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Author\" />\n\t\t),\n\t\tsize: 140,\n\t\tmeta: { label: \"Author\" },\n\t}),\n\tcolumnHelper.accessor(\"region\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Region\" />\n\t\t),\n\t\tsize: 130,\n\t\tmeta: { label: \"Region\" },\n\t}),\n\tcolumnHelper.accessor(\"durationMs\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Duration\" />\n\t\t),\n\t\tsize: 120,\n\t\tmeta: { label: \"Duration\", align: \"right\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{(info.getValue() / 1000).toFixed(1)}s\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"deployedAt\", {\n\t\theader: ({ column }) => (\n\t\t\t<DataTableColumnHeader column={column} title=\"Deployed\" />\n\t\t),\n\t\tsize: 120,\n\t\tmeta: { label: \"Deployed\", align: \"right\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"text-muted-foreground\">{info.getValue()}</span>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={deployments}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableColumnPinning={false}\n\t\t\tenableColumnVisibility={false}\n\t\t\tenableColumnResizing={false}\n\t\t\tenableSorting={{ multiSort: true }}\n\t\t\tinitialState={{\n\t\t\t\tsorting: [{ id: \"durationMs\", desc: true }],\n\t\t\t}}\n\t\t/>\n\t);\n}"
   }
 ],
             keywords: [],
@@ -3578,6 +4137,92 @@ export const Registry: Record<string, any> = {
             component: (() => {
 							const LazyComp = React.lazy(async () => {
 								const mod = await import("@craftdotui/craftui/components/data-table/particles/sortable/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-states": {
+            name: "craftui-particles-data-table-states",
+            description: "DataTable demonstrating built-in loading skeleton, empty state, and error state with retry.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/baseui-button"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/states/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-states.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: string;\n}\n\nconst sampleTasks: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement skeleton loading rows\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"Done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add empty state with custom message\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"Done\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Wire retry handler for error state\",\n\t\towner: \"Aria Chen\",\n\t\tstatus: \"Done\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t}),\n]);\n\ntype ViewMode = \"ready\" | \"loading\" | \"empty\" | \"error\";\n\nexport default function Particle() {\n\tconst [mode, setMode] = React.useState<ViewMode>(\"loading\");\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={mode === \"empty\" ? [] : sampleTasks}\n\t\t\tcolumns={columns}\n\t\t\tloading={mode === \"loading\"}\n\t\t\terror={\n\t\t\t\tmode === \"error\"\n\t\t\t\t\t? new Error(\"Failed to fetch tasks from the server.\")\n\t\t\t\t\t: null\n\t\t\t}\n\t\t\tonRetry={() => setMode(\"ready\")}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tslots={{\n\t\t\t\ttoolbarStart: (\n\t\t\t\t\t<div className=\"flex flex-wrap items-center gap-1.5\">\n\t\t\t\t\t\t{([\"loading\", \"empty\", \"error\", \"ready\"] as const).map(\n\t\t\t\t\t\t\t(nextMode) => (\n\t\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\t\tkey={nextMode}\n\t\t\t\t\t\t\t\t\tsize=\"xs\"\n\t\t\t\t\t\t\t\t\tvariant={\n\t\t\t\t\t\t\t\t\t\tmode === nextMode\n\t\t\t\t\t\t\t\t\t\t\t? \"default\"\n\t\t\t\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\tonClick={() => setMode(nextMode)}\n\t\t\t\t\t\t\t\t\tclassName=\"capitalize\"\n\t\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\t{nextMode}\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t),\n\t\t\t\t\t\t)}\n\t\t\t\t\t</div>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-states',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/states/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-data-table-sticky-header-footer": {
+            name: "craftui-particles-data-table-sticky-header-footer",
+            description: "DataTable with a scrollable body, sticky header, and sticky aggregation footer.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-data-table","@craftdotui/craftui-badge"],
+            files: [
+  {
+    "path": "packages/craftui/components/data-table/particles/sticky-header-footer/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/data-table-sticky-header-footer.tsx",
+    "content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Expense {\n\tid: string;\n\tcategory: string;\n\tvendor: string;\n\tstatus: \"Approved\" | \"Pending\";\n\tamount: number;\n}\n\nconst expenses: Expense[] = [\n\t{\n\t\tid: \"EXP-101\",\n\t\tcategory: \"Cloud Infrastructure\",\n\t\tvendor: \"AWS\",\n\t\tstatus: \"Approved\",\n\t\tamount: 4250,\n\t},\n\t{\n\t\tid: \"EXP-102\",\n\t\tcategory: \"Design Tools\",\n\t\tvendor: \"Figma\",\n\t\tstatus: \"Approved\",\n\t\tamount: 720,\n\t},\n\t{\n\t\tid: \"EXP-103\",\n\t\tcategory: \"Observability\",\n\t\tvendor: \"Datadog\",\n\t\tstatus: \"Approved\",\n\t\tamount: 1890,\n\t},\n\t{\n\t\tid: \"EXP-104\",\n\t\tcategory: \"CI / CD\",\n\t\tvendor: \"GitHub\",\n\t\tstatus: \"Approved\",\n\t\tamount: 640,\n\t},\n\t{\n\t\tid: \"EXP-105\",\n\t\tcategory: \"Error Tracking\",\n\t\tvendor: \"Sentry\",\n\t\tstatus: \"Pending\",\n\t\tamount: 490,\n\t},\n\t{\n\t\tid: \"EXP-106\",\n\t\tcategory: \"Email Delivery\",\n\t\tvendor: \"Resend\",\n\t\tstatus: \"Approved\",\n\t\tamount: 310,\n\t},\n\t{\n\t\tid: \"EXP-107\",\n\t\tcategory: \"Analytics\",\n\t\tvendor: \"PostHog\",\n\t\tstatus: \"Approved\",\n\t\tamount: 850,\n\t},\n\t{\n\t\tid: \"EXP-108\",\n\t\tcategory: \"Auth & SSO\",\n\t\tvendor: \"WorkOS\",\n\t\tstatus: \"Pending\",\n\t\tamount: 1120,\n\t},\n\t{\n\t\tid: \"EXP-109\",\n\t\tcategory: \"Edge CDN\",\n\t\tvendor: \"Cloudflare\",\n\t\tstatus: \"Approved\",\n\t\tamount: 540,\n\t},\n\t{\n\t\tid: \"EXP-110\",\n\t\tcategory: \"Database Hosting\",\n\t\tvendor: \"Neon\",\n\t\tstatus: \"Approved\",\n\t\tamount: 960,\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Expense>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 100,\n\t\tfooter: () => <span className=\"font-medium\">Total</span>,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"category\", {\n\t\theader: \"Category\",\n\t\tsize: 180,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"vendor\", {\n\t\theader: \"Vendor\",\n\t\tsize: 140,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={status === \"Approved\" ? \"success\" : \"warning\"}\n\t\t\t\t\tsize=\"sm\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"amount\", {\n\t\theader: \"Amount\",\n\t\tsize: 130,\n\t\tmeta: {\n\t\t\talign: \"right\",\n\t\t\taggregation: (rows) => {\n\t\t\t\tconst total = rows.reduce((sum, r) => sum + r.amount, 0);\n\t\t\t\treturn `$${total.toLocaleString(\"en-US\")}`;\n\t\t\t},\n\t\t},\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono\">\n\t\t\t\t${info.getValue().toLocaleString(\"en-US\")}\n\t\t\t</span>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={expenses}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tcontainerClassName=\"max-h-72 overflow-y-auto\"\n\t\t\ttableClassName=\"[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-20 [&_thead]:bg-background [&_thead]:shadow-[0_1px_0_0_var(--color-border)] [&_tfoot]:sticky [&_tfoot]:bottom-0 [&_tfoot]:z-20 [&_tfoot]:bg-background [&_tfoot]:shadow-[0_-1px_0_0_var(--color-border)]\"\n\t\t/>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-data-table-sticky-header-footer',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/data-table/particles/sticky-header-footer/index.tsx");
 								let Comp = mod.default;
 
 								if (!Comp) {
@@ -3710,7 +4355,7 @@ export const Registry: Record<string, any> = {
     "path": "packages/craftui/components/data-table/data-table-states.tsx",
     "type": "registry:component",
     "target": "components/ui/data-table/data-table-states.tsx",
-    "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { AlertCircleIcon, InboxIcon, RotateCcwIcon } from \"lucide-react\";\nimport { cn } from \"cn\";\nimport { Alert } from \"@/components/craftui/components/alert\";\nimport { Empty } from \"@/components/craftui/components/empty\";\nimport { Skeleton } from \"@/components/craftui/components/skeleton\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport { useOptionalDataTableContext } from \"./context\";\n\n/* -------------------------------------------------------------------------- */\n/* DataTableLoadingState                                                      */\n/* -------------------------------------------------------------------------- */\n\nexport interface DataTableLoadingStateProps\n\textends React.HTMLAttributes<HTMLDivElement> {\n\t/** Number of skeleton columns to render. Defaults to visible leaf column count or 4. */\n\tcolumns?: number;\n\t/** Number of skeleton rows to render. Defaults to 5. */\n\trows?: number;\n}\n\nexport function DataTableLoadingState({\n\tcolumns,\n\trows = 5,\n\tclassName,\n\t...props\n}: DataTableLoadingStateProps) {\n\tconst contextTable = useOptionalDataTableContext();\n\tconst columnCount = Math.max(\n\t\tcolumns ?? contextTable?.getVisibleLeafColumns().length ?? 4,\n\t\t1,\n\t);\n\tconst rowCount = Math.max(rows, 1);\n\n\treturn (\n\t\t<div\n\t\t\trole=\"status\"\n\t\t\taria-live=\"polite\"\n\t\t\taria-label=\"Loading table data\"\n\t\t\tdata-slot=\"data-table-loading-state\"\n\t\t\tclassName={cn(\"flex w-full flex-col gap-3 py-2\", className)}\n\t\t\t{...props}\n\t\t>\n\t\t\t{Array.from({ length: rowCount }).map((_, rowIndex) => (\n\t\t\t\t<div\n\t\t\t\t\tkey={rowIndex}\n\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\tclassName=\"grid gap-3\"\n\t\t\t\t\tstyle={{\n\t\t\t\t\t\tgridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\t{Array.from({ length: columnCount }).map((__, colIndex) => (\n\t\t\t\t\t\t<Skeleton\n\t\t\t\t\t\t\tkey={colIndex}\n\t\t\t\t\t\t\tclassName=\"h-4 w-full rounded\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t))}\n\t\t\t\t</div>\n\t\t\t))}\n\t\t\t<span className=\"sr-only\">Loading table data...</span>\n\t\t</div>\n\t);\n}\n\n/* -------------------------------------------------------------------------- */\n/* DataTableEmptyState                                                        */\n/* -------------------------------------------------------------------------- */\n\nexport interface DataTableEmptyStateProps\n\textends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n\ttitle?: React.ReactNode;\n\tdescription?: React.ReactNode;\n\ticon?: React.ReactNode;\n\taction?: React.ReactNode;\n}\n\nexport function DataTableEmptyState({\n\ttitle = \"No results found\",\n\tdescription = \"There are no records to display.\",\n\ticon,\n\taction,\n\tclassName,\n\t...props\n}: DataTableEmptyStateProps) {\n\treturn (\n\t\t<Empty.Root\n\t\t\tdata-slot=\"data-table-empty-state\"\n\t\t\tclassName={cn(\"py-10 md:py-12\", className)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<Empty.Header>\n\t\t\t\t<Empty.Media variant=\"icon\">\n\t\t\t\t\t{icon ?? (\n\t\t\t\t\t\t<InboxIcon aria-hidden=\"true\" className=\"size-5\" />\n\t\t\t\t\t)}\n\t\t\t\t</Empty.Media>\n\t\t\t\t{title && <Empty.Title>{title}</Empty.Title>}\n\t\t\t\t{description && (\n\t\t\t\t\t<Empty.Description>{description}</Empty.Description>\n\t\t\t\t)}\n\t\t\t</Empty.Header>\n\t\t\t{action && <Empty.Content>{action}</Empty.Content>}\n\t\t</Empty.Root>\n\t);\n}\n\n/* -------------------------------------------------------------------------- */\n/* DataTableErrorState                                                        */\n/* -------------------------------------------------------------------------- */\n\nexport interface DataTableErrorStateProps\n\textends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n\terror: Error;\n\tonRetry?: () => void;\n\ttitle?: React.ReactNode;\n\tretryLabel?: React.ReactNode;\n}\n\nexport function DataTableErrorState({\n\terror,\n\tonRetry,\n\ttitle = \"Something went wrong\",\n\tretryLabel = \"Try again\",\n\tclassName,\n\t...props\n}: DataTableErrorStateProps) {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"data-table-error-state\"\n\t\t\tclassName={cn(\"mx-auto w-full max-w-md py-6\", className)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<Alert.Root variant=\"destructive\">\n\t\t\t\t<AlertCircleIcon aria-hidden=\"true\" className=\"size-4\" />\n\t\t\t\t<Alert.Title>{title}</Alert.Title>\n\t\t\t\t<Alert.Description className=\"gap-3\">\n\t\t\t\t\t<p>{error.message || \"Failed to load table data.\"}</p>\n\t\t\t\t\t{onRetry && (\n\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\ttype=\"button\"\n\t\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\tonClick={onRetry}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<RotateCcwIcon\n\t\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\t\tclassName=\"size-3.5\"\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t{retryLabel}\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t)}\n\t\t\t\t</Alert.Description>\n\t\t\t</Alert.Root>\n\t\t</div>\n\t);\n}"
+    "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { AlertCircleIcon, InboxIcon, RotateCcwIcon } from \"lucide-react\";\nimport { cn } from \"cn\";\nimport { Empty } from \"@/components/craftui/components/empty\";\nimport { Skeleton } from \"@/components/craftui/components/skeleton\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport { useOptionalDataTableContext } from \"./context\";\n\n/* -------------------------------------------------------------------------- */\n/* DataTableLoadingState                                                      */\n/* -------------------------------------------------------------------------- */\n\nexport interface DataTableLoadingStateProps\n\textends React.HTMLAttributes<HTMLDivElement> {\n\t/** Number of skeleton columns to render. Defaults to visible leaf column count or 4. */\n\tcolumns?: number;\n\t/** Number of skeleton rows to render. Defaults to 5. */\n\trows?: number;\n}\n\nexport function DataTableLoadingState({\n\tcolumns,\n\trows = 5,\n\tclassName,\n\t...props\n}: DataTableLoadingStateProps) {\n\tconst contextTable = useOptionalDataTableContext();\n\tconst columnCount = Math.max(\n\t\tcolumns ?? contextTable?.getVisibleLeafColumns().length ?? 4,\n\t\t1,\n\t);\n\tconst rowCount = Math.max(rows, 1);\n\n\treturn (\n\t\t<div\n\t\t\trole=\"status\"\n\t\t\taria-live=\"polite\"\n\t\t\taria-label=\"Loading table data\"\n\t\t\tdata-slot=\"data-table-loading-state\"\n\t\t\tclassName={cn(\"flex w-full flex-col gap-3 py-2\", className)}\n\t\t\t{...props}\n\t\t>\n\t\t\t{Array.from({ length: rowCount }).map((_, rowIndex) => (\n\t\t\t\t<div\n\t\t\t\t\tkey={rowIndex}\n\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\tclassName=\"grid gap-3\"\n\t\t\t\t\tstyle={{\n\t\t\t\t\t\tgridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\t{Array.from({ length: columnCount }).map((__, colIndex) => (\n\t\t\t\t\t\t<Skeleton\n\t\t\t\t\t\t\tkey={colIndex}\n\t\t\t\t\t\t\tclassName=\"h-4 w-full rounded\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t))}\n\t\t\t\t</div>\n\t\t\t))}\n\t\t\t<span className=\"sr-only\">Loading table data...</span>\n\t\t</div>\n\t);\n}\n\n/* -------------------------------------------------------------------------- */\n/* DataTableEmptyState                                                        */\n/* -------------------------------------------------------------------------- */\n\nexport interface DataTableEmptyStateProps\n\textends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n\ttitle?: React.ReactNode;\n\tdescription?: React.ReactNode;\n\ticon?: React.ReactNode;\n\taction?: React.ReactNode;\n}\n\nexport function DataTableEmptyState({\n\ttitle = \"No results found\",\n\tdescription = \"There are no records to display.\",\n\ticon,\n\taction,\n\tclassName,\n\t...props\n}: DataTableEmptyStateProps) {\n\treturn (\n\t\t<Empty.Root\n\t\t\tdata-slot=\"data-table-empty-state\"\n\t\t\tclassName={cn(\"py-10 md:py-12\", className)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<Empty.Header>\n\t\t\t\t<Empty.Media variant=\"icon\">\n\t\t\t\t\t{icon ?? (\n\t\t\t\t\t\t<InboxIcon aria-hidden=\"true\" className=\"size-5\" />\n\t\t\t\t\t)}\n\t\t\t\t</Empty.Media>\n\t\t\t\t{title && <Empty.Title>{title}</Empty.Title>}\n\t\t\t\t{description && (\n\t\t\t\t\t<Empty.Description>{description}</Empty.Description>\n\t\t\t\t)}\n\t\t\t</Empty.Header>\n\t\t\t{action && <Empty.Content>{action}</Empty.Content>}\n\t\t</Empty.Root>\n\t);\n}\n\n/* -------------------------------------------------------------------------- */\n/* DataTableErrorState                                                        */\n/* -------------------------------------------------------------------------- */\n\nexport interface DataTableErrorStateProps\n\textends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n\terror: Error;\n\tonRetry?: () => void;\n\ttitle?: React.ReactNode;\n\tretryLabel?: React.ReactNode;\n}\n\nexport function DataTableErrorState({\n\terror,\n\tonRetry,\n\ttitle = \"Something went wrong\",\n\tretryLabel = \"Try again\",\n\tclassName,\n\t...props\n}: DataTableErrorStateProps) {\n\treturn (\n\t\t<Empty.Root\n\t\t\trole=\"alert\"\n\t\t\tdata-slot=\"data-table-error-state\"\n\t\t\tclassName={cn(\"py-10 md:py-12\", className)}\n\t\t\t{...props}\n\t\t>\n\t\t\t<Empty.Header className=\"gap-1\">\n\t\t\t\t<Empty.Media\n\t\t\t\t\tvariant=\"icon\"\n\t\t\t\t\tclassName=\"border-destructive/30 bg-destructive/10 text-destructive\"\n\t\t\t\t>\n\t\t\t\t\t<AlertCircleIcon aria-hidden=\"true\" className=\"size-5\" />\n\t\t\t\t</Empty.Media>\n\t\t\t\t{title && <Empty.Title>{title}</Empty.Title>}\n\t\t\t\t<Empty.Description>\n\t\t\t\t\t{error.message || \"Failed to load table data.\"}\n\t\t\t\t</Empty.Description>\n\t\t\t</Empty.Header>\n\t\t\t{onRetry && (\n\t\t\t\t<Empty.Content>\n\t\t\t\t\t<Button\n\t\t\t\t\t\ttype=\"button\"\n\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\tonClick={onRetry}\n\t\t\t\t\t>\n\t\t\t\t\t\t<RotateCcwIcon\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"size-3.5\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\t{retryLabel}\n\t\t\t\t\t</Button>\n\t\t\t\t</Empty.Content>\n\t\t\t)}\n\t\t</Empty.Root>\n\t);\n}"
   },
   {
     "path": "packages/craftui/components/data-table/data-table-column-header.tsx",
@@ -4513,7 +5158,7 @@ export const Registry: Record<string, any> = {
     "path": "packages/craftui/components/empty/index.tsx",
     "type": "registry:component",
     "target": "components/ui/empty.tsx",
-    "content": "\"use client\";\n\nimport { cn } from \"cn\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\n/* -------------------------------------------------------------------------- */\n/* Variants                                                                   */\n/* -------------------------------------------------------------------------- */\n\nconst emptyMediaVariants = cva(\n\t\"mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t{\n\t\tvariants: {\n\t\t\tvariant: {\n\t\t\t\tdefault: \"bg-transparent\",\n\t\t\t\ticon: \"flex size-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted text-foreground [&_svg:not([class*='size-'])]:size-5\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: {\n\t\t\tvariant: \"default\",\n\t\t},\n\t},\n);\n\n/* -------------------------------------------------------------------------- */\n/* Empty Root                                                                 */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyRootProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyRoot({ className, render, ...props }: EmptyRootProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty\",\n\t\tclassName: cn(\n\t\t\t\"flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Header                                                               */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyHeaderProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyHeader({ className, render, ...props }: EmptyHeaderProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-header\",\n\t\tclassName: cn(\n\t\t\t\"flex max-w-sm flex-col items-center gap-2 text-center\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Media                                                                */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyMediaProps\n\textends useRender.ComponentProps<\"div\">,\n\t\tVariantProps<typeof emptyMediaVariants> {}\n\nfunction EmptyMedia({\n\tclassName,\n\tvariant = \"default\",\n\trender,\n\t...props\n}: EmptyMediaProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-media\",\n\t\t\"data-variant\": variant,\n\t\tclassName: cn(emptyMediaVariants({ variant }), className),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Title                                                                */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyTitleProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyTitle({ className, render, ...props }: EmptyTitleProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-title\",\n\t\tclassName: cn(\n\t\t\t\"text-base font-medium tracking-tight text-foreground\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Description                                                          */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyDescriptionProps\n\textends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyDescription({\n\tclassName,\n\trender,\n\t...props\n}: EmptyDescriptionProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-description\",\n\t\tclassName: cn(\n\t\t\t\"text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Content                                                              */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyContentProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyContent({ className, render, ...props }: EmptyContentProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-content\",\n\t\tclassName: cn(\n\t\t\t\"flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Exports                                                                    */\n/* -------------------------------------------------------------------------- */\n\nexport const Empty = Object.assign(EmptyRoot, {\n\tRoot: EmptyRoot,\n\tHeader: EmptyHeader,\n\tMedia: EmptyMedia,\n\tTitle: EmptyTitle,\n\tDescription: EmptyDescription,\n\tContent: EmptyContent,\n});\n\nexport {\n\tEmptyRoot,\n\tEmptyHeader,\n\tEmptyMedia,\n\tEmptyTitle,\n\tEmptyDescription,\n\tEmptyContent,\n\temptyMediaVariants,\n};"
+    "content": "\"use client\";\n\nimport { cn } from \"cn\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\n/* -------------------------------------------------------------------------- */\n/* Variants                                                                   */\n/* -------------------------------------------------------------------------- */\n\nconst emptyMediaVariants = cva(\n\t\"mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t{\n\t\tvariants: {\n\t\t\tvariant: {\n\t\t\t\tdefault: \"bg-transparent\",\n\t\t\t\ticon: \"flex size-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted text-foreground [&_svg:not([class*='size-'])]:size-5\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: {\n\t\t\tvariant: \"default\",\n\t\t},\n\t},\n);\n\n/* -------------------------------------------------------------------------- */\n/* Empty Root                                                                 */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyRootProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyRoot({ className, render, ...props }: EmptyRootProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty\",\n\t\tclassName: cn(\n\t\t\t\"flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Header                                                               */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyHeaderProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyHeader({ className, render, ...props }: EmptyHeaderProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-header\",\n\t\tclassName: cn(\n\t\t\t\"flex max-w-sm flex-col items-center gap-1 text-center\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Media                                                                */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyMediaProps\n\textends useRender.ComponentProps<\"div\">,\n\t\tVariantProps<typeof emptyMediaVariants> {}\n\nfunction EmptyMedia({\n\tclassName,\n\tvariant = \"default\",\n\trender,\n\t...props\n}: EmptyMediaProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-media\",\n\t\t\"data-variant\": variant,\n\t\tclassName: cn(emptyMediaVariants({ variant }), className),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Title                                                                */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyTitleProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyTitle({ className, render, ...props }: EmptyTitleProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-title\",\n\t\tclassName: cn(\n\t\t\t\"text-base font-medium tracking-tight text-foreground\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Description                                                          */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyDescriptionProps\n\textends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyDescription({\n\tclassName,\n\trender,\n\t...props\n}: EmptyDescriptionProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-description\",\n\t\tclassName: cn(\n\t\t\t\"text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Empty Content                                                              */\n/* -------------------------------------------------------------------------- */\n\nexport interface EmptyContentProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction EmptyContent({ className, render, ...props }: EmptyContentProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"empty-content\",\n\t\tclassName: cn(\n\t\t\t\"flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Exports                                                                    */\n/* -------------------------------------------------------------------------- */\n\nexport const Empty = Object.assign(EmptyRoot, {\n\tRoot: EmptyRoot,\n\tHeader: EmptyHeader,\n\tMedia: EmptyMedia,\n\tTitle: EmptyTitle,\n\tDescription: EmptyDescription,\n\tContent: EmptyContent,\n});\n\nexport {\n\tEmptyRoot,\n\tEmptyHeader,\n\tEmptyMedia,\n\tEmptyTitle,\n\tEmptyDescription,\n\tEmptyContent,\n\temptyMediaVariants,\n};"
   }
 ],
             keywords: [],
