@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-row-actions",
+	"type": "registry:component",
+	"description": "DataTable with a right-pinned row actions dropdown menu via slots.renderRowActions.",
+	"dependencies": ["lucide-react"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/baseui-menu"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-actions/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-row-actions.tsx"
+		}
+	]
+}

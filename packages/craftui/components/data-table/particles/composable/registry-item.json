@@ -2,12 +2,11 @@
 	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
 	"name": "craftui-particles-data-table-composable",
 	"type": "registry:component",
-	"description": "Composable DataTable demonstrating inline compound children (Pattern B) and external useDataTable with DataTableProvider (Pattern C).",
+	"description": "Composable DataTable demonstrating inline compound children (DataTable.Root, Toolbar, Content, and Pagination).",
 	"dependencies": [],
 	"registryDependencies": [
 		"@craftdotui/craftui-data-table",
-		"@craftdotui/craftui-badge",
-		"@craftdotui/baseui-button"
+		"@craftdotui/craftui-badge"
 	],
 	"files": [
 		{

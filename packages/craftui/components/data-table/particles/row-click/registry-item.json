@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-row-click",
+	"type": "registry:component",
+	"description": "DataTable with onRowClick opening a detail Sheet while ignoring interactive row controls.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/craftui-sheet"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-click/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-row-click.tsx"
+		}
+	]
+}

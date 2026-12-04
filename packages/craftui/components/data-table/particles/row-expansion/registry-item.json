@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-row-expansion",
+	"type": "registry:component",
+	"description": "DataTable with expandable rows and inline detail sub-components.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-expansion/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-row-expansion.tsx"
+		}
+	]
+}

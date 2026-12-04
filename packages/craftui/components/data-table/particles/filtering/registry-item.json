@@ -1,8 +1,8 @@
 {
 	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
-	"name": "craftui-data-table-particle-filtering",
+	"name": "craftui-particles-data-table-filtering",
 	"type": "registry:component",
-	"description": "DataTable with global search, faceted multi-select pills, range slider, boolean filter, and filter presets.",
+	"description": "DataTable with plain column filter pills (text, select, multiSelect, range, boolean, date, and dateRange).",
 	"registryDependencies": [
 		"@craftdotui/craftui-data-table",
 		"@craftdotui/craftui-badge"
@@ -11,7 +11,7 @@
 		{
 			"path": "packages/craftui/components/data-table/particles/filtering/index.tsx",
 			"type": "registry:component",
-			"target": "components/ui/data-table-filtering-demo.tsx"
+			"target": "components/particles/data-table-filtering.tsx"
 		}
 	]
 }

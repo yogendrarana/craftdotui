@@ -232,10 +232,13 @@ export default function Particle() {
 		<DataTable
 			data={deployments}
 			columns={columns}
+			enableGlobalSearch={false}
+			enableFiltering={false}
+			enablePagination={false}
+			enableColumnPinning={false}
+			enableColumnVisibility={false}
+			enableColumnResizing={false}
 			enableSorting={{ multiSort: true }}
-			enableColumnPinning={{ defaultStart: ["service"] }}
-			enableColumnResizing={{ mode: "onChange" }}
-			enablePagination={{ pageSize: 5, pageSizeOptions: [5, 10] }}
 			initialState={{
 				sorting: [{ id: "durationMs", desc: true }],
 			}}

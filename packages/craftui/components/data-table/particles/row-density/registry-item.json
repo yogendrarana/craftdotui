@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-row-density",
+	"type": "registry:component",
+	"description": "DataTable with built-in row density control popover (compact, default, comfortable).",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-density/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-row-density.tsx"
+		}
+	]
+}

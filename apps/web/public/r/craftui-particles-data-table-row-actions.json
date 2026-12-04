@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-row-actions",
+	"description": "DataTable with a right-pinned row actions dropdown menu via slots.renderRowActions.",
+	"dependencies": ["lucide-react"],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge",
+		"@craftdotui/baseui-menu"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/row-actions/index.tsx",
+			"content": "\"use client\";\n\nimport * as React from \"react\";\nimport { CopyIcon, Trash2Icon } from \"lucide-react\";\nimport { Menu } from \"@/components/baseui/components/menu\";\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n\tDataTableRowActions,\n\tSYSTEM_COLUMN_IDS,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: \"todo\" | \"in-progress\" | \"done\";\n}\n\nconst INITIAL_TASKS: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement row selection & bulk bar\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add expandable detail panels\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Support top & bottom row pinning\",\n\t\towner: \"Noah Brooks\",\n\t\tstatus: \"in-progress\",\n\t},\n\t{\n\t\tid: \"TASK-104\",\n\t\ttitle: \"Wire right-click context menu\",\n\t\towner: \"Sofia Alvarez\",\n\t\tstatus: \"todo\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 130,\n\t\tcell: ({ getValue }) => {\n\t\t\tconst status = getValue();\n\t\t\treturn (\n\t\t\t\t<Badge\n\t\t\t\t\tvariant={\n\t\t\t\t\t\tstatus === \"done\"\n\t\t\t\t\t\t\t? \"success\"\n\t\t\t\t\t\t\t: status === \"in-progress\"\n\t\t\t\t\t\t\t\t? \"secondary\"\n\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t}\n\t\t\t\t\tclassName=\"border-border\"\n\t\t\t\t>\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n]);\n\nexport default function Particle() {\n\tconst [tasks, setTasks] = React.useState<ProjectTask[]>(INITIAL_TASKS);\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={tasks}\n\t\t\tcolumns={columns}\n\t\t\tgetRowId={(row) => row.id}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableColumnPinning={{ defaultEnd: [SYSTEM_COLUMN_IDS.ACTIONS] }}\n\t\t\tslots={{\n\t\t\t\trenderRowActions: ({ row }) => (\n\t\t\t\t\t<DataTableRowActions row={row}>\n\t\t\t\t\t\t<Menu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\tnavigator.clipboard?.writeText(row.original.id)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<CopyIcon className=\"size-3.5 text-muted-foreground\" />\n\t\t\t\t\t\t\t<span>Copy ID</span>\n\t\t\t\t\t\t</Menu.Item>\n\t\t\t\t\t\t<Menu.Item\n\t\t\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\t\t\tsetTasks((prev) =>\n\t\t\t\t\t\t\t\t\tprev.filter(\n\t\t\t\t\t\t\t\t\t\t(item) => item.id !== row.original.id,\n\t\t\t\t\t\t\t\t\t),\n\t\t\t\t\t\t\t\t)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<Trash2Icon className=\"size-3.5 text-destructive\" />\n\t\t\t\t\t\t\t<span>Delete</span>\n\t\t\t\t\t\t</Menu.Item>\n\t\t\t\t\t</DataTableRowActions>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/data-table-row-actions.tsx"
+		}
+	],
+	"type": "registry:component"
+}

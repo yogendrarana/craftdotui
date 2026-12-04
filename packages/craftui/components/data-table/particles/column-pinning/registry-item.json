@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-column-pinning",
+	"type": "registry:component",
+	"description": "DataTable with sticky left/right column pinning via defaultStart, defaultEnd, and column header menus.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/column-pinning/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/data-table-column-pinning.tsx"
+		}
+	]
+}

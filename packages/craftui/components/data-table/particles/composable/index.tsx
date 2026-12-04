@@ -1,15 +1,10 @@
 "use client";
 
-import { Button } from "@craftdotui/baseui/components/button";
 import { Badge } from "@craftdotui/craftui/components/badge";
 import {
 	DataTable,
 	DataTableColumnHeader,
-	DataTableContent,
-	DataTablePagination,
-	DataTableProvider,
 	createDataTableColumnHelper,
-	useDataTable,
 	useDataTableSelector,
 } from "@craftdotui/craftui/components/data-table";
 
@@ -98,63 +93,19 @@ function SortSummaryBadge() {
 	);
 }
 
-function ExternalProviderSection() {
-	const table = useDataTable({
-		data: members,
-		columns,
-		enablePagination: { pageSize: 3, pageSizeOptions: [3, 6] },
-	});
-
-	return (
-		<div className="space-y-2">
-			<div className="flex items-center justify-between gap-2">
-				<p className="text-xs font-medium text-muted-foreground">
-					Pattern C: useDataTable + DataTableProvider
-				</p>
-				<div className="flex items-center gap-2">
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => table.resetAll()}
-					>
-						Reset table
-					</Button>
-				</div>
-			</div>
-			<DataTableProvider table={table}>
-				<div className="flex flex-col gap-3">
-					<div className="flex items-center justify-between">
-						<SortSummaryBadge />
-					</div>
-					<DataTableContent />
-					<DataTablePagination />
-				</div>
-			</DataTableProvider>
-		</div>
-	);
-}
-
 export default function Particle() {
 	return (
-		<div className="flex w-full flex-col gap-8">
-			<div className="space-y-2">
-				<p className="text-xs font-medium text-muted-foreground">
-					Pattern B: Inline Compound Composition
-				</p>
-				<DataTable
-					data={members}
-					columns={columns}
-					enablePagination={{ pageSize: 3, pageSizeOptions: [3, 6] }}
-				>
-					<div className="flex items-center justify-between">
-						<SortSummaryBadge />
-					</div>
-					<DataTable.Content />
-					<DataTable.Pagination />
-				</DataTable>
-			</div>
-
-			<ExternalProviderSection />
-		</div>
+		<DataTable.Root
+			data={members}
+			columns={columns}
+			enablePagination={{ pageSize: 3, pageSizeOptions: [3, 6] }}
+		>
+			<DataTable.Toolbar>
+				<DataTable.GlobalSearch />
+				<SortSummaryBadge />
+			</DataTable.Toolbar>
+			<DataTable.Content />
+			<DataTable.Pagination />
+		</DataTable.Root>
 	);
 }

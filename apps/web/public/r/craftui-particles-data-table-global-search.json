@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-global-search",
+	"description": "DataTable with debounced global search across all columns.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/global-search/index.tsx",
+			"content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Member {\n\tid: string;\n\tname: string;\n\temail: string;\n\trole: \"Admin\" | \"Editor\" | \"Viewer\";\n\tdepartment: string;\n}\n\nconst members: Member[] = [\n\t{\n\t\tid: \"USR-101\",\n\t\tname: \"Maya Lin\",\n\t\temail: \"maya@craftdotui.dev\",\n\t\trole: \"Admin\",\n\t\tdepartment: \"Engineering\",\n\t},\n\t{\n\t\tid: \"USR-102\",\n\t\tname: \"Liam Patel\",\n\t\temail: \"liam@craftdotui.dev\",\n\t\trole: \"Editor\",\n\t\tdepartment: \"Design\",\n\t},\n\t{\n\t\tid: \"USR-103\",\n\t\tname: \"Aria Chen\",\n\t\temail: \"aria@craftdotui.dev\",\n\t\trole: \"Admin\",\n\t\tdepartment: \"Product\",\n\t},\n\t{\n\t\tid: \"USR-104\",\n\t\tname: \"Noah Brooks\",\n\t\temail: \"noah@craftdotui.dev\",\n\t\trole: \"Viewer\",\n\t\tdepartment: \"Operations\",\n\t},\n\t{\n\t\tid: \"USR-105\",\n\t\tname: \"Sofia Alvarez\",\n\t\temail: \"sofia@craftdotui.dev\",\n\t\trole: \"Editor\",\n\t\tdepartment: \"Engineering\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<Member>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"name\", {\n\t\theader: \"Name\",\n\t\tsize: 160,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"email\", {\n\t\theader: \"Email\",\n\t\tsize: 220,\n\t\tcell: (info) => (\n\t\t\t<span className=\"text-muted-foreground\">{info.getValue()}</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"department\", {\n\t\theader: \"Department\",\n\t\tsize: 140,\n\t}),\n\tcolumnHelper.accessor(\"role\", {\n\t\theader: \"Role\",\n\t\tsize: 100,\n\t\tcell: (info) => (\n\t\t\t<Badge variant=\"outline\" size=\"sm\">\n\t\t\t\t{info.getValue()}\n\t\t\t</Badge>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={members}\n\t\t\tcolumns={columns}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tenableGlobalSearch={{\n\t\t\t\tplaceholder: \"Search by name, email, or department...\",\n\t\t\t\tdebounceMs: 150,\n\t\t\t}}\n\t\t/>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/data-table-global-search.tsx"
+		}
+	],
+	"type": "registry:component"
+}

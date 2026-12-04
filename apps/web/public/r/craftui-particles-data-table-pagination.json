@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-pagination",
+	"description": "DataTable with configurable page size, page size options, page numbers, and first/last navigation.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/craftui-badge"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/pagination/index.tsx",
+			"content": "\"use client\";\n\nimport { Badge } from \"@/components/craftui/components/badge\";\nimport {\n\tDataTable,\n\tcreateDataTableColumnHelper,\n} from \"@/components/craftui/components/data-table\";\n\ninterface Invoice {\n\tid: string;\n\tcustomer: string;\n\tstatus: \"Paid\" | \"Pending\" | \"Overdue\";\n\tamount: number;\n\tdueDate: string;\n}\n\nconst invoices: Invoice[] = [\n\t{\n\t\tid: \"INV-001\",\n\t\tcustomer: \"Acme Corp\",\n\t\tstatus: \"Paid\",\n\t\tamount: 1250,\n\t\tdueDate: \"2026-02-01\",\n\t},\n\t{\n\t\tid: \"INV-002\",\n\t\tcustomer: \"Globex Inc\",\n\t\tstatus: \"Pending\",\n\t\tamount: 840,\n\t\tdueDate: \"2026-02-08\",\n\t},\n\t{\n\t\tid: \"INV-003\",\n\t\tcustomer: \"Initech\",\n\t\tstatus: \"Paid\",\n\t\tamount: 2100,\n\t\tdueDate: \"2026-02-14\",\n\t},\n\t{\n\t\tid: \"INV-004\",\n\t\tcustomer: \"Stark Industries\",\n\t\tstatus: \"Overdue\",\n\t\tamount: 4600,\n\t\tdueDate: \"2026-01-25\",\n\t},\n\t{\n\t\tid: \"INV-005\",\n\t\tcustomer: \"Umbrella Co\",\n\t\tstatus: \"Paid\",\n\t\tamount: 920,\n\t\tdueDate: \"2026-02-19\",\n\t},\n\t{\n\t\tid: \"INV-006\",\n\t\tcustomer: \"Wayne Enterprises\",\n\t\tstatus: \"Pending\",\n\t\tamount: 3350,\n\t\tdueDate: \"2026-02-26\",\n\t},\n\t{\n\t\tid: \"INV-007\",\n\t\tcustomer: \"Soylent Labs\",\n\t\tstatus: \"Paid\",\n\t\tamount: 610,\n\t\tdueDate: \"2026-03-02\",\n\t},\n\t{\n\t\tid: \"INV-008\",\n\t\tcustomer: \"Hooli\",\n\t\tstatus: \"Overdue\",\n\t\tamount: 1780,\n\t\tdueDate: \"2026-01-30\",\n\t},\n\t{\n\t\tid: \"INV-009\",\n\t\tcustomer: \"Pied Piper\",\n\t\tstatus: \"Paid\",\n\t\tamount: 1490,\n\t\tdueDate: \"2026-03-05\",\n\t},\n];\n\nconst statusVariantMap = {\n\tPaid: \"success\",\n\tPending: \"warning\",\n\tOverdue: \"destructive\",\n} as const;\n\nconst columnHelper = createDataTableColumnHelper<Invoice>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"Invoice\",\n\t\tsize: 110,\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono text-xs text-muted-foreground\">\n\t\t\t\t{info.getValue()}\n\t\t\t</span>\n\t\t),\n\t}),\n\tcolumnHelper.accessor(\"customer\", {\n\t\theader: \"Customer\",\n\t\tsize: 200,\n\t\tcell: (info) => <span className=\"font-medium\">{info.getValue()}</span>,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t\tcell: (info) => {\n\t\t\tconst status = info.getValue();\n\t\t\treturn (\n\t\t\t\t<Badge variant={statusVariantMap[status]} size=\"sm\">\n\t\t\t\t\t{status}\n\t\t\t\t</Badge>\n\t\t\t);\n\t\t},\n\t}),\n\tcolumnHelper.accessor(\"dueDate\", {\n\t\theader: \"Due Date\",\n\t\tsize: 130,\n\t}),\n\tcolumnHelper.accessor(\"amount\", {\n\t\theader: \"Amount\",\n\t\tsize: 120,\n\t\tmeta: { align: \"right\" },\n\t\tcell: (info) => (\n\t\t\t<span className=\"font-mono\">\n\t\t\t\t${info.getValue().toLocaleString(\"en-US\")}\n\t\t\t</span>\n\t\t),\n\t}),\n]);\n\nexport default function Particle() {\n\treturn (\n\t\t<DataTable\n\t\t\tdata={invoices}\n\t\t\tcolumns={columns}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={{\n\t\t\t\tpageSize: 4,\n\t\t\t\tpageSizeOptions: [4, 8, 12],\n\t\t\t\tshowPageNumbers: true,\n\t\t\t\tshowFirstLast: true,\n\t\t\t}}\n\t\t/>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/data-table-pagination.tsx"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-data-table-states",
+	"description": "DataTable demonstrating built-in loading skeleton, empty state, and error state with retry.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-data-table",
+		"@craftdotui/baseui-button"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/data-table/particles/states/index.tsx",
+			"content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Button } from \"@/components/baseui/components/button\";\nimport {\n\tcreateDataTableColumnHelper,\n\tDataTable,\n} from \"@/components/craftui/components/data-table\";\n\ninterface ProjectTask {\n\tid: string;\n\ttitle: string;\n\towner: string;\n\tstatus: string;\n}\n\nconst sampleTasks: ProjectTask[] = [\n\t{\n\t\tid: \"TASK-101\",\n\t\ttitle: \"Implement skeleton loading rows\",\n\t\towner: \"Maya Lin\",\n\t\tstatus: \"Done\",\n\t},\n\t{\n\t\tid: \"TASK-102\",\n\t\ttitle: \"Add empty state with custom message\",\n\t\towner: \"Liam Patel\",\n\t\tstatus: \"Done\",\n\t},\n\t{\n\t\tid: \"TASK-103\",\n\t\ttitle: \"Wire retry handler for error state\",\n\t\towner: \"Aria Chen\",\n\t\tstatus: \"Done\",\n\t},\n];\n\nconst columnHelper = createDataTableColumnHelper<ProjectTask>();\n\nconst columns = columnHelper.columns([\n\tcolumnHelper.accessor(\"id\", {\n\t\theader: \"ID\",\n\t\tsize: 110,\n\t}),\n\tcolumnHelper.accessor(\"title\", {\n\t\theader: \"Task\",\n\t\tsize: 280,\n\t}),\n\tcolumnHelper.accessor(\"owner\", {\n\t\theader: \"Owner\",\n\t\tsize: 150,\n\t}),\n\tcolumnHelper.accessor(\"status\", {\n\t\theader: \"Status\",\n\t\tsize: 120,\n\t}),\n]);\n\ntype ViewMode = \"ready\" | \"loading\" | \"empty\" | \"error\";\n\nexport default function Particle() {\n\tconst [mode, setMode] = React.useState<ViewMode>(\"loading\");\n\n\treturn (\n\t\t<DataTable\n\t\t\tdata={mode === \"empty\" ? [] : sampleTasks}\n\t\t\tcolumns={columns}\n\t\t\tloading={mode === \"loading\"}\n\t\t\terror={\n\t\t\t\tmode === \"error\"\n\t\t\t\t\t? new Error(\"Failed to fetch tasks from the server.\")\n\t\t\t\t\t: null\n\t\t\t}\n\t\t\tonRetry={() => setMode(\"ready\")}\n\t\t\tenableGlobalSearch={false}\n\t\t\tenableFiltering={false}\n\t\t\tenablePagination={false}\n\t\t\tenableSorting={false}\n\t\t\tslots={{\n\t\t\t\ttoolbarStart: (\n\t\t\t\t\t<div className=\"flex flex-wrap items-center gap-1.5\">\n\t\t\t\t\t\t{([\"loading\", \"empty\", \"error\", \"ready\"] as const).map(\n\t\t\t\t\t\t\t(nextMode) => (\n\t\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\t\tkey={nextMode}\n\t\t\t\t\t\t\t\t\tsize=\"xs\"\n\t\t\t\t\t\t\t\t\tvariant={\n\t\t\t\t\t\t\t\t\t\tmode === nextMode\n\t\t\t\t\t\t\t\t\t\t\t? \"default\"\n\t\t\t\t\t\t\t\t\t\t\t: \"outline\"\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\tonClick={() => setMode(nextMode)}\n\t\t\t\t\t\t\t\t\tclassName=\"capitalize\"\n\t\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\t{nextMode}\n\t\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t),\n\t\t\t\t\t\t)}\n\t\t\t\t\t</div>\n\t\t\t\t),\n\t\t\t}}\n\t\t/>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/data-table-states.tsx"
+		}
+	],
+	"type": "registry:component"
+}
