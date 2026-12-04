@@ -30,8 +30,12 @@ import {
 import {
 	buildViewStatePatch,
 	createEmptyFilterGroup,
+	createLocalStoragePersistenceAdapter,
+	DEFAULT_VIEWS_STORAGE_KEY,
 	extractViewState,
 	isFilterGroup,
+	loadSavedViews,
+	persistActiveViewId,
 } from "./persistence";
 import type {
 	DataTableDensity,
@@ -45,6 +49,7 @@ import type {
 	FilterGroup,
 	FilterRule,
 	QueryChangeTrigger,
+	SavedTableView,
 	TableViewState,
 	UseDataTableOptions,
 } from "./types";
@@ -289,6 +294,12 @@ export function useDataTable<TData extends RowData>(
 			enabled: options.enableRowDensity ?? false,
 		};
 
+		const views = normalizeFeatureConfig(options.enableViews, false, {
+			storageKey: DEFAULT_VIEWS_STORAGE_KEY,
+			persistCurrentState: true,
+			defaultViews: [] as SavedTableView[],
+		});
+
 		return {
 			mode,
 			sorting,
@@ -304,6 +315,7 @@ export function useDataTable<TData extends RowData>(
 			grouping,
 			rowPinning,
 			rowDensity,
+			views,
 		};
 	}, [
 		mode,
@@ -320,6 +332,7 @@ export function useDataTable<TData extends RowData>(
 		options.enableGrouping,
 		options.enableRowPinning,
 		options.enableRowDensity,
+		options.enableViews,
 	]);
 
 	const {
@@ -570,7 +583,18 @@ export function useDataTable<TData extends RowData>(
 
 	const persistViewStateIfNeeded = React.useCallback(
 		(nextState: DataTableState) => {
-			optionsRef.current.persistence?.write(extractViewState(nextState));
+			const snapshot = extractViewState(nextState);
+			optionsRef.current.persistence?.write(snapshot);
+			const viewsCfg = configRef.current.views;
+			if (
+				viewsCfg.enabled &&
+				viewsCfg.persistCurrentState &&
+				!optionsRef.current.persistence
+			) {
+				createLocalStoragePersistenceAdapter(viewsCfg.storageKey).write(
+					snapshot,
+				);
+			}
 		},
 		[],
 	);
@@ -1321,6 +1345,47 @@ export function useDataTable<TData extends RowData>(
 			}
 		});
 	}, [options.persistence, applyViewState]);
+
+	// Hydrate persisted state or default saved view from localStorage on client mount
+	const hasHydratedViewsRef = React.useRef(false);
+	React.useEffect(() => {
+		if (hasHydratedViewsRef.current) return;
+		hasHydratedViewsRef.current = true;
+
+		if (
+			!resolvedConfig.views.enabled ||
+			!resolvedConfig.views.persistCurrentState ||
+			options.persistence
+		) {
+			return;
+		}
+
+		const storageKey = resolvedConfig.views.storageKey;
+		const savedState =
+			createLocalStoragePersistenceAdapter(storageKey).read();
+
+		if (savedState) {
+			applyViewState(savedState);
+			return;
+		}
+
+		const savedViews = loadSavedViews(
+			storageKey,
+			resolvedConfig.views.defaultViews,
+		);
+		const defaultView = savedViews.find((v) => v.isDefault);
+		if (defaultView) {
+			applyViewState(defaultView.state);
+			persistActiveViewId(storageKey, defaultView.id);
+		}
+	}, [
+		resolvedConfig.views.enabled,
+		resolvedConfig.views.persistCurrentState,
+		resolvedConfig.views.storageKey,
+		resolvedConfig.views.defaultViews,
+		options.persistence,
+		applyViewState,
+	]);
 
 	// Notify subscribers when controlled filters or density props change
 	const prevExtraSlicesRef = React.useRef({ filters, density });

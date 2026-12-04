@@ -15,6 +15,8 @@ import type {
 	FilterRule,
 	FilterVariant,
 	JoinOperator,
+	SavedTableView,
+	StatePersistenceAdapter,
 	TableViewState,
 } from "./types";
 
@@ -375,4 +377,236 @@ export function buildViewStatePatch(
 	}
 
 	return patch;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LocalStorage Persistence & Saved Views Helpers                             */
+/* -------------------------------------------------------------------------- */
+
+export const DEFAULT_VIEWS_STORAGE_KEY = "craftui-data-table-views";
+
+export interface StoredTableViewsPayload {
+	state?: Partial<TableViewState> | null;
+	views?: SavedTableView[];
+	activeViewId?: string | null;
+}
+
+function getSafeLocalStorage(): Storage | null {
+	if (typeof window === "undefined") return null;
+	try {
+		return window.localStorage;
+	} catch {
+		return null;
+	}
+}
+
+function readStoredPayload(storageKey: string): StoredTableViewsPayload {
+	const storage = getSafeLocalStorage();
+	if (!storage) return {};
+	try {
+		const raw = storage.getItem(storageKey);
+		if (!raw) return {};
+		const parsed = JSON.parse(raw) as unknown;
+		if (!isPlainRecord(parsed)) return {};
+
+		const payload: StoredTableViewsPayload = {};
+		if (
+			"state" in parsed &&
+			parsed.state !== null &&
+			isPlainRecord(parsed.state)
+		) {
+			payload.state = deserializeTableViewState(
+				JSON.stringify(parsed.state),
+			);
+		} else if ("state" in parsed && parsed.state === null) {
+			payload.state = null;
+		}
+		if ("views" in parsed && Array.isArray(parsed.views)) {
+			payload.views = parseSavedViewsList(JSON.stringify(parsed.views));
+		}
+		if (
+			"activeViewId" in parsed &&
+			(typeof parsed.activeViewId === "string" ||
+				parsed.activeViewId === null)
+		) {
+			payload.activeViewId = parsed.activeViewId;
+		}
+		return payload;
+	} catch {
+		return {};
+	}
+}
+
+function writeStoredPayload(
+	storageKey: string,
+	patch: Partial<StoredTableViewsPayload>,
+): void {
+	const storage = getSafeLocalStorage();
+	if (!storage) return;
+	try {
+		const current = readStoredPayload(storageKey);
+		const next: StoredTableViewsPayload = {
+			...current,
+			...patch,
+		};
+		storage.setItem(storageKey, JSON.stringify(next));
+	} catch {
+		// Ignore storage quota / security errors
+	}
+}
+
+export function createLocalStoragePersistenceAdapter(
+	storageKey: string,
+): StatePersistenceAdapter {
+	return {
+		read: () => readStoredPayload(storageKey).state ?? null,
+		write: (state) => {
+			const serialized = JSON.parse(
+				serializeTableViewState(state),
+			) as TableViewState;
+			writeStoredPayload(storageKey, { state: serialized });
+		},
+		subscribe: (listener) => {
+			if (typeof window === "undefined") {
+				return () => {};
+			}
+			const handleStorage = (event: StorageEvent) => {
+				if (event.key !== storageKey) return;
+				if (!event.newValue) {
+					listener(null);
+					return;
+				}
+				const payload = readStoredPayload(storageKey);
+				listener(payload.state ?? null);
+			};
+			window.addEventListener("storage", handleStorage);
+			return () => {
+				window.removeEventListener("storage", handleStorage);
+			};
+		},
+	};
+}
+
+export function clearLocalStoragePersistence(storageKey: string): void {
+	writeStoredPayload(storageKey, { state: null });
+}
+
+function toViewSlug(name: string): string {
+	const slug = name
+		.trim()
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "");
+	return slug || "view";
+}
+
+export function createSavedView(
+	name: string,
+	state: TableViewState,
+	options?: { isDefault?: boolean; existingIds?: Iterable<string> },
+): SavedTableView {
+	const now = new Date().toISOString();
+	const baseSlug = toViewSlug(name);
+	const taken = new Set(options?.existingIds ?? []);
+	let id = baseSlug;
+	let suffix = 2;
+	while (taken.has(id)) {
+		id = `${baseSlug}-${suffix++}`;
+	}
+
+	return {
+		id,
+		name: name.trim(),
+		state: JSON.parse(serializeTableViewState(state)) as TableViewState,
+		isDefault: options?.isDefault ?? false,
+		createdAt: now,
+		updatedAt: now,
+	};
+}
+
+export function parseSavedViewsList(raw: string): SavedTableView[] {
+	try {
+		const parsed = JSON.parse(raw) as unknown;
+		if (!Array.isArray(parsed)) return [];
+		const views: SavedTableView[] = [];
+		for (const item of parsed) {
+			if (!isPlainRecord(item)) continue;
+			if (
+				typeof item.id !== "string" ||
+				typeof item.name !== "string" ||
+				!isPlainRecord(item.state)
+			) {
+				continue;
+			}
+			const parsedState = deserializeTableViewState(
+				JSON.stringify(item.state),
+			);
+			if (!parsedState) continue;
+			views.push({
+				id: item.id,
+				name: item.name,
+				state: {
+					schemaVersion: TABLE_VIEW_STATE_SCHEMA_VERSION,
+					columnVisibility: parsedState.columnVisibility ?? {},
+					columnOrder: parsedState.columnOrder ?? [],
+					columnPinning: parsedState.columnPinning ?? {
+						start: [],
+						end: [],
+					},
+					columnSizing: parsedState.columnSizing ?? {},
+					sorting: parsedState.sorting ?? [],
+					filters: parsedState.filters ?? createEmptyFilterGroup(),
+					globalFilter: parsedState.globalFilter ?? "",
+					grouping: parsedState.grouping ?? [],
+					density: parsedState.density ?? "default",
+					pageSize: parsedState.pageSize ?? 10,
+				},
+				isDefault: Boolean(item.isDefault),
+				createdAt:
+					typeof item.createdAt === "string"
+						? item.createdAt
+						: new Date().toISOString(),
+				updatedAt:
+					typeof item.updatedAt === "string"
+						? item.updatedAt
+						: new Date().toISOString(),
+			});
+		}
+		return views;
+	} catch {
+		return [];
+	}
+}
+
+export function loadSavedViews(
+	storageKey: string,
+	fallback: SavedTableView[] = [],
+): SavedTableView[] {
+	const payload = readStoredPayload(storageKey);
+	return payload.views ?? fallback;
+}
+
+export function persistSavedViews(
+	storageKey: string,
+	views: SavedTableView[],
+): void {
+	writeStoredPayload(storageKey, { views });
+}
+
+export function loadActiveViewId(storageKey: string): string | null {
+	return readStoredPayload(storageKey).activeViewId ?? null;
+}
+
+export function persistActiveViewId(
+	storageKey: string,
+	viewId: string | null,
+): void {
+	writeStoredPayload(storageKey, { activeViewId: viewId });
+}
+
+export function areViewStatesEqual(
+	a: TableViewState,
+	b: TableViewState,
+): boolean {
+	return serializeTableViewState(a) === serializeTableViewState(b);
 }

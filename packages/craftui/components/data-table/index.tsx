@@ -20,6 +20,7 @@ export {
 	deserializeTableViewState,
 	extractViewState,
 	buildViewStatePatch,
+	createLocalStoragePersistenceAdapter,
 } from "./persistence";
 
 export {
@@ -112,6 +113,8 @@ export type {
 	RowExpansionFeatureConfig,
 	GroupingFeatureConfig,
 	RowPinningFeatureConfig,
+	ViewsFeatureConfig,
+	SavedTableView,
 	DataTableResolvedConfig,
 	DataTableSlots,
 	DataTableBodyProps,
@@ -185,6 +188,11 @@ export {
 	DataTableRowDensityControl,
 	type DataTableRowDensityControlProps,
 } from "./data-table-row-density-control";
+
+export {
+	DataTableViewsControl,
+	type DataTableViewsControlProps,
+} from "./data-table-views-control";
 
 /* -------------------------------------------------------------------------- */
 /* Layer 3: Dual-Mode <DataTable /> Facade                                    */

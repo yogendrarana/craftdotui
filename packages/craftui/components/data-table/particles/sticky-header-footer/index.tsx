@@ -130,7 +130,10 @@ const columns = columnHelper.columns([
 		meta: {
 			align: "right",
 			aggregation: (rows) => {
-				const total = rows.reduce((sum, r) => sum + r.amount, 0);
+				const total = (rows as Expense[]).reduce(
+					(sum, r) => sum + r.amount,
+					0,
+				);
 				return `$${total.toLocaleString("en-US")}`;
 			},
 		},

@@ -131,6 +131,10 @@ const table = useDataTable({ data, columns });
 
 <ComponentCodePreview name="craftui-particles-data-table-sticky-header-footer" />
 
+### Saved Views
+
+<ComponentCodePreview name="craftui-particles-data-table-views" />
+
 ### Loading, Empty & Error States
 
 <ComponentCodePreview name="craftui-particles-data-table-states" />
@@ -305,6 +309,12 @@ const table = useDataTable({ data, columns });
       type: "boolean",
       default: "false",
       description: "Show the built-in row density control popover in the toolbar.",
+    },
+    {
+      prop: "enableViews",
+      type: "boolean | ViewsFeatureConfig",
+      default: "false",
+      description: "Enable localStorage persistence and the Views popover. Config: { storageKey, persistCurrentState, defaultViews }.",
     },
     {
       prop: "state",
@@ -610,6 +620,43 @@ const table = useDataTable({ data, columns });
       type: '"start" | "center" | "end"',
       default: '"end"',
       description: "Popover alignment relative to the row density trigger button.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes for the trigger button.",
+    },
+  ]}
+/>
+
+### DataTableViewsControl
+
+<PropsTable
+  data={[
+    {
+      prop: "table",
+      type: "DataTableInstance<TData>",
+      default: "context",
+      description: "Optional explicit table instance; defaults to DataTableProvider context.",
+    },
+    {
+      prop: "storageKey",
+      type: "string",
+      default: '"craftui-data-table-views"',
+      description: "localStorage key prefix for saved views and active view selection.",
+    },
+    {
+      prop: "label",
+      type: "string",
+      default: '"Views"',
+      description: "Trigger button label.",
+    },
+    {
+      prop: "align",
+      type: '"start" | "center" | "end"',
+      default: '"end"',
+      description: "Popover alignment relative to the Views trigger button.",
     },
     {
       prop: "className",

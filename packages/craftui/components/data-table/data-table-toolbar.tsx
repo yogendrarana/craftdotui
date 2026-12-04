@@ -5,6 +5,7 @@ import type { RowData } from "@tanstack/react-table";
 import { cn } from "cn";
 import { useOptionalDataTableContext } from "./context";
 import { DataTableRowDensityControl } from "./data-table-row-density-control";
+import { DataTableViewsControl } from "./data-table-views-control";
 import { DataTableGlobalSearch } from "./data-table-global-search";
 import { DataTablePlainFilters } from "./data-table-plain-filters";
 import type {
@@ -73,12 +74,14 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 			table.state.filters.rules.length > 0);
 
 	const showRowDensityControl = table.config.rowDensity.enabled;
+	const showViewsControl = table.config.views.enabled;
 
 	const hasAnyContent =
 		Boolean(slots?.toolbarStart) ||
 		Boolean(slots?.toolbarEnd) ||
 		showGlobalSearch ||
 		showPlainFilters ||
+		showViewsControl ||
 		showRowDensityControl;
 
 	if (!hasAnyContent) {
@@ -98,9 +101,14 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 				{showGlobalSearch && <DataTableGlobalSearch table={table} />}
 				{showPlainFilters && <DataTablePlainFilters table={table} />}
 			</div>
-			{(slots?.toolbarEnd || showRowDensityControl) && (
+			{(slots?.toolbarEnd ||
+				showViewsControl ||
+				showRowDensityControl) && (
 				<div className="flex flex-wrap items-center gap-2">
 					{slots?.toolbarEnd}
+					{showViewsControl && (
+						<DataTableViewsControl table={table} />
+					)}
 					{showRowDensityControl && (
 						<DataTableRowDensityControl table={table} />
 					)}
