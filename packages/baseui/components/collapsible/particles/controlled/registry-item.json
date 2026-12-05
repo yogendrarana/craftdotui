@@ -10,9 +10,9 @@
 	],
 	"files": [
 		{
-			"path": "packages/baseui/components/collapsible/particles/collapsible-controlled/index.tsx",
+			"path": "packages/baseui/components/collapsible/particles/controlled/index.tsx",
 			"type": "registry:component",
-			"target": "components/particles/collapsible-controlled.tsx"
+			"target": "components/particles/controlled.tsx"
 		}
 	]
 }

@@ -7,9 +7,9 @@
 	"registryDependencies": ["@craftdotui/baseui-collapsible"],
 	"files": [
 		{
-			"path": "packages/baseui/components/collapsible/particles/collapsible-hidden-until-found/index.tsx",
+			"path": "packages/baseui/components/collapsible/particles/hidden-until-found/index.tsx",
 			"type": "registry:component",
-			"target": "components/particles/collapsible-hidden-until-found.tsx"
+			"target": "components/particles/hidden-until-found.tsx"
 		}
 	]
 }

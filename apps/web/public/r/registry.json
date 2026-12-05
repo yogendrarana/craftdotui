@@ -3967,9 +3967,9 @@
 			"registryDependencies": ["@craftdotui/baseui-collapsible"],
 			"files": [
 				{
-					"path": "packages/baseui/components/collapsible/particles/collapsible-card/index.tsx",
+					"path": "packages/baseui/components/collapsible/particles/card/index.tsx",
 					"type": "registry:component",
-					"target": "components/particles/collapsible-card.tsx"
+					"target": "components/particles/card.tsx"
 				}
 			]
 		},
@@ -3984,9 +3984,9 @@
 			],
 			"files": [
 				{
-					"path": "packages/baseui/components/collapsible/particles/collapsible-controlled/index.tsx",
+					"path": "packages/baseui/components/collapsible/particles/controlled/index.tsx",
 					"type": "registry:component",
-					"target": "components/particles/collapsible-controlled.tsx"
+					"target": "components/particles/controlled.tsx"
 				}
 			]
 		},
@@ -3998,9 +3998,9 @@
 			"registryDependencies": ["@craftdotui/baseui-collapsible"],
 			"files": [
 				{
-					"path": "packages/baseui/components/collapsible/particles/collapsible-custom-icon/index.tsx",
+					"path": "packages/baseui/components/collapsible/particles/custom-icon/index.tsx",
 					"type": "registry:component",
-					"target": "components/particles/collapsible-custom-icon.tsx"
+					"target": "components/particles/custom-icon.tsx"
 				}
 			]
 		},
@@ -4012,9 +4012,9 @@
 			"registryDependencies": ["@craftdotui/baseui-collapsible"],
 			"files": [
 				{
-					"path": "packages/baseui/components/collapsible/particles/collapsible-default-open/index.tsx",
+					"path": "packages/baseui/components/collapsible/particles/default-open/index.tsx",
 					"type": "registry:component",
-					"target": "components/particles/collapsible-default-open.tsx"
+					"target": "components/particles/default-open.tsx"
 				}
 			]
 		},
@@ -4026,9 +4026,9 @@
 			"registryDependencies": ["@craftdotui/baseui-collapsible"],
 			"files": [
 				{
-					"path": "packages/baseui/components/collapsible/particles/collapsible-hidden-until-found/index.tsx",
+					"path": "packages/baseui/components/collapsible/particles/hidden-until-found/index.tsx",
 					"type": "registry:component",
-					"target": "components/particles/collapsible-hidden-until-found.tsx"
+					"target": "components/particles/hidden-until-found.tsx"
 				}
 			]
 		},

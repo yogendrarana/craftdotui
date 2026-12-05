@@ -7,9 +7,9 @@
 	"registryDependencies": ["@craftdotui/baseui-collapsible"],
 	"files": [
 		{
-			"path": "packages/baseui/components/collapsible/particles/collapsible-card/index.tsx",
+			"path": "packages/baseui/components/collapsible/particles/card/index.tsx",
 			"type": "registry:component",
-			"target": "components/particles/collapsible-card.tsx"
+			"target": "components/particles/card.tsx"
 		}
 	]
 }
