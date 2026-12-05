@@ -8,7 +8,6 @@ import {
 	type ThemePreset,
 	type ThemeTokens,
 } from "@/config/themes";
-import { CornerCrosshairs } from "@/components/grid-system";
 import { ThemeExportImportModal } from "@/components/theming/theme-export-import-modal";
 import { Button } from "@craftdotui/baseui/components/button";
 import { Select } from "@craftdotui/baseui/components/select";
@@ -47,7 +46,6 @@ export function ThemeHeaderToolbar({
 		<>
 			{/* 1. Hero Header Banner */}
 			<div className="relative border-b border-border bg-background px-6 sm:px-8 py-5">
-				<CornerCrosshairs top={false} bottom />
 				<div className="space-y-1.5 max-w-2xl">
 					<h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
 						Theme Studio
@@ -73,7 +71,6 @@ export function ThemeHeaderToolbar({
 
 			{/* 2. Action Toolbar Row: Preset Select on Left, Action Buttons on Right */}
 			<div className="relative border-b border-border bg-muted/20 px-6 sm:px-8 py-3">
-				<CornerCrosshairs top={false} bottom />
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					{/* Left: Preset Select Dropdown */}
 					<div className="flex items-center gap-2.5">

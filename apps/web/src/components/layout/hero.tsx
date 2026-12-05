@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
-import { CornerCrosshairs } from "@/components/grid-system";
 import { buttonVariants } from "@craftdotui/baseui/components/button";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +11,6 @@ export function Hero() {
 	return (
 		<section className="flex-1 flex flex-col w-full border-b border-border bg-background">
 			<div className="flex-1 flex flex-col items-center justify-center max-w-8xl w-full mx-auto border-x border-border relative px-6 py-30 text-center">
-				<CornerCrosshairs top={false} bottom />
-
 				<div className="max-w-2xl flex flex-col items-center">
 					<h1 className="text-balance text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-foreground leading-[1.08]">
 						<span>Build.</span>{" "}

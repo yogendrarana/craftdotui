@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { CornerCrosshairs, SectionHeader } from "@/components/grid-system";
+import { SectionHeader } from "@/components/grid-system";
 import { ComponentPreview } from "@/components/mdx/component-preview";
 
 interface BaseUIComponentItem {
@@ -258,8 +258,6 @@ export function BaseUIShowcase() {
 	return (
 		<section className="w-full border-b border-border bg-background">
 			<div className="max-w-8xl mx-auto border-x border-border relative">
-				<CornerCrosshairs top={false} bottom />
-
 				<SectionHeader
 					title="Base UI"
 					badge={`${BASEUI_COMPONENTS.length} Components`}

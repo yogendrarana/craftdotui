@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Mdx } from "@/components/mdx-components";
 import { TableOfContent } from "@/components/toc";
-import { Crosshair, InlineHatchBar } from "@/components/grid-system";
+import { InlineHatchBar } from "@/components/grid-system";
 import {
 	ScrollAreaContent,
 	ScrollAreaRoot,
@@ -88,9 +88,6 @@ export default async function DocsPage({ params }: PageProps) {
 			<div className="min-w-0 flex flex-col bg-background">
 				{/* Document Header */}
 				<div className="relative border-b border-border bg-dot-matrix px-6 py-8 sm:px-8">
-					<Crosshair position="bottom-left" />
-					<Crosshair position="bottom-right" />
-
 					<div className="max-w-3xl space-y-2">
 						<h1
 							className={cn(

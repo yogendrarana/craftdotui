@@ -11,7 +11,6 @@ import {
 	type ThemeTokens,
 } from "@/config/themes";
 import type { ColorFormat } from "@/lib/theme-utils";
-import { CornerCrosshairs } from "@/components/grid-system";
 import { ThemeHeaderToolbar } from "@/components/theming/theme-header-toolbar";
 import {
 	COLOR_SECTION_GROUPS,
@@ -240,7 +239,6 @@ export function ThemeStudio() {
 	return (
 		<section className="flex-1 min-h-0 w-full border-b border-border bg-background flex flex-col overflow-hidden">
 			<div className="flex-1 min-h-0 max-w-8xl w-full mx-auto border-x border-border relative flex flex-col overflow-hidden">
-				<CornerCrosshairs top={false} bottom />
 				{/* Hero Header + Preset & Action Toolbar (Fixed at Top) */}
 				<div className="shrink-0">
 					<ThemeHeaderToolbar

@@ -10,7 +10,6 @@ import { GithubStars } from "@/components/github-stars";
 import { CommandMenu } from "@/components/command-menu";
 import DocsMobileSidebar from "@/components/docs-mobile-sidebar";
 import { docsNavItems } from "@/config/docs";
-import { Crosshair } from "@/components/grid-system";
 
 const navLinks = [
 	{
@@ -36,9 +35,6 @@ export function Header() {
 	return (
 		<header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
 			<div className="max-w-8xl mx-auto border-x border-border relative">
-				<Crosshair position="bottom-left" />
-				<Crosshair position="bottom-right" />
-
 				<nav className="flex h-14 items-stretch justify-between">
 					<Link
 						href="/"
