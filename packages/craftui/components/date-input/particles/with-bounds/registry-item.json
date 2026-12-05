@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-date-input-with-bounds",
+	"type": "registry:component",
+	"description": "Date input with min and max date validation",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-date-input"],
+	"files": [
+		{
+			"path": "packages/craftui/components/date-input/particles/with-bounds/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/date-input-with-bounds.tsx"
+		}
+	]
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-date-input",
+	"description": "Default segmented date input",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-date-input"],
+	"files": [
+		{
+			"path": "packages/craftui/components/date-input/particles/index.tsx",
+			"content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DateInput } from \"@/components/craftui/components/date-input\";\n\nexport default function Particle() {\n\tconst [value, setValue] = React.useState<string | undefined>();\n\n\treturn (\n\t\t<div className=\"flex flex-col items-center gap-2\">\n\t\t\t<DateInput value={value} onValueChange={setValue} />\n\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\tValue: {value ?? \"—\"}\n\t\t\t</p>\n\t\t</div>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/date-input.tsx"
+		}
+	],
+	"type": "registry:component"
+}

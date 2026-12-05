@@ -4507,6 +4507,221 @@ export const Registry: Record<string, any> = {
 							return LazyComp;
 						})(),
           },
+          "craftui-particles-date-input-custom-format": {
+            name: "craftui-particles-date-input-custom-format",
+            description: "Date input with custom order and separator overrides",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-date-input"],
+            files: [
+  {
+    "path": "packages/craftui/components/date-input/particles/custom-format/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/date-input-custom-format.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DateInput } from \"@/components/craftui/components/date-input\";\n\nexport default function Particle() {\n\tconst [value, setValue] = React.useState<string | undefined>(\"2026-12-05\");\n\n\treturn (\n\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t<div className=\"flex items-center justify-between gap-4\">\n\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\tYYYY-MM-DD (dash)\n\t\t\t\t</span>\n\t\t\t\t<DateInput\n\t\t\t\t\tvalue={value}\n\t\t\t\t\tonValueChange={setValue}\n\t\t\t\t\tdateFormat={{\n\t\t\t\t\t\torder: [\"year\", \"month\", \"day\"],\n\t\t\t\t\t\tseparator: \"-\",\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t</div>\n\t\t\t<div className=\"flex items-center justify-between gap-4\">\n\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\tDD.MM.YYYY (dot)\n\t\t\t\t</span>\n\t\t\t\t<DateInput\n\t\t\t\t\tvalue={value}\n\t\t\t\t\tonValueChange={setValue}\n\t\t\t\t\tdateFormat={{\n\t\t\t\t\t\torder: \"dmy\",\n\t\t\t\t\t\tseparator: \".\",\n\t\t\t\t\t}}\n\t\t\t\t/>\n\t\t\t</div>\n\t\t</div>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-date-input-custom-format',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/date-input/particles/custom-format/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-date-input-locales": {
+            name: "craftui-particles-date-input-locales",
+            description: "Date input with different locale formats",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-date-input"],
+            files: [
+  {
+    "path": "packages/craftui/components/date-input/particles/locales/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/date-input-locales.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DateInput } from \"@/components/craftui/components/date-input\";\n\nconst LOCALES = [\n\t{ locale: \"en-US\", label: \"en-US (MM/DD/YYYY)\" },\n\t{ locale: \"en-GB\", label: \"en-GB (DD/MM/YYYY)\" },\n\t{ locale: \"de-DE\", label: \"de-DE (DD.MM.YYYY)\" },\n\t{ locale: \"ja-JP\", label: \"ja-JP (YYYY/MM/DD)\" },\n] as const;\n\nexport default function Particle() {\n\tconst [value, setValue] = React.useState<string | undefined>(\"2026-12-05\");\n\n\treturn (\n\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t{LOCALES.map(({ locale, label }) => (\n\t\t\t\t<div\n\t\t\t\t\tkey={locale}\n\t\t\t\t\tclassName=\"flex items-center justify-between gap-4\"\n\t\t\t\t>\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t{label}\n\t\t\t\t\t</span>\n\t\t\t\t\t<DateInput\n\t\t\t\t\t\tlocale={locale}\n\t\t\t\t\t\tvalue={value}\n\t\t\t\t\t\tonValueChange={setValue}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t))}\n\t\t</div>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-date-input-locales',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/date-input/particles/locales/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-date-input": {
+            name: "craftui-particles-date-input",
+            description: "Default segmented date input",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-date-input"],
+            files: [
+  {
+    "path": "packages/craftui/components/date-input/particles/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/date-input.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DateInput } from \"@/components/craftui/components/date-input\";\n\nexport default function Particle() {\n\tconst [value, setValue] = React.useState<string | undefined>();\n\n\treturn (\n\t\t<div className=\"flex flex-col items-center gap-2\">\n\t\t\t<DateInput value={value} onValueChange={setValue} />\n\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\tValue: {value ?? \"—\"}\n\t\t\t</p>\n\t\t</div>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-date-input',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/date-input/particles/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-date-input-with-bounds": {
+            name: "craftui-particles-date-input-with-bounds",
+            description: "Date input with min and max date validation",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-date-input"],
+            files: [
+  {
+    "path": "packages/craftui/components/date-input/particles/with-bounds/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/date-input-with-bounds.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DateInput } from \"@/components/craftui/components/date-input\";\n\nexport default function Particle() {\n\tconst [value, setValue] = React.useState<string | undefined>(\"2026-06-15\");\n\n\treturn (\n\t\t<div className=\"flex flex-col items-center gap-2\">\n\t\t\t<DateInput\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t\tmin=\"2026-01-01\"\n\t\t\t\tmax=\"2026-12-31\"\n\t\t\t/>\n\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\tAllowed range: 2026-01-01 to 2026-12-31\n\t\t\t</p>\n\t\t</div>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-date-input-with-bounds',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/date-input/particles/with-bounds/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-date-input": {
+            name: "craftui-date-input",
+            description: "A locale-aware segmented date input with customizable order and separator.",
+            type: "registry:ui",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/cn","@craftdotui/baseui-input"],
+            files: [
+  {
+    "path": "packages/craftui/components/date-input/index.tsx",
+    "type": "registry:ui",
+    "target": "components/ui/date-input.tsx",
+    "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"cn\";\nimport {\n\tinputVariants,\n\ttype InputVariants,\n} from \"@/components/baseui/components/input\";\n\n/* -------------------------------------------------------------------------- */\n/* Types                                                                      */\n/* -------------------------------------------------------------------------- */\n\nexport type DateSegmentType = \"day\" | \"month\" | \"year\";\nexport type DateOrderPreset = \"dmy\" | \"mdy\" | \"ymd\";\n\nexport interface DateFormatConfig {\n\torder?: DateSegmentType[] | DateOrderPreset;\n\tseparator?: string;\n}\n\nexport interface DateInputProps\n\textends Omit<\n\t\t\tReact.HTMLAttributes<HTMLDivElement>,\n\t\t\t\"defaultValue\" | \"onChange\"\n\t\t>,\n\t\tInputVariants {\n\t/** Standardized ISO date string (`YYYY-MM-DD`) */\n\tvalue?: string;\n\t/** Initial ISO date string (`YYYY-MM-DD`) for uncontrolled usage */\n\tdefaultValue?: string;\n\t/** Called when all segments form a valid `YYYY-MM-DD` date, or `undefined` when cleared */\n\tonValueChange?: (value: string | undefined) => void;\n\t/** BCP 47 locale tag used to determine segment order and separator */\n\tlocale?: string;\n\t/** Explicit formatting overrides for segment order and separator */\n\tdateFormat?: DateFormatConfig;\n\t/** Minimum allowed ISO date (`YYYY-MM-DD`) */\n\tmin?: string;\n\t/** Maximum allowed ISO date (`YYYY-MM-DD`) */\n\tmax?: string;\n\t/** Custom placeholders for each segment */\n\tplaceholders?: Partial<Record<DateSegmentType, string>>;\n\t/** Disables all segments */\n\tdisabled?: boolean;\n\t/** Makes all segments read-only */\n\treadOnly?: boolean;\n\t/** Marks the input as required */\n\trequired?: boolean;\n\t/** Optional form field name (renders a hidden input with the `YYYY-MM-DD` value) */\n\tname?: string;\n\t/** Additional class name for individual segment inputs */\n\tsegmentClassName?: string;\n\t/** Additional class name for separator elements */\n\tseparatorClassName?: string;\n}\n\ninterface SegmentValues {\n\tday: string;\n\tmonth: string;\n\tyear: string;\n}\n\n/* -------------------------------------------------------------------------- */\n/* Constants & Helpers                                                        */\n/* -------------------------------------------------------------------------- */\n\nconst DEFAULT_ORDER: DateSegmentType[] = [\"day\", \"month\", \"year\"];\nconst DEFAULT_SEPARATOR = \"/\";\nconst DEFAULT_PLACEHOLDERS: Record<DateSegmentType, string> = {\n\tday: \"dd\",\n\tmonth: \"mm\",\n\tyear: \"yyyy\",\n};\n\nconst ORDER_PRESETS: Record<DateOrderPreset, DateSegmentType[]> = {\n\tdmy: [\"day\", \"month\", \"year\"],\n\tmdy: [\"month\", \"day\", \"year\"],\n\tymd: [\"year\", \"month\", \"day\"],\n};\n\nconst SEGMENT_LABELS: Record<DateSegmentType, string> = {\n\tday: \"Day\",\n\tmonth: \"Month\",\n\tyear: \"Year\",\n};\n\nconst EMPTY_SEGMENTS: SegmentValues = { day: \"\", month: \"\", year: \"\" };\n\nfunction resolveOrder(\n\torder?: DateSegmentType[] | DateOrderPreset,\n): DateSegmentType[] | undefined {\n\tif (!order) return undefined;\n\tif (typeof order === \"string\") {\n\t\treturn ORDER_PRESETS[order];\n\t}\n\tconst valid = order.filter(\n\t\t(s, i): s is DateSegmentType =>\n\t\t\t(s === \"day\" || s === \"month\" || s === \"year\") &&\n\t\t\torder.indexOf(s) === i,\n\t);\n\treturn valid.length === 3 ? valid : undefined;\n}\n\nfunction getLocaleDateFormat(locale?: string): {\n\torder: DateSegmentType[];\n\tseparator: string;\n} {\n\ttry {\n\t\tconst formatter = new Intl.DateTimeFormat(locale, {\n\t\t\tday: \"2-digit\",\n\t\t\tmonth: \"2-digit\",\n\t\t\tyear: \"numeric\",\n\t\t});\n\t\tconst parts = formatter.formatToParts(new Date(2026, 11, 25));\n\n\t\tconst order: DateSegmentType[] = [];\n\t\tlet firstPartIndex = -1;\n\t\tlet secondPartIndex = -1;\n\n\t\tparts.forEach((part, index) => {\n\t\t\tif (\n\t\t\t\tpart.type === \"day\" ||\n\t\t\t\tpart.type === \"month\" ||\n\t\t\t\tpart.type === \"year\"\n\t\t\t) {\n\t\t\t\tif (firstPartIndex === -1) firstPartIndex = index;\n\t\t\t\telse if (secondPartIndex === -1) secondPartIndex = index;\n\t\t\t\torder.push(part.type);\n\t\t\t}\n\t\t});\n\n\t\tlet separator = DEFAULT_SEPARATOR;\n\t\tif (firstPartIndex !== -1 && secondPartIndex !== -1) {\n\t\t\tconst literalPart = parts\n\t\t\t\t.slice(firstPartIndex + 1, secondPartIndex)\n\t\t\t\t.find((p) => p.type === \"literal\");\n\t\t\tconst trimmed = literalPart?.value.trim();\n\t\t\tif (trimmed) {\n\t\t\t\tseparator = trimmed;\n\t\t\t}\n\t\t}\n\n\t\treturn {\n\t\t\torder: order.length === 3 ? order : DEFAULT_ORDER,\n\t\t\tseparator,\n\t\t};\n\t} catch {\n\t\treturn {\n\t\t\torder: DEFAULT_ORDER,\n\t\t\tseparator: DEFAULT_SEPARATOR,\n\t\t};\n\t}\n}\n\nfunction getDaysInMonth(year: number, month: number): number {\n\tif (month === 2) {\n\t\tconst isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\n\t\treturn isLeap ? 29 : 28;\n\t}\n\tif (month === 4 || month === 6 || month === 9 || month === 11) {\n\t\treturn 30;\n\t}\n\treturn 31;\n}\n\nfunction isValidCalendarDate(\n\tyear: number,\n\tmonth: number,\n\tday: number,\n): boolean {\n\tif (year < 1 || year > 9999) return false;\n\tif (month < 1 || month > 12) return false;\n\tconst maxDays = getDaysInMonth(year, month);\n\treturn day >= 1 && day <= maxDays;\n}\n\nfunction formatISODate(year: number, month: number, day: number): string {\n\tconst y = String(year).padStart(4, \"0\");\n\tconst m = String(month).padStart(2, \"0\");\n\tconst d = String(day).padStart(2, \"0\");\n\treturn `${y}-${m}-${d}`;\n}\n\nfunction parseISODate(iso?: string): SegmentValues | null {\n\tif (!iso) return null;\n\tconst match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(iso.trim());\n\tif (!match) return null;\n\tconst [, year, month, day] = match;\n\tif (!year || !month || !day) return null;\n\tif (!isValidCalendarDate(Number(year), Number(month), Number(day))) {\n\t\treturn null;\n\t}\n\treturn { day, month, year };\n}\n\nfunction isWithinBounds(iso: string, min?: string, max?: string): boolean {\n\tif (min && iso < min) return false;\n\tif (max && iso > max) return false;\n\treturn true;\n}\n\n/* -------------------------------------------------------------------------- */\n/* DateInput Component                                                        */\n/* -------------------------------------------------------------------------- */\n\nfunction DateInput({\n\tvalue: controlledValue,\n\tdefaultValue,\n\tonValueChange,\n\tlocale,\n\tdateFormat,\n\tmin,\n\tmax,\n\tplaceholders,\n\tsize = \"md\",\n\tvariant = \"default\",\n\tdisabled = false,\n\treadOnly = false,\n\trequired = false,\n\tname,\n\tclassName,\n\tsegmentClassName,\n\tseparatorClassName,\n\t\"aria-invalid\": ariaInvalid,\n\t...props\n}: DateInputProps): React.ReactElement {\n\tconst isControlled = controlledValue !== undefined;\n\n\tconst [segments, setSegments] = React.useState<SegmentValues>(\n\t\t() =>\n\t\t\tparseISODate(isControlled ? controlledValue : defaultValue) ??\n\t\t\tEMPTY_SEGMENTS,\n\t);\n\n\t// Keep a deterministic SSR fallback when neither `locale` nor `dateFormat` is passed,\n\t// then sync to the browser's locale on the client to avoid hydration mismatches.\n\tconst [browserFormat, setBrowserFormat] = React.useState<{\n\t\torder: DateSegmentType[];\n\t\tseparator: string;\n\t} | null>(null);\n\n\tReact.useEffect(() => {\n\t\tif (!locale && (!dateFormat?.order || !dateFormat?.separator)) {\n\t\t\tsetBrowserFormat(getLocaleDateFormat(undefined));\n\t\t}\n\t}, [locale, dateFormat?.order, dateFormat?.separator]);\n\n\tconst localeFormat = React.useMemo(() => {\n\t\tif (locale) {\n\t\t\treturn getLocaleDateFormat(locale);\n\t\t}\n\t\treturn (\n\t\t\tbrowserFormat ?? {\n\t\t\t\torder: DEFAULT_ORDER,\n\t\t\t\tseparator: DEFAULT_SEPARATOR,\n\t\t\t}\n\t\t);\n\t}, [locale, browserFormat]);\n\n\tconst order = resolveOrder(dateFormat?.order) ?? localeFormat.order;\n\tconst separator = dateFormat?.separator ?? localeFormat.separator;\n\n\tconst segmentRefs = React.useRef<\n\t\tRecord<DateSegmentType, HTMLInputElement | null>\n\t>({\n\t\tday: null,\n\t\tmonth: null,\n\t\tyear: null,\n\t});\n\n\t// Sync external controlled value changes without clobbering partial user edits\n\tconst lastEmittedRef = React.useRef<string | undefined>(\n\t\tisControlled ? controlledValue : defaultValue,\n\t);\n\n\tReact.useEffect(() => {\n\t\tif (!isControlled) return;\n\t\tif (controlledValue === lastEmittedRef.current) return;\n\t\tlastEmittedRef.current = controlledValue;\n\t\tsetSegments(parseISODate(controlledValue) ?? EMPTY_SEGMENTS);\n\t}, [isControlled, controlledValue]);\n\n\tconst isComplete =\n\t\tsegments.day.length === 2 &&\n\t\tsegments.month.length === 2 &&\n\t\tsegments.year.length === 4;\n\n\tconst parsedCompleteISO = React.useMemo(() => {\n\t\tif (!isComplete) return undefined;\n\t\tconst y = Number(segments.year);\n\t\tconst m = Number(segments.month);\n\t\tconst d = Number(segments.day);\n\t\tif (!isValidCalendarDate(y, m, d)) return undefined;\n\t\treturn formatISODate(y, m, d);\n\t}, [isComplete, segments]);\n\n\tconst isInvalid =\n\t\tBoolean(ariaInvalid) ||\n\t\t(isComplete &&\n\t\t\t(!parsedCompleteISO ||\n\t\t\t\t!isWithinBounds(parsedCompleteISO, min, max)));\n\n\tconst commitSegments = React.useCallback(\n\t\t(next: SegmentValues) => {\n\t\t\tsetSegments(next);\n\n\t\t\tconst complete =\n\t\t\t\tnext.day.length === 2 &&\n\t\t\t\tnext.month.length === 2 &&\n\t\t\t\tnext.year.length === 4;\n\n\t\t\tif (complete) {\n\t\t\t\tconst y = Number(next.year);\n\t\t\t\tconst m = Number(next.month);\n\t\t\t\tconst d = Number(next.day);\n\t\t\t\tif (isValidCalendarDate(y, m, d)) {\n\t\t\t\t\tconst iso = formatISODate(y, m, d);\n\t\t\t\t\tif (isWithinBounds(iso, min, max)) {\n\t\t\t\t\t\tif (lastEmittedRef.current !== iso) {\n\t\t\t\t\t\t\tlastEmittedRef.current = iso;\n\t\t\t\t\t\t\tonValueChange?.(iso);\n\t\t\t\t\t\t}\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tif (lastEmittedRef.current !== undefined) {\n\t\t\t\tlastEmittedRef.current = undefined;\n\t\t\t\tonValueChange?.(undefined);\n\t\t\t}\n\t\t},\n\t\t[min, max, onValueChange],\n\t);\n\n\tconst focusSegment = (type: DateSegmentType) => {\n\t\tconst el = segmentRefs.current[type];\n\t\tif (el) {\n\t\t\tel.focus();\n\t\t\tel.select();\n\t\t}\n\t};\n\n\tconst focusAdjacent = (current: DateSegmentType, delta: -1 | 1) => {\n\t\tconst idx = order.indexOf(current);\n\t\tconst nextType = order[idx + delta];\n\t\tif (nextType) {\n\t\t\tfocusSegment(nextType);\n\t\t}\n\t};\n\n\tconst handleSegmentChange = (type: DateSegmentType, raw: string) => {\n\t\tif (disabled || readOnly) return;\n\n\t\tconst digits = raw.replace(/\\D/g, \"\");\n\t\tconst maxLen = type === \"year\" ? 4 : 2;\n\t\tlet nextVal = digits.slice(0, maxLen);\n\t\tlet shouldAdvance = false;\n\n\t\tif (type === \"month\" && nextVal.length > 0) {\n\t\t\tconst num = Number(nextVal);\n\t\t\tif (nextVal.length === 1 && num > 1) {\n\t\t\t\tnextVal = `0${num}`;\n\t\t\t\tshouldAdvance = true;\n\t\t\t} else if (nextVal.length === 2) {\n\t\t\t\tif (num === 0) nextVal = \"01\";\n\t\t\t\telse if (num > 12) nextVal = \"12\";\n\t\t\t\tshouldAdvance = true;\n\t\t\t}\n\t\t} else if (type === \"day\" && nextVal.length > 0) {\n\t\t\tconst num = Number(nextVal);\n\t\t\tconst monthNum = segments.month ? Number(segments.month) : 1;\n\t\t\tconst yearNum =\n\t\t\t\tsegments.year.length === 4 ? Number(segments.year) : 2024;\n\t\t\tconst maxDays =\n\t\t\t\tmonthNum >= 1 && monthNum <= 12\n\t\t\t\t\t? getDaysInMonth(yearNum, monthNum)\n\t\t\t\t\t: 31;\n\n\t\t\tif (nextVal.length === 1 && num > 3) {\n\t\t\t\tnextVal = `0${num}`;\n\t\t\t\tshouldAdvance = true;\n\t\t\t} else if (nextVal.length === 2) {\n\t\t\t\tif (num === 0) nextVal = \"01\";\n\t\t\t\telse if (num > maxDays)\n\t\t\t\t\tnextVal = String(maxDays).padStart(2, \"0\");\n\t\t\t\tshouldAdvance = true;\n\t\t\t}\n\t\t} else if (type === \"year\" && nextVal.length === 4) {\n\t\t\tshouldAdvance = true;\n\t\t}\n\n\t\tcommitSegments({ ...segments, [type]: nextVal });\n\n\t\tif (shouldAdvance) {\n\t\t\tfocusAdjacent(type, 1);\n\t\t}\n\t};\n\n\tconst handleSegmentBlur = (type: DateSegmentType) => {\n\t\tconst val = segments[type];\n\t\tif (type !== \"year\" && val.length === 1) {\n\t\t\tconst padded = val === \"0\" ? \"01\" : `0${val}`;\n\t\t\tcommitSegments({ ...segments, [type]: padded });\n\t\t}\n\t};\n\n\tconst handleSegmentKeyDown = (\n\t\ttype: DateSegmentType,\n\t\te: React.KeyboardEvent<HTMLInputElement>,\n\t) => {\n\t\tif (disabled) return;\n\n\t\tif (e.key === \"ArrowLeft\") {\n\t\t\tconst input = e.currentTarget;\n\t\t\tif (input.selectionStart === 0 && input.selectionEnd === 0) {\n\t\t\t\te.preventDefault();\n\t\t\t\tfocusAdjacent(type, -1);\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\n\t\tif (e.key === \"ArrowRight\") {\n\t\t\tconst input = e.currentTarget;\n\t\t\tif (\n\t\t\t\tinput.selectionStart === input.value.length &&\n\t\t\t\tinput.selectionEnd === input.value.length\n\t\t\t) {\n\t\t\t\te.preventDefault();\n\t\t\t\tfocusAdjacent(type, 1);\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\n\t\tif (e.key === \"Backspace\" && segments[type] === \"\" && !readOnly) {\n\t\t\te.preventDefault();\n\t\t\tfocusAdjacent(type, -1);\n\t\t\treturn;\n\t\t}\n\n\t\tif ((e.key === \"ArrowUp\" || e.key === \"ArrowDown\") && !readOnly) {\n\t\t\te.preventDefault();\n\t\t\tconst delta = e.key === \"ArrowUp\" ? 1 : -1;\n\t\t\tconst now = new Date();\n\n\t\t\tif (type === \"month\") {\n\t\t\t\tconst current = segments.month\n\t\t\t\t\t? Number(segments.month)\n\t\t\t\t\t: now.getMonth() + 1;\n\t\t\t\tconst next = segments.month\n\t\t\t\t\t? ((current - 1 + delta + 12) % 12) + 1\n\t\t\t\t\t: current;\n\t\t\t\tcommitSegments({\n\t\t\t\t\t...segments,\n\t\t\t\t\tmonth: String(next).padStart(2, \"0\"),\n\t\t\t\t});\n\t\t\t} else if (type === \"day\") {\n\t\t\t\tconst monthNum = segments.month ? Number(segments.month) : 1;\n\t\t\t\tconst yearNum =\n\t\t\t\t\tsegments.year.length === 4 ? Number(segments.year) : 2024;\n\t\t\t\tconst maxDays =\n\t\t\t\t\tmonthNum >= 1 && monthNum <= 12\n\t\t\t\t\t\t? getDaysInMonth(yearNum, monthNum)\n\t\t\t\t\t\t: 31;\n\t\t\t\tconst current = segments.day\n\t\t\t\t\t? Number(segments.day)\n\t\t\t\t\t: now.getDate();\n\t\t\t\tconst next = segments.day\n\t\t\t\t\t? ((current - 1 + delta + maxDays) % maxDays) + 1\n\t\t\t\t\t: Math.min(current, maxDays);\n\t\t\t\tcommitSegments({\n\t\t\t\t\t...segments,\n\t\t\t\t\tday: String(next).padStart(2, \"0\"),\n\t\t\t\t});\n\t\t\t} else {\n\t\t\t\tconst current =\n\t\t\t\t\tsegments.year.length === 4\n\t\t\t\t\t\t? Number(segments.year)\n\t\t\t\t\t\t: now.getFullYear();\n\t\t\t\tconst next = segments.year\n\t\t\t\t\t? Math.min(9999, Math.max(1, current + delta))\n\t\t\t\t\t: current;\n\t\t\t\tcommitSegments({\n\t\t\t\t\t...segments,\n\t\t\t\t\tyear: String(next).padStart(4, \"0\"),\n\t\t\t\t});\n\t\t\t}\n\t\t}\n\t};\n\n\tconst handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {\n\t\tif (disabled || readOnly) return;\n\t\tconst text = e.clipboardData.getData(\"text\").trim();\n\t\tif (!text) return;\n\n\t\t// Try ISO YYYY-MM-DD first\n\t\tconst isoParsed = parseISODate(text);\n\t\tif (isoParsed) {\n\t\t\te.preventDefault();\n\t\t\tcommitSegments(isoParsed);\n\t\t\treturn;\n\t\t}\n\n\t\t// Try matching 3 numeric groups in the active display order\n\t\tconst parts = text.split(/\\D+/).filter(Boolean);\n\t\tif (parts.length === 3) {\n\t\t\tconst mapped: Partial<SegmentValues> = {};\n\t\t\torder.forEach((seg, i) => {\n\t\t\t\tmapped[seg] = parts[i];\n\t\t\t});\n\t\t\tconst y = Number(mapped.year);\n\t\t\tconst m = Number(mapped.month);\n\t\t\tconst d = Number(mapped.day);\n\t\t\tif (isValidCalendarDate(y, m, d)) {\n\t\t\t\te.preventDefault();\n\t\t\t\tcommitSegments({\n\t\t\t\t\tyear: String(y).padStart(4, \"0\"),\n\t\t\t\t\tmonth: String(m).padStart(2, \"0\"),\n\t\t\t\t\tday: String(d).padStart(2, \"0\"),\n\t\t\t\t});\n\t\t\t}\n\t\t}\n\t};\n\n\tconst getSegmentBounds = (type: DateSegmentType) => {\n\t\tif (type === \"month\") return { min: 1, max: 12 };\n\t\tif (type === \"day\") {\n\t\t\tconst m = segments.month ? Number(segments.month) : 1;\n\t\t\tconst y = segments.year.length === 4 ? Number(segments.year) : 2024;\n\t\t\treturn {\n\t\t\t\tmin: 1,\n\t\t\t\tmax: m >= 1 && m <= 12 ? getDaysInMonth(y, m) : 31,\n\t\t\t};\n\t\t}\n\t\treturn { min: 1, max: 9999 };\n\t};\n\n\treturn (\n\t\t<div\n\t\t\trole=\"group\"\n\t\t\taria-label={props[\"aria-label\"] ?? \"Date\"}\n\t\t\tdata-slot=\"date-input\"\n\t\t\tdata-disabled={disabled || undefined}\n\t\t\tdata-readonly={readOnly || undefined}\n\t\t\tdata-invalid={isInvalid || undefined}\n\t\t\tclassName={cn(\n\t\t\t\tinputVariants({ size, variant }),\n\t\t\t\t\"w-fit items-center gap-1 px-3 tabular-nums\",\n\t\t\t\t\"data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed\",\n\t\t\t\t\"data-[invalid]:border-destructive data-[invalid]:focus-within:ring-destructive/20\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\tonMouseDown={(e) => {\n\t\t\t\tif (e.target === e.currentTarget && !disabled) {\n\t\t\t\t\te.preventDefault();\n\t\t\t\t\tfocusSegment(order[0]);\n\t\t\t\t}\n\t\t\t}}\n\t\t\t{...props}\n\t\t>\n\t\t\t{order.map((segment, index) => {\n\t\t\t\tconst bounds = getSegmentBounds(segment);\n\t\t\t\tconst val = segments[segment];\n\t\t\t\tconst placeholder =\n\t\t\t\t\tplaceholders?.[segment] ?? DEFAULT_PLACEHOLDERS[segment];\n\n\t\t\t\treturn (\n\t\t\t\t\t<React.Fragment key={segment}>\n\t\t\t\t\t\t{index > 0 && (\n\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\t\tdata-slot=\"date-input-separator\"\n\t\t\t\t\t\t\t\tclassName={cn(\n\t\t\t\t\t\t\t\t\t\"select-none text-muted-foreground/70\",\n\t\t\t\t\t\t\t\t\tseparatorClassName,\n\t\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t{separator}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t)}\n\t\t\t\t\t\t<input\n\t\t\t\t\t\t\tref={(el) => {\n\t\t\t\t\t\t\t\tsegmentRefs.current[segment] = el;\n\t\t\t\t\t\t\t}}\n\t\t\t\t\t\t\ttype=\"text\"\n\t\t\t\t\t\t\tinputMode=\"numeric\"\n\t\t\t\t\t\t\trole=\"spinbutton\"\n\t\t\t\t\t\t\taria-label={SEGMENT_LABELS[segment]}\n\t\t\t\t\t\t\taria-valuemin={bounds.min}\n\t\t\t\t\t\t\taria-valuemax={bounds.max}\n\t\t\t\t\t\t\taria-valuenow={val ? Number(val) : undefined}\n\t\t\t\t\t\t\taria-required={required || undefined}\n\t\t\t\t\t\t\taria-invalid={isInvalid || undefined}\n\t\t\t\t\t\t\tdata-slot={`date-input-${segment}`}\n\t\t\t\t\t\t\tdata-placeholder={!val || undefined}\n\t\t\t\t\t\t\tvalue={val}\n\t\t\t\t\t\t\tplaceholder={placeholder}\n\t\t\t\t\t\t\tdisabled={disabled}\n\t\t\t\t\t\t\treadOnly={readOnly}\n\t\t\t\t\t\t\tmaxLength={segment === \"year\" ? 4 : 2}\n\t\t\t\t\t\t\tonFocus={(e) => {\n\t\t\t\t\t\t\t\tconst target = e.currentTarget;\n\t\t\t\t\t\t\t\ttarget.select();\n\t\t\t\t\t\t\t\trequestAnimationFrame(() => {\n\t\t\t\t\t\t\t\t\tif (document.activeElement === target) {\n\t\t\t\t\t\t\t\t\t\ttarget.select();\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t});\n\t\t\t\t\t\t\t}}\n\t\t\t\t\t\t\tonChange={(e) =>\n\t\t\t\t\t\t\t\thandleSegmentChange(segment, e.target.value)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tonKeyDown={(e) => handleSegmentKeyDown(segment, e)}\n\t\t\t\t\t\t\tonBlur={() => handleSegmentBlur(segment)}\n\t\t\t\t\t\t\tonPaste={handlePaste}\n\t\t\t\t\t\t\tclassName={cn(\n\t\t\t\t\t\t\t\t\"bg-transparent text-center outline-none placeholder:text-muted-foreground/80 disabled:cursor-not-allowed\",\n\t\t\t\t\t\t\t\tsegment === \"year\" && \"w-[4.4ch]\",\n\t\t\t\t\t\t\t\tsegment === \"month\" && \"w-[2.8ch]\",\n\t\t\t\t\t\t\t\tsegment === \"day\" && \"w-[2.4ch]\",\n\t\t\t\t\t\t\t\tsegmentClassName,\n\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t/>\n\t\t\t\t\t</React.Fragment>\n\t\t\t\t);\n\t\t\t})}\n\t\t\t{name && (\n\t\t\t\t<input\n\t\t\t\t\ttype=\"hidden\"\n\t\t\t\t\tname={name}\n\t\t\t\t\tvalue={\n\t\t\t\t\t\tparsedCompleteISO &&\n\t\t\t\t\t\tisWithinBounds(parsedCompleteISO, min, max)\n\t\t\t\t\t\t\t? parsedCompleteISO\n\t\t\t\t\t\t\t: \"\"\n\t\t\t\t\t}\n\t\t\t\t/>\n\t\t\t)}\n\t\t</div>\n\t);\n}\n\n/* -------------------------------------------------------------------------- */\n/* Exports                                                                    */\n/* -------------------------------------------------------------------------- */\n\nexport { DateInput };"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-date-input',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/date-input/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
           "craftui-particles-date-picker-range": {
             name: "craftui-particles-date-picker-range",
             description: "Two-month date range picker",

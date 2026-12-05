@@ -1863,6 +1863,79 @@
 			]
 		},
 		{
+			"name": "craftui-particles-date-input-custom-format",
+			"type": "registry:component",
+			"description": "Date input with custom order and separator overrides",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-date-input"],
+			"files": [
+				{
+					"path": "packages/craftui/components/date-input/particles/custom-format/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/date-input-custom-format.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-date-input-locales",
+			"type": "registry:component",
+			"description": "Date input with different locale formats",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-date-input"],
+			"files": [
+				{
+					"path": "packages/craftui/components/date-input/particles/locales/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/date-input-locales.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-date-input",
+			"type": "registry:component",
+			"description": "Default segmented date input",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-date-input"],
+			"files": [
+				{
+					"path": "packages/craftui/components/date-input/particles/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/date-input.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-date-input-with-bounds",
+			"type": "registry:component",
+			"description": "Date input with min and max date validation",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-date-input"],
+			"files": [
+				{
+					"path": "packages/craftui/components/date-input/particles/with-bounds/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/date-input-with-bounds.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-date-input",
+			"type": "registry:ui",
+			"description": "A locale-aware segmented date input with customizable order and separator.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/cn",
+				"@craftdotui/baseui-input"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/date-input/index.tsx",
+					"type": "registry:ui",
+					"target": "components/ui/date-input.tsx"
+				}
+			]
+		},
+		{
 			"name": "craftui-particles-date-picker-range",
 			"type": "registry:component",
 			"description": "Two-month date range picker",

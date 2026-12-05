@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-date-input-locales",
+	"description": "Date input with different locale formats",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-date-input"],
+	"files": [
+		{
+			"path": "packages/craftui/components/date-input/particles/locales/index.tsx",
+			"content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DateInput } from \"@/components/craftui/components/date-input\";\n\nconst LOCALES = [\n\t{ locale: \"en-US\", label: \"en-US (MM/DD/YYYY)\" },\n\t{ locale: \"en-GB\", label: \"en-GB (DD/MM/YYYY)\" },\n\t{ locale: \"de-DE\", label: \"de-DE (DD.MM.YYYY)\" },\n\t{ locale: \"ja-JP\", label: \"ja-JP (YYYY/MM/DD)\" },\n] as const;\n\nexport default function Particle() {\n\tconst [value, setValue] = React.useState<string | undefined>(\"2026-12-05\");\n\n\treturn (\n\t\t<div className=\"flex flex-col gap-3\">\n\t\t\t{LOCALES.map(({ locale, label }) => (\n\t\t\t\t<div\n\t\t\t\t\tkey={locale}\n\t\t\t\t\tclassName=\"flex items-center justify-between gap-4\"\n\t\t\t\t>\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t{label}\n\t\t\t\t\t</span>\n\t\t\t\t\t<DateInput\n\t\t\t\t\t\tlocale={locale}\n\t\t\t\t\t\tvalue={value}\n\t\t\t\t\t\tonValueChange={setValue}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t))}\n\t\t</div>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/date-input-locales.tsx"
+		}
+	],
+	"type": "registry:component"
+}
