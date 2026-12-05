@@ -4,7 +4,6 @@ import * as React from "react";
 import { Loader2 } from "lucide-react";
 import {
 	ComboboxRoot,
-	ComboboxLabel,
 	ComboboxInputGroup,
 	ComboboxPositioner,
 	ComboboxPopup,
@@ -126,9 +125,15 @@ export default function Particle() {
 				filter={null}
 			>
 				<div className="flex flex-col gap-2">
-					<ComboboxLabel>Frameworks</ComboboxLabel>
+					<label
+						htmlFor="async-search-single-frameworks"
+						className="text-sm font-medium text-foreground"
+					>
+						Frameworks
+					</label>
 					<ComboboxInputGroup
 						inputProps={{
+							id: "async-search-single-frameworks",
 							placeholder: "Start typing...",
 						}}
 						clearProps={{}}
