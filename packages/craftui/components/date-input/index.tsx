@@ -547,8 +547,8 @@ function DateInput({
 			className={cn(
 				inputVariants({ size, variant }),
 				"w-fit items-center gap-1 px-3 tabular-nums",
-				"data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
-				"data-[invalid]:border-destructive data-[invalid]:focus-within:ring-destructive/20",
+				"data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+				"data-invalid:border-destructive data-invalid:focus-within:ring-destructive/20",
 				className,
 			)}
 			onMouseDown={(e) => {
