@@ -127,9 +127,7 @@ export function Marquee({
 						isVertical
 							? "flex-col h-max animate-[marquee-y_var(--duration)_linear_infinite]"
 							: "flex-row w-max animate-[marquee-x_var(--duration)_linear_infinite]",
-						pauseOnHover &&
-							!paused &&
-							"group-hover:[animation-play-state:paused]",
+						pauseOnHover && !paused && "group-hover:paused",
 						trackClassName,
 					)}
 				>
