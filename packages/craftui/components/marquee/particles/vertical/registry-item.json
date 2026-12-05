@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-marquee-vertical",
+	"type": "registry:component",
+	"description": "Vertical marquee with opposing columns",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-marquee"],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/particles/vertical/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/marquee-vertical.tsx"
+		}
+	]
+}

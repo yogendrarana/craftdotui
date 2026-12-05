@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-marquee-pause-on-hover",
+	"type": "registry:component",
+	"description": "Marquee that pauses when hovered",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-marquee"],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/particles/pause-on-hover/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/marquee-pause-on-hover.tsx"
+		}
+	]
+}

@@ -250,6 +250,10 @@ export const docsNavItems: Array<DocsNavItem> = [
 				href: "/docs/craftui/components/label",
 			},
 			{
+				title: "Marquee",
+				href: "/docs/craftui/components/marquee",
+			},
+			{
 				title: "Pagination",
 				href: "/docs/craftui/components/pagination",
 			},
@@ -298,10 +302,6 @@ export const docsNavItems: Array<DocsNavItem> = [
 			{
 				title: "Magnetic",
 				href: "/docs/motion/components/magnetic",
-			},
-			{
-				title: "Marquee",
-				href: "/docs/motion/components/marquee",
 			},
 		],
 	},

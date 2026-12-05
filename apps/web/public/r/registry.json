@@ -2384,6 +2384,118 @@
 			]
 		},
 		{
+			"name": "craftui-particles-marquee-custom-spacing",
+			"type": "registry:component",
+			"description": "Marquee with custom item spacing",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-marquee"],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/particles/custom-spacing/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/marquee-custom-spacing.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-marquee-custom-speed",
+			"type": "registry:component",
+			"description": "Marquee with custom scroll duration",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-marquee"],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/particles/custom-speed/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/marquee-custom-speed.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-marquee-fade-edges",
+			"type": "registry:component",
+			"description": "Marquee with customizable edge fade mask",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-marquee"],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/particles/fade-edges/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/marquee-fade-edges.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-marquee-pause-on-hover",
+			"type": "registry:component",
+			"description": "Marquee that pauses when hovered",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-marquee"],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/particles/pause-on-hover/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/marquee-pause-on-hover.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-marquee",
+			"type": "registry:component",
+			"description": "Default horizontal marquee with edge fade",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-marquee"],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/particles/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/marquee.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-marquee-reverse",
+			"type": "registry:component",
+			"description": "Marquee scrolling in reverse direction",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-marquee"],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/particles/reverse/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/marquee-reverse.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-marquee-vertical",
+			"type": "registry:component",
+			"description": "Vertical marquee with opposing columns",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-marquee"],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/particles/vertical/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/marquee-vertical.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-marquee",
+			"type": "registry:ui",
+			"description": "A flexible horizontal and vertical marquee component with edge fading, pause controls, and customizable speed and spacing.",
+			"dependencies": ["cn"],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "packages/craftui/components/marquee/index.tsx",
+					"type": "registry:ui",
+					"target": "components/ui/marquee.tsx"
+				}
+			]
+		},
+		{
 			"name": "craftui-particles-pagination-controlled",
 			"type": "registry:component",
 			"description": "Interactive controlled pagination rendered as buttons.",
@@ -6505,48 +6617,6 @@
 					"path": "packages/motion/components/magnetic/index.tsx",
 					"type": "registry:component",
 					"target": "components/motion/components/magnetic.tsx"
-				}
-			]
-		},
-		{
-			"name": "motion-particles-marquee-with-reverse-direction",
-			"type": "registry:component",
-			"description": "Reverse marquee demo",
-			"dependencies": [],
-			"registryDependencies": ["@craftdotui/motion-marquee"],
-			"files": [
-				{
-					"path": "packages/motion/components/marquee/particles/marquee-with-reverse-direction/index.tsx",
-					"type": "registry:component",
-					"target": "components/motion/particles/marquee-with-reverse-direction.tsx"
-				}
-			]
-		},
-		{
-			"name": "motion-particles-marquee",
-			"type": "registry:component",
-			"description": "Basic marquee demo",
-			"dependencies": [],
-			"registryDependencies": ["@craftdotui/motion-marquee"],
-			"files": [
-				{
-					"path": "packages/motion/components/marquee/particles/index.tsx",
-					"type": "registry:component",
-					"target": "components/motion/particles/marquee.tsx"
-				}
-			]
-		},
-		{
-			"name": "motion-marquee",
-			"type": "registry:component",
-			"description": "A marquee component for scrolling content horizontally",
-			"dependencies": ["cn"],
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "packages/motion/components/marquee/index.tsx",
-					"type": "registry:component",
-					"target": "components/motion/components/marquee.tsx"
 				}
 			]
 		},

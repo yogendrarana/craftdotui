@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-marquee-fade-edges",
+	"description": "Marquee with customizable edge fade mask",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-marquee"],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/particles/fade-edges/index.tsx",
+			"content": "\"use client\";\n\nimport { Marquee } from \"@/components/craftui/components/marquee\";\n\nconst ITEMS = [\"Alpha\", \"Beta\", \"Gamma\", \"Delta\", \"Epsilon\", \"Zeta\"];\n\nexport default function Particle() {\n\treturn (\n\t\t<div className=\"flex w-full max-w-lg flex-col gap-4\">\n\t\t\t<Marquee fade fadeSize=\"20%\" duration={16}>\n\t\t\t\t{ITEMS.map((item) => (\n\t\t\t\t\t<div\n\t\t\t\t\t\tkey={item}\n\t\t\t\t\t\tclassName=\"rounded-md border border-border bg-card px-4 py-2 text-sm text-foreground\"\n\t\t\t\t\t>\n\t\t\t\t\t\t{item}\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</Marquee>\n\t\t\t<Marquee fade={false} duration={16}>\n\t\t\t\t{ITEMS.map((item) => (\n\t\t\t\t\t<div\n\t\t\t\t\t\tkey={item}\n\t\t\t\t\t\tclassName=\"rounded-md border border-border bg-card px-4 py-2 text-sm text-foreground\"\n\t\t\t\t\t>\n\t\t\t\t\t\t{item}\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</Marquee>\n\t\t</div>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/marquee-fade-edges.tsx"
+		}
+	],
+	"type": "registry:component"
+}

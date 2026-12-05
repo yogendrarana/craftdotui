@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-marquee",
+	"type": "registry:ui",
+	"description": "A flexible horizontal and vertical marquee component with edge fading, pause controls, and customizable speed and spacing.",
+	"dependencies": ["cn"],
+	"registryDependencies": [],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/index.tsx",
+			"type": "registry:ui",
+			"target": "components/ui/marquee.tsx"
+		}
+	]
+}

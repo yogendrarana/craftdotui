@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-marquee-pause-on-hover",
+	"description": "Marquee that pauses when hovered",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-marquee"],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/particles/pause-on-hover/index.tsx",
+			"content": "\"use client\";\n\nimport { Marquee } from \"@/components/craftui/components/marquee\";\n\nconst CARDS = [\n\t{ title: \"Hover me\", desc: \"Scrolling pauses while hovered.\" },\n\t{ title: \"Smooth loop\", desc: \"Zero-jump CSS keyframe track.\" },\n\t{ title: \"Accessible\", desc: \"Respects reduced motion.\" },\n\t{ title: \"Composable\", desc: \"Render any JSX inside.\" },\n];\n\nexport default function Particle() {\n\treturn (\n\t\t<Marquee\n\t\t\tpauseOnHover\n\t\t\tfade\n\t\t\tduration={18}\n\t\t\tclassName=\"w-full max-w-lg\"\n\t\t\ttrackClassName=\"items-stretch\"\n\t\t>\n\t\t\t{CARDS.map((card) => (\n\t\t\t\t<div\n\t\t\t\t\tkey={card.title}\n\t\t\t\t\tclassName=\"flex h-20 w-48 flex-col justify-between rounded-lg border border-border bg-card p-3 shadow-xs transition-colors hover:border-foreground/30\"\n\t\t\t\t>\n\t\t\t\t\t<p className=\"text-sm font-medium text-foreground\">\n\t\t\t\t\t\t{card.title}\n\t\t\t\t\t</p>\n\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">{card.desc}</p>\n\t\t\t\t</div>\n\t\t\t))}\n\t\t</Marquee>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/marquee-pause-on-hover.tsx"
+		}
+	],
+	"type": "registry:component"
+}

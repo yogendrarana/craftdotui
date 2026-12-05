@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-marquee-fade-edges",
+	"type": "registry:component",
+	"description": "Marquee with customizable edge fade mask",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-marquee"],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/particles/fade-edges/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/marquee-fade-edges.tsx"
+		}
+	]
+}

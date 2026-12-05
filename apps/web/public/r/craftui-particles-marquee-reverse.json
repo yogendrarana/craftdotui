@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-marquee-reverse",
+	"description": "Marquee scrolling in reverse direction",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-marquee"],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/particles/reverse/index.tsx",
+			"content": "\"use client\";\n\nimport { Marquee } from \"@/components/craftui/components/marquee\";\n\nconst TAGS = [\n\t\"Design Systems\",\n\t\"Accessibility\",\n\t\"Tokens\",\n\t\"Motion\",\n\t\"Typography\",\n\t\"Primitives\",\n];\n\nexport default function Particle() {\n\treturn (\n\t\t<div className=\"flex w-full max-w-lg flex-col gap-3\">\n\t\t\t<Marquee duration={22} fade>\n\t\t\t\t{TAGS.map((tag) => (\n\t\t\t\t\t<span\n\t\t\t\t\t\tkey={tag}\n\t\t\t\t\t\tclassName=\"rounded-full border border-border bg-muted/50 px-3.5 py-1 text-xs font-medium text-foreground\"\n\t\t\t\t\t>\n\t\t\t\t\t\t{tag}\n\t\t\t\t\t</span>\n\t\t\t\t))}\n\t\t\t</Marquee>\n\t\t\t<Marquee duration={22} reverse fade>\n\t\t\t\t{TAGS.map((tag) => (\n\t\t\t\t\t<span\n\t\t\t\t\t\tkey={tag}\n\t\t\t\t\t\tclassName=\"rounded-full border border-border bg-muted/50 px-3.5 py-1 text-xs font-medium text-foreground\"\n\t\t\t\t\t>\n\t\t\t\t\t\t{tag}\n\t\t\t\t\t</span>\n\t\t\t\t))}\n\t\t\t</Marquee>\n\t\t</div>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/marquee-reverse.tsx"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,143 @@
+---
+title: Marquee
+description: A flexible horizontal and vertical marquee component with edge fading, pause controls, and customizable speed and spacing.
+slug: /craftui/components/marquee
+published: true
+date: 2026-12-05T00:00:00.000Z
+author:
+  name: Yogendra Rana
+  twitter: "https://twitter.com/yooogendra_rana"
+---
+
+<ComponentCodePreview name="craftui-particles-marquee" />
+
+## Installation
+
+<Installation name="craftui-marquee" />
+
+## Anatomy
+
+```tsx
+<Marquee fade pauseOnHover>
+  {items}
+</Marquee>
+```
+
+```tsx
+<Marquee orientation="vertical" reverse fade duration={18}>
+  {items}
+</Marquee>
+```
+
+## Demo
+
+#### Vertical
+
+<ComponentCodePreview name="craftui-particles-marquee-vertical" />
+
+#### Reverse Direction
+
+<ComponentCodePreview name="craftui-particles-marquee-reverse" />
+
+#### Fade Edges
+
+<ComponentCodePreview name="craftui-particles-marquee-fade-edges" />
+
+#### Pause on Hover
+
+<ComponentCodePreview name="craftui-particles-marquee-pause-on-hover" />
+
+#### Custom Speed
+
+<ComponentCodePreview name="craftui-particles-marquee-custom-speed" />
+
+#### Custom Spacing
+
+<ComponentCodePreview name="craftui-particles-marquee-custom-spacing" />
+
+## Props
+
+#### Marquee
+
+<PropsTable
+  data={[
+    {
+      prop: "children",
+      type: "ReactNode",
+      required: true,
+      description: "The content to scroll inside the marquee.",
+    },
+    {
+      prop: "orientation",
+      type: '"horizontal" | "vertical"',
+      default: '"horizontal"',
+      description: "Scroll axis orientation.",
+    },
+    {
+      prop: "reverse",
+      type: "boolean",
+      default: "false",
+      description: "Reverses the scroll direction along the active orientation.",
+    },
+    {
+      prop: "direction",
+      type: '"left" | "right" | "up" | "down"',
+      default: "undefined",
+      description: "Explicit scroll direction (overrides orientation and reverse when provided).",
+    },
+    {
+      prop: "duration",
+      type: "number",
+      default: "20",
+      description: "Duration of one full scroll cycle in seconds.",
+    },
+    {
+      prop: "repeat",
+      type: "number",
+      default: "4",
+      description: "Number of duplicated tracks rendered for seamless looping.",
+    },
+    {
+      prop: "gap",
+      type: "number | string",
+      default: "16",
+      description: "Spacing between items (number in pixels or CSS length string).",
+    },
+    {
+      prop: "pauseOnHover",
+      type: "boolean",
+      default: "true",
+      description: "Whether scrolling pauses while hovering over the marquee.",
+    },
+    {
+      prop: "paused",
+      type: "boolean",
+      default: "false",
+      description: "Programmatically pauses or resumes the marquee.",
+    },
+    {
+      prop: "fade",
+      type: "boolean",
+      default: "false",
+      description: "Applies a smooth gradient mask fade to the leading and trailing edges.",
+    },
+    {
+      prop: "fadeSize",
+      type: "number | string",
+      default: '"10%"',
+      description: "Size of the edge fade mask (number in pixels or CSS length/percentage).",
+    },
+    {
+      prop: "trackClassName",
+      type: "string",
+      default: "undefined",
+      description: "Additional class name applied to each scrolling track.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Custom class applied to the marquee container.",
+    },
+  ]}
+/>

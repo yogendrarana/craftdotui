@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-marquee-vertical",
+	"description": "Vertical marquee with opposing columns",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-marquee"],
+	"files": [
+		{
+			"path": "packages/craftui/components/marquee/particles/vertical/index.tsx",
+			"content": "\"use client\";\n\nimport { Marquee } from \"@/components/craftui/components/marquee\";\n\nconst REVIEWS = [\n\t{ name: \"Ava\", handle: \"@ava_dev\", body: \"Super clean primitives.\" },\n\t{ name: \"Liam\", handle: \"@liam_ui\", body: \"Zero-effort theming.\" },\n\t{ name: \"Maya\", handle: \"@maya_ts\", body: \"Accessible out of the box.\" },\n\t{ name: \"Noah\", handle: \"@noah_css\", body: \"Copy-paste workflow is fast.\" },\n];\n\nexport default function Particle() {\n\treturn (\n\t\t<div className=\"flex h-64 w-full max-w-md gap-4 overflow-hidden\">\n\t\t\t<Marquee\n\t\t\t\torientation=\"vertical\"\n\t\t\t\tfade\n\t\t\t\tduration={18}\n\t\t\t\tclassName=\"h-full flex-1\"\n\t\t\t>\n\t\t\t\t{REVIEWS.map((review) => (\n\t\t\t\t\t<div\n\t\t\t\t\t\tkey={review.handle}\n\t\t\t\t\t\tclassName=\"w-full rounded-lg border border-border bg-card p-3 text-xs shadow-xs\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<p className=\"font-medium text-foreground\">\n\t\t\t\t\t\t\t{review.name}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-muted-foreground\">{review.body}</p>\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</Marquee>\n\t\t\t<Marquee\n\t\t\t\torientation=\"vertical\"\n\t\t\t\treverse\n\t\t\t\tfade\n\t\t\t\tduration={18}\n\t\t\t\tclassName=\"h-full flex-1\"\n\t\t\t>\n\t\t\t\t{REVIEWS.map((review) => (\n\t\t\t\t\t<div\n\t\t\t\t\t\tkey={review.handle}\n\t\t\t\t\t\tclassName=\"w-full rounded-lg border border-border bg-card p-3 text-xs shadow-xs\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<p className=\"font-medium text-foreground\">\n\t\t\t\t\t\t\t{review.name}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-muted-foreground\">{review.body}</p>\n\t\t\t\t\t</div>\n\t\t\t\t))}\n\t\t\t</Marquee>\n\t\t</div>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/marquee-vertical.tsx"
+		}
+	],
+	"type": "registry:component"
+}
