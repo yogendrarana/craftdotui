@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-date-input",
+	"type": "registry:ui",
+	"description": "A locale-aware segmented date input with customizable order and separator.",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/cn", "@craftdotui/baseui-input"],
+	"files": [
+		{
+			"path": "packages/craftui/components/date-input/index.tsx",
+			"type": "registry:ui",
+			"target": "components/ui/date-input.tsx"
+		}
+	]
+}

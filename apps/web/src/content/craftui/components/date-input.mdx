@@ -1,0 +1,144 @@
+---
+title: Date Input
+description: A locale-aware segmented date input with customizable segment order, separator, and standardized YYYY-MM-DD output.
+slug: /craftui/components/date-input
+published: true
+date: 2026-12-05T00:00:00.000Z
+author:
+  name: Yogendra Rana
+  twitter: "https://twitter.com/yooogendra_rana"
+---
+
+<ComponentCodePreview name="craftui-particles-date-input" />
+
+## Installation
+
+<Installation name="craftui-date-input" />
+
+## Anatomy
+
+```tsx
+<DateInput value={value} onValueChange={setValue} />
+```
+
+```tsx
+<DateInput locale="en-US" value={value} onValueChange={setValue} />
+```
+
+```tsx
+<DateInput
+  dateFormat={{
+    order: ["day", "month", "year"],
+    separator: "/",
+  }}
+  value={value}
+  onValueChange={setValue}
+/>
+```
+
+## Demo
+
+#### Locales
+
+<ComponentCodePreview name="craftui-particles-date-input-locales" />
+
+#### Custom Format
+
+<ComponentCodePreview name="craftui-particles-date-input-custom-format" />
+
+#### Min & Max Bounds
+
+<ComponentCodePreview name="craftui-particles-date-input-with-bounds" />
+
+## Props
+
+#### DateInput
+
+<PropsTable
+  data={[
+    {
+      prop: "value",
+      type: "string | undefined",
+      default: "undefined",
+      description: "Controlled date value in YYYY-MM-DD format.",
+    },
+    {
+      prop: "defaultValue",
+      type: "string | undefined",
+      default: "undefined",
+      description: "Initial date value in YYYY-MM-DD format when uncontrolled.",
+    },
+    {
+      prop: "onValueChange",
+      type: "(value: string | undefined) => void",
+      default: "undefined",
+      description: "Callback fired when all segments form a valid YYYY-MM-DD date, or undefined when cleared/incomplete.",
+    },
+    {
+      prop: "locale",
+      type: "string",
+      default: "Browser locale",
+      description: "BCP 47 locale tag used to automatically determine segment order and separator.",
+    },
+    {
+      prop: "dateFormat",
+      type: "{ order?: ('day' | 'month' | 'year')[] | 'dmy' | 'mdy' | 'ymd'; separator?: string }",
+      default: "undefined",
+      description: "Explicit overrides for segment order and separator.",
+    },
+    {
+      prop: "min",
+      type: "string",
+      default: "undefined",
+      description: "Minimum allowed date in YYYY-MM-DD format.",
+    },
+    {
+      prop: "max",
+      type: "string",
+      default: "undefined",
+      description: "Maximum allowed date in YYYY-MM-DD format.",
+    },
+    {
+      prop: "placeholders",
+      type: "Partial<Record<'day' | 'month' | 'year', string>>",
+      default: '{ day: "dd", month: "mm", year: "yyyy" }',
+      description: "Custom placeholder text for each segment.",
+    },
+    {
+      prop: "size",
+      type: '"xs" | "sm" | "md" | "lg" | "xl"',
+      default: '"md"',
+      description: "Size variant inherited from Input.",
+    },
+    {
+      prop: "variant",
+      type: '"default" | "ghost"',
+      default: '"default"',
+      description: "Visual style variant inherited from Input.",
+    },
+    {
+      prop: "disabled",
+      type: "boolean",
+      default: "false",
+      description: "Disables all date segments.",
+    },
+    {
+      prop: "readOnly",
+      type: "boolean",
+      default: "false",
+      description: "Makes all date segments read-only.",
+    },
+    {
+      prop: "required",
+      type: "boolean",
+      default: "false",
+      description: "Marks the date segments as required.",
+    },
+    {
+      prop: "name",
+      type: "string",
+      default: "undefined",
+      description: "Renders a hidden input with the standardized YYYY-MM-DD value for native form submission.",
+    },
+  ]}
+/>

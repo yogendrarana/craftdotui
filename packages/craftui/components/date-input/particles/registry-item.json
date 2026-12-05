@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-date-input",
+	"type": "registry:component",
+	"description": "Default segmented date input",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-date-input"],
+	"files": [
+		{
+			"path": "packages/craftui/components/date-input/particles/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/date-input.tsx"
+		}
+	]
+}

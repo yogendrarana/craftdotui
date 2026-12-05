@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-date-input-locales",
+	"type": "registry:component",
+	"description": "Date input with different locale formats",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-date-input"],
+	"files": [
+		{
+			"path": "packages/craftui/components/date-input/particles/locales/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/date-input-locales.tsx"
+		}
+	]
+}

@@ -226,6 +226,10 @@ export const docsNavItems: Array<DocsNavItem> = [
 				href: "/docs/craftui/components/data-table",
 			},
 			{
+				title: "Date Input",
+				href: "/docs/craftui/components/date-input",
+			},
+			{
 				title: "Date Picker",
 				href: "/docs/craftui/components/date-picker",
 			},

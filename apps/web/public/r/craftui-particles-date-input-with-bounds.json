@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-date-input-with-bounds",
+	"description": "Date input with min and max date validation",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-date-input"],
+	"files": [
+		{
+			"path": "packages/craftui/components/date-input/particles/with-bounds/index.tsx",
+			"content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DateInput } from \"@/components/craftui/components/date-input\";\n\nexport default function Particle() {\n\tconst [value, setValue] = React.useState<string | undefined>(\"2026-06-15\");\n\n\treturn (\n\t\t<div className=\"flex flex-col items-center gap-2\">\n\t\t\t<DateInput\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t\tmin=\"2026-01-01\"\n\t\t\t\tmax=\"2026-12-31\"\n\t\t\t/>\n\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\tAllowed range: 2026-01-01 to 2026-12-31\n\t\t\t</p>\n\t\t</div>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/date-input-with-bounds.tsx"
+		}
+	],
+	"type": "registry:component"
+}
