@@ -2212,6 +2212,69 @@
 			]
 		},
 		{
+			"name": "craftui-particles-frame",
+			"type": "registry:component",
+			"description": "Default frame with header and inset panel.",
+			"dependencies": [],
+			"registryDependencies": ["@craftdotui/craftui-frame"],
+			"files": [
+				{
+					"path": "packages/craftui/components/frame/particles/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/frame.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-frame-stacked-panels",
+			"type": "registry:component",
+			"description": "Frame with multiple stacked inset panels.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-frame",
+				"@craftdotui/baseui-switch"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/frame/particles/stacked-panels/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/frame-stacked-panels.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-particles-frame-with-footer",
+			"type": "registry:component",
+			"description": "Frame with header, form field panel, and footer.",
+			"dependencies": [],
+			"registryDependencies": [
+				"@craftdotui/craftui-frame",
+				"@craftdotui/baseui-button",
+				"@craftdotui/baseui-field"
+			],
+			"files": [
+				{
+					"path": "packages/craftui/components/frame/particles/with-footer/index.tsx",
+					"type": "registry:component",
+					"target": "components/particles/frame-with-footer.tsx"
+				}
+			]
+		},
+		{
+			"name": "craftui-frame",
+			"type": "registry:component",
+			"description": "Displays a framed container with inset panels, header, and footer.",
+			"dependencies": ["@base-ui/react", "cn"],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "packages/craftui/components/frame/index.tsx",
+					"type": "registry:component",
+					"target": "components/ui/frame.tsx"
+				}
+			]
+		},
+		{
 			"name": "craftui-particles-kbd",
 			"type": "registry:component",
 			"description": "Default keyboard keys and shortcut groups",

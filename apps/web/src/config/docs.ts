@@ -242,6 +242,10 @@ export const docsNavItems: Array<DocsNavItem> = [
 				href: "/docs/craftui/components/empty",
 			},
 			{
+				title: "Frame",
+				href: "/docs/craftui/components/frame",
+			},
+			{
 				title: "Kbd",
 				href: "/docs/craftui/components/kbd",
 			},

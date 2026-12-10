@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-frame-stacked-panels",
+	"description": "Frame with multiple stacked inset panels.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-frame",
+		"@craftdotui/baseui-switch"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/frame/particles/stacked-panels/index.tsx",
+			"content": "import { Switch } from \"@/components/baseui/components/switch\";\nimport {\n\tFrameDescription,\n\tFrameHeader,\n\tFramePanel,\n\tFrameRoot,\n\tFrameTitle,\n} from \"@/components/craftui/components/frame\";\n\nconst preferences = [\n\t{\n\t\ttitle: \"Email notifications\",\n\t\tdescription: \"Receive weekly summaries and account activity alerts.\",\n\t\tdefaultChecked: true,\n\t},\n\t{\n\t\ttitle: \"Two-factor authentication\",\n\t\tdescription: \"Require a verification code when signing in.\",\n\t\tdefaultChecked: false,\n\t},\n];\n\nexport default function Particle() {\n\treturn (\n\t\t<FrameRoot className=\"w-full max-w-md\">\n\t\t\t<FrameHeader>\n\t\t\t\t<FrameTitle>Workspace Preferences</FrameTitle>\n\t\t\t\t<FrameDescription>\n\t\t\t\t\tManage your notifications and security settings.\n\t\t\t\t</FrameDescription>\n\t\t\t</FrameHeader>\n\t\t\t{preferences.map((item) => (\n\t\t\t\t<FramePanel\n\t\t\t\t\tkey={item.title}\n\t\t\t\t\tclassName=\"flex items-center justify-between gap-4\"\n\t\t\t\t>\n\t\t\t\t\t<div className=\"space-y-0.5\">\n\t\t\t\t\t\t<p className=\"text-sm font-medium text-foreground\">\n\t\t\t\t\t\t\t{item.title}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t{item.description}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Switch defaultChecked={item.defaultChecked} />\n\t\t\t\t</FramePanel>\n\t\t\t))}\n\t\t</FrameRoot>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/frame-stacked-panels.tsx"
+		}
+	],
+	"type": "registry:component"
+}

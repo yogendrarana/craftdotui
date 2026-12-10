@@ -1,0 +1,15 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-frame",
+	"type": "registry:component",
+	"description": "Default frame with header and inset panel.",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-frame"],
+	"files": [
+		{
+			"path": "packages/craftui/components/frame/particles/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/frame.tsx"
+		}
+	]
+}

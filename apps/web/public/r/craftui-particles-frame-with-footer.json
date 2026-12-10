@@ -1,0 +1,20 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-frame-with-footer",
+	"description": "Frame with header, form field panel, and footer.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-frame",
+		"@craftdotui/baseui-button",
+		"@craftdotui/baseui-field"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/frame/particles/with-footer/index.tsx",
+			"content": "import { Button } from \"@/components/baseui/components/button\";\nimport {\n\tFieldControl,\n\tFieldLabel,\n\tFieldRoot,\n} from \"@/components/baseui/components/field\";\nimport {\n\tFrameDescription,\n\tFrameFooter,\n\tFrameHeader,\n\tFramePanel,\n\tFrameRoot,\n\tFrameTitle,\n} from \"@/components/craftui/components/frame\";\n\nexport default function Particle() {\n\treturn (\n\t\t<FrameRoot className=\"w-full max-w-md\">\n\t\t\t<FrameHeader>\n\t\t\t\t<FrameTitle>Project Name</FrameTitle>\n\t\t\t\t<FrameDescription>\n\t\t\t\t\tUsed to identify your project across the dashboard.\n\t\t\t\t</FrameDescription>\n\t\t\t</FrameHeader>\n\t\t\t<FramePanel>\n\t\t\t\t<FieldRoot>\n\t\t\t\t\t<FieldLabel>Display name</FieldLabel>\n\t\t\t\t\t<FieldControl defaultValue=\"craftdotui\" />\n\t\t\t\t</FieldRoot>\n\t\t\t</FramePanel>\n\t\t\t<FrameFooter className=\"justify-between gap-4\">\n\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\tPlease use 32 characters at maximum.\n\t\t\t\t</span>\n\t\t\t\t<Button size=\"sm\">Save</Button>\n\t\t\t</FrameFooter>\n\t\t</FrameRoot>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/frame-with-footer.tsx"
+		}
+	],
+	"type": "registry:component"
+}

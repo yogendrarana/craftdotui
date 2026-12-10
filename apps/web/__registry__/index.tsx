@@ -5453,6 +5453,178 @@ export const Registry: Record<string, any> = {
 							return LazyComp;
 						})(),
           },
+          "craftui-particles-frame": {
+            name: "craftui-particles-frame",
+            description: "Default frame with header and inset panel.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-frame"],
+            files: [
+  {
+    "path": "packages/craftui/components/frame/particles/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/frame.tsx",
+    "content": "import {\n\tFrameDescription,\n\tFrameHeader,\n\tFramePanel,\n\tFrameRoot,\n\tFrameTitle,\n} from \"@/components/craftui/components/frame\";\n\nexport default function Particle() {\n\treturn (\n\t\t<FrameRoot className=\"w-full max-w-md\">\n\t\t\t<FrameHeader>\n\t\t\t\t<FrameTitle>Section header</FrameTitle>\n\t\t\t\t<FrameDescription>\n\t\t\t\t\tBrief description about the section\n\t\t\t\t</FrameDescription>\n\t\t\t</FrameHeader>\n\t\t\t<FramePanel>\n\t\t\t\t<h2 className=\"text-sm font-semibold text-foreground\">\n\t\t\t\t\tSection title\n\t\t\t\t</h2>\n\t\t\t\t<p className=\"mt-1 text-sm text-muted-foreground\">\n\t\t\t\t\tSection description\n\t\t\t\t</p>\n\t\t\t</FramePanel>\n\t\t</FrameRoot>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-frame',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/frame/particles/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-frame-stacked-panels": {
+            name: "craftui-particles-frame-stacked-panels",
+            description: "Frame with multiple stacked inset panels.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-frame","@craftdotui/baseui-switch"],
+            files: [
+  {
+    "path": "packages/craftui/components/frame/particles/stacked-panels/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/frame-stacked-panels.tsx",
+    "content": "import { Switch } from \"@/components/baseui/components/switch\";\nimport {\n\tFrameDescription,\n\tFrameHeader,\n\tFramePanel,\n\tFrameRoot,\n\tFrameTitle,\n} from \"@/components/craftui/components/frame\";\n\nconst preferences = [\n\t{\n\t\ttitle: \"Email notifications\",\n\t\tdescription: \"Receive weekly summaries and account activity alerts.\",\n\t\tdefaultChecked: true,\n\t},\n\t{\n\t\ttitle: \"Two-factor authentication\",\n\t\tdescription: \"Require a verification code when signing in.\",\n\t\tdefaultChecked: false,\n\t},\n];\n\nexport default function Particle() {\n\treturn (\n\t\t<FrameRoot className=\"w-full max-w-md\">\n\t\t\t<FrameHeader>\n\t\t\t\t<FrameTitle>Workspace Preferences</FrameTitle>\n\t\t\t\t<FrameDescription>\n\t\t\t\t\tManage your notifications and security settings.\n\t\t\t\t</FrameDescription>\n\t\t\t</FrameHeader>\n\t\t\t{preferences.map((item) => (\n\t\t\t\t<FramePanel\n\t\t\t\t\tkey={item.title}\n\t\t\t\t\tclassName=\"flex items-center justify-between gap-4\"\n\t\t\t\t>\n\t\t\t\t\t<div className=\"space-y-0.5\">\n\t\t\t\t\t\t<p className=\"text-sm font-medium text-foreground\">\n\t\t\t\t\t\t\t{item.title}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t{item.description}\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Switch defaultChecked={item.defaultChecked} />\n\t\t\t\t</FramePanel>\n\t\t\t))}\n\t\t</FrameRoot>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-frame-stacked-panels',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/frame/particles/stacked-panels/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-particles-frame-with-footer": {
+            name: "craftui-particles-frame-with-footer",
+            description: "Frame with header, form field panel, and footer.",
+            type: "registry:component",
+            dependencies: [],
+            devDependencies: undefined,
+            registryDependencies: ["@craftdotui/craftui-frame","@craftdotui/baseui-button","@craftdotui/baseui-field"],
+            files: [
+  {
+    "path": "packages/craftui/components/frame/particles/with-footer/index.tsx",
+    "type": "registry:component",
+    "target": "components/particles/frame-with-footer.tsx",
+    "content": "import { Button } from \"@/components/baseui/components/button\";\nimport {\n\tFieldControl,\n\tFieldLabel,\n\tFieldRoot,\n} from \"@/components/baseui/components/field\";\nimport {\n\tFrameDescription,\n\tFrameFooter,\n\tFrameHeader,\n\tFramePanel,\n\tFrameRoot,\n\tFrameTitle,\n} from \"@/components/craftui/components/frame\";\n\nexport default function Particle() {\n\treturn (\n\t\t<FrameRoot className=\"w-full max-w-md\">\n\t\t\t<FrameHeader>\n\t\t\t\t<FrameTitle>Project Name</FrameTitle>\n\t\t\t\t<FrameDescription>\n\t\t\t\t\tUsed to identify your project across the dashboard.\n\t\t\t\t</FrameDescription>\n\t\t\t</FrameHeader>\n\t\t\t<FramePanel>\n\t\t\t\t<FieldRoot>\n\t\t\t\t\t<FieldLabel>Display name</FieldLabel>\n\t\t\t\t\t<FieldControl defaultValue=\"craftdotui\" />\n\t\t\t\t</FieldRoot>\n\t\t\t</FramePanel>\n\t\t\t<FrameFooter className=\"justify-between gap-4\">\n\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\tPlease use 32 characters at maximum.\n\t\t\t\t</span>\n\t\t\t\t<Button size=\"sm\">Save</Button>\n\t\t\t</FrameFooter>\n\t\t</FrameRoot>\n\t);\n}"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-particles-frame-with-footer',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/frame/particles/with-footer/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
+          "craftui-frame": {
+            name: "craftui-frame",
+            description: "Displays a framed container with inset panels, header, and footer.",
+            type: "registry:component",
+            dependencies: ["@base-ui/react","cn"],
+            devDependencies: undefined,
+            registryDependencies: [],
+            files: [
+  {
+    "path": "packages/craftui/components/frame/index.tsx",
+    "type": "registry:component",
+    "target": "components/ui/frame.tsx",
+    "content": "\"use client\";\n\nimport { cn } from \"cn\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\n\n/* -------------------------------------------------------------------------- */\n/* Frame Root                                                                 */\n/* -------------------------------------------------------------------------- */\n\nexport interface FrameRootProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction FrameRoot({ className, render, ...props }: FrameRootProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"frame\",\n\t\tclassName: cn(\n\t\t\t\"relative flex flex-col gap-1 rounded-2xl border border-border/60 bg-muted/50 p-1\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Frame Panel                                                                */\n/* -------------------------------------------------------------------------- */\n\nexport interface FramePanelProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction FramePanel({ className, render, ...props }: FramePanelProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"frame-panel\",\n\t\tclassName: cn(\n\t\t\t\"relative rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs\",\n\t\t\tclassName,\n\t\t),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Frame Header                                                               */\n/* -------------------------------------------------------------------------- */\n\nexport interface FrameHeaderProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction FrameHeader({ className, render, ...props }: FrameHeaderProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"frame-header\",\n\t\tclassName: cn(\"flex flex-col gap-1 px-4 py-3\", className),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Frame Title                                                                */\n/* -------------------------------------------------------------------------- */\n\nexport interface FrameTitleProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction FrameTitle({ className, render, ...props }: FrameTitleProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"frame-title\",\n\t\tclassName: cn(\"text-sm leading-none font-semibold text-foreground\", className),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Frame Description                                                          */\n/* -------------------------------------------------------------------------- */\n\nexport interface FrameDescriptionProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction FrameDescription({\n\tclassName,\n\trender,\n\t...props\n}: FrameDescriptionProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"frame-description\",\n\t\tclassName: cn(\"text-sm text-muted-foreground\", className),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Frame Footer                                                               */\n/* -------------------------------------------------------------------------- */\n\nexport interface FrameFooterProps extends useRender.ComponentProps<\"div\"> {}\n\nfunction FrameFooter({ className, render, ...props }: FrameFooterProps) {\n\tconst defaultProps = {\n\t\t\"data-slot\": \"frame-footer\",\n\t\tclassName: cn(\"flex items-center px-4 py-3\", className),\n\t};\n\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\tprops: mergeProps<\"div\">(defaultProps, props),\n\t\trender,\n\t});\n}\n\n/* -------------------------------------------------------------------------- */\n/* Exports                                                                    */\n/* -------------------------------------------------------------------------- */\n\nexport const Frame = Object.assign(FrameRoot, {\n\tRoot: FrameRoot,\n\tPanel: FramePanel,\n\tHeader: FrameHeader,\n\tTitle: FrameTitle,\n\tDescription: FrameDescription,\n\tFooter: FrameFooter,\n});\n\nexport {\n\tFrameRoot,\n\tFramePanel,\n\tFrameHeader,\n\tFrameTitle,\n\tFrameDescription,\n\tFrameFooter,\n};"
+  }
+],
+            keywords: [],
+            command: '@craftdotui/craftui-frame',
+            component: (() => {
+							const LazyComp = React.lazy(async () => {
+								const mod = await import("@craftdotui/craftui/components/frame/index.tsx");
+								let Comp = mod.default;
+
+								if (!Comp) {
+									const exportName =
+									Object.keys(mod).find((key) => {
+										const value = mod[key];
+										return typeof value === "function" || typeof value === "object";
+									}) || "default";
+
+									Comp = mod[exportName];
+								}
+
+								if (mod.animations) {
+									(LazyComp as any).animations = mod.animations;
+								}
+
+								return { default: Comp };
+							});
+
+						    LazyComp.demoProps = {};
+							return LazyComp;
+						})(),
+          },
           "craftui-particles-kbd": {
             name: "craftui-particles-kbd",
             description: "Default keyboard keys and shortcut groups",

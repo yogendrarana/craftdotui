@@ -1,0 +1,166 @@
+---
+title: Frame
+description: Displays a framed container with inset panels, header, and footer.
+slug: /craftui/components/frame
+published: true
+date: 2026-12-10T00:00:00.000Z
+author:
+  name: Yogendra Rana
+  twitter: "https://twitter.com/yooogendra_rana"
+---
+
+<ComponentCodePreview name="craftui-particles-frame" />
+
+## Installation
+
+<Installation name="craftui-frame" />
+
+## Anatomy
+
+```tsx
+<FrameRoot>
+  <FrameHeader>
+    <FrameTitle />
+    <FrameDescription />
+  </FrameHeader>
+  <FramePanel />
+  <FrameFooter />
+</FrameRoot>
+```
+
+```tsx
+<Frame.Root>
+  <Frame.Header>
+    <Frame.Title />
+    <Frame.Description />
+  </Frame.Header>
+  <Frame.Panel />
+  <Frame.Footer />
+</Frame.Root>
+```
+
+## Demo
+
+#### Stacked Panels
+
+<ComponentCodePreview name="craftui-particles-frame-stacked-panels" />
+
+#### With Footer
+
+<ComponentCodePreview name="craftui-particles-frame-with-footer" />
+
+## Props
+
+#### FrameRoot
+
+<PropsTable
+  data={[
+    {
+      prop: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      default: "undefined",
+      description: "Replaces the default div element with a custom element.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes to style the frame container.",
+    },
+  ]}
+/>
+
+#### FramePanel
+
+<PropsTable
+  data={[
+    {
+      prop: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      default: "undefined",
+      description: "Replaces the default div element with a custom element.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes to style the inset panel.",
+    },
+  ]}
+/>
+
+#### FrameHeader
+
+<PropsTable
+  data={[
+    {
+      prop: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      default: "undefined",
+      description: "Replaces the default div element with a custom element.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes to style the frame header.",
+    },
+  ]}
+/>
+
+#### FrameTitle
+
+<PropsTable
+  data={[
+    {
+      prop: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      default: "undefined",
+      description: "Replaces the default div element (e.g. render={<h3 />}).",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes to style the frame title.",
+    },
+  ]}
+/>
+
+#### FrameDescription
+
+<PropsTable
+  data={[
+    {
+      prop: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      default: "undefined",
+      description: "Replaces the default div element with a custom element.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes to style the frame description.",
+    },
+  ]}
+/>
+
+#### FrameFooter
+
+<PropsTable
+  data={[
+    {
+      prop: "render",
+      type: "ReactElement | ((props, state) => ReactElement)",
+      default: "undefined",
+      description: "Replaces the default div element with a custom element.",
+    },
+    {
+      prop: "className",
+      type: "string",
+      default: "undefined",
+      description: "Additional CSS classes to style the frame footer.",
+    },
+  ]}
+/>

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-frame",
+	"description": "Default frame with header and inset panel.",
+	"dependencies": [],
+	"registryDependencies": ["@craftdotui/craftui-frame"],
+	"files": [
+		{
+			"path": "packages/craftui/components/frame/particles/index.tsx",
+			"content": "import {\n\tFrameDescription,\n\tFrameHeader,\n\tFramePanel,\n\tFrameRoot,\n\tFrameTitle,\n} from \"@/components/craftui/components/frame\";\n\nexport default function Particle() {\n\treturn (\n\t\t<FrameRoot className=\"w-full max-w-md\">\n\t\t\t<FrameHeader>\n\t\t\t\t<FrameTitle>Section header</FrameTitle>\n\t\t\t\t<FrameDescription>\n\t\t\t\t\tBrief description about the section\n\t\t\t\t</FrameDescription>\n\t\t\t</FrameHeader>\n\t\t\t<FramePanel>\n\t\t\t\t<h2 className=\"text-sm font-semibold text-foreground\">\n\t\t\t\t\tSection title\n\t\t\t\t</h2>\n\t\t\t\t<p className=\"mt-1 text-sm text-muted-foreground\">\n\t\t\t\t\tSection description\n\t\t\t\t</p>\n\t\t\t</FramePanel>\n\t\t</FrameRoot>\n\t);\n}\n",
+			"type": "registry:component",
+			"target": "components/particles/frame.tsx"
+		}
+	],
+	"type": "registry:component"
+}

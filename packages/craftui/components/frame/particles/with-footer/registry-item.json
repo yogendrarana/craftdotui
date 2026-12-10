@@ -1,0 +1,19 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "craftui-particles-frame-with-footer",
+	"type": "registry:component",
+	"description": "Frame with header, form field panel, and footer.",
+	"dependencies": [],
+	"registryDependencies": [
+		"@craftdotui/craftui-frame",
+		"@craftdotui/baseui-button",
+		"@craftdotui/baseui-field"
+	],
+	"files": [
+		{
+			"path": "packages/craftui/components/frame/particles/with-footer/index.tsx",
+			"type": "registry:component",
+			"target": "components/particles/frame-with-footer.tsx"
+		}
+	]
+}
