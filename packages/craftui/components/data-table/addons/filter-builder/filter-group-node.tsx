@@ -2,23 +2,9 @@
 
 import type * as React from "react";
 import type { Column, RowData } from "@tanstack/react-table";
-import {
-	DndContext,
-	KeyboardSensor,
-	PointerSensor,
-	closestCenter,
-	useSensor,
-	useSensors,
-	type DragEndEvent,
-} from "@dnd-kit/core";
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import {
-	SortableContext,
-	sortableKeyboardCoordinates,
-	useSortable,
-	verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
+import { DragDropProvider, type DragDropEventHandlers } from "@dnd-kit/react";
+import { isSortable, useSortable } from "@dnd-kit/react/sortable";
+import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
 import {
 	FolderPlusIcon,
 	GripVerticalIcon,
@@ -128,38 +114,29 @@ export function FilterGroupNode<TData extends RowData>({
 	const isRoot = depth === 0;
 	const canAddNestedGroup = allowNestedGroups && depth < maxDepth;
 
-	const {
-		attributes,
-		listeners,
-		setNodeRef,
-		transform,
-		transition,
-		isDragging,
-	} = useSortable({
+	const { ref, handleRef, isDragging } = useSortable({
 		id: group.id,
+		index: index ?? 0,
 		disabled: isRoot,
+		modifiers: [RestrictToVerticalAxis],
 	});
 
-	const style: React.CSSProperties | undefined = isRoot
-		? undefined
-		: {
-				transform: CSS.Transform.toString(transform),
-				transition,
-			};
+	const handleDragEnd: NonNullable<DragDropEventHandlers["onDragEnd"]> = (
+		event,
+	) => {
+		if (event.canceled) return;
+		const { source, target } = event.operation;
+		if (!source) return;
 
-	const sensors = useSensors(
-		useSensor(PointerSensor, {
-			activationConstraint: { distance: 4 },
-		}),
-		useSensor(KeyboardSensor, {
-			coordinateGetter: sortableKeyboardCoordinates,
-		}),
-	);
+		let targetId: string | undefined;
+		if (isSortable(source) && source.initialIndex !== source.index) {
+			targetId = group.rules[source.index]?.id;
+		} else if (target && source.id !== target.id) {
+			targetId = String(target.id);
+		}
 
-	const handleDragEnd = (event: DragEndEvent) => {
-		const { active, over } = event;
-		if (!over || active.id === over.id) return;
-		onReorderNodes(group.id, String(active.id), String(over.id));
+		if (!targetId || String(source.id) === targetId) return;
+		onReorderNodes(group.id, String(source.id), targetId);
 	};
 
 	const showRootJoinToggle =
@@ -169,8 +146,7 @@ export function FilterGroupNode<TData extends RowData>({
 
 	return (
 		<div
-			ref={isRoot ? undefined : setNodeRef}
-			style={style}
+			ref={isRoot ? undefined : ref}
 			data-slot="data-table-filter-group"
 			data-depth={depth}
 			data-dragging={isDragging ? "" : undefined}
@@ -227,13 +203,12 @@ export function FilterGroupNode<TData extends RowData>({
 								<Trash2Icon className="size-3.5" />
 							</Button>
 							<Button
+								ref={handleRef}
 								type="button"
 								variant="ghost"
 								size="icon-sm"
 								aria-label="Reorder group"
 								className="size-7 shrink-0 cursor-grab text-muted-foreground hover:text-foreground active:cursor-grabbing"
-								{...attributes}
-								{...listeners}
 							>
 								<GripVerticalIcon className="size-3.5" />
 							</Button>
@@ -257,65 +232,55 @@ export function FilterGroupNode<TData extends RowData>({
 						: "Empty group. Add a filter to this group."}
 				</p>
 			) : (
-				<DndContext
-					sensors={sensors}
-					collisionDetection={closestCenter}
-					modifiers={[restrictToVerticalAxis]}
-					onDragEnd={handleDragEnd}
-				>
-					<SortableContext
-						items={group.rules.map((node) => node.id)}
-						strategy={verticalListSortingStrategy}
+				<DragDropProvider onDragEnd={handleDragEnd}>
+					<div
+						className={cn(
+							"flex flex-col gap-2.5",
+							isRoot && "max-h-80 overflow-y-auto px-4 py-1",
+						)}
 					>
-						<div
-							className={cn(
-								"flex flex-col gap-2.5",
-								isRoot && "max-h-80 overflow-y-auto px-4 py-1",
-							)}
-						>
-							{group.rules.map((node, childIndex) =>
-								isFilterGroup(node) ? (
-									<FilterGroupNode
-										key={node.id}
-										table={table}
-										group={node}
-										depth={depth + 1}
-										maxDepth={maxDepth}
-										allowNestedGroups={allowNestedGroups}
-										index={childIndex}
-										parentJoinOperator={group.joinOperator}
-										filterableColumns={filterableColumns}
-										onGroupJoinOperatorChange={
-											onGroupJoinOperatorChange
-										}
-										onAddRule={onAddRule}
-										onAddGroup={onAddGroup}
-										onUpdateRule={onUpdateRule}
-										onRemoveNode={onRemoveNode}
-										onReorderNodes={onReorderNodes}
-									/>
-								) : (
-									<FilterRuleRow
-										key={node.id}
-										table={table}
-										rule={node}
-										index={childIndex}
-										joinOperator={group.joinOperator}
-										filterableColumns={filterableColumns}
-										onJoinOperatorChange={(next) =>
-											onGroupJoinOperatorChange(
-												group.id,
-												next,
-											)
-										}
-										onUpdateRule={onUpdateRule}
-										onRemoveRule={onRemoveNode}
-									/>
-								),
-							)}
-						</div>
-					</SortableContext>
-				</DndContext>
+						{group.rules.map((node, childIndex) =>
+							isFilterGroup(node) ? (
+								<FilterGroupNode
+									key={node.id}
+									table={table}
+									group={node}
+									depth={depth + 1}
+									maxDepth={maxDepth}
+									allowNestedGroups={allowNestedGroups}
+									index={childIndex}
+									parentJoinOperator={group.joinOperator}
+									filterableColumns={filterableColumns}
+									onGroupJoinOperatorChange={
+										onGroupJoinOperatorChange
+									}
+									onAddRule={onAddRule}
+									onAddGroup={onAddGroup}
+									onUpdateRule={onUpdateRule}
+									onRemoveNode={onRemoveNode}
+									onReorderNodes={onReorderNodes}
+								/>
+							) : (
+								<FilterRuleRow
+									key={node.id}
+									table={table}
+									rule={node}
+									index={childIndex}
+									joinOperator={group.joinOperator}
+									filterableColumns={filterableColumns}
+									onJoinOperatorChange={(next) =>
+										onGroupJoinOperatorChange(
+											group.id,
+											next,
+										)
+									}
+									onUpdateRule={onUpdateRule}
+									onRemoveRule={onRemoveNode}
+								/>
+							),
+						)}
+					</div>
+				</DragDropProvider>
 			)}
 
 			{/* Group footer actions */}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { RowData } from "@tanstack/react-table";
-import { arrayMove } from "@dnd-kit/sortable";
+import { arrayMove } from "@dnd-kit/helpers";
 import { ListFilterIcon, RotateCcwIcon } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@craftdotui/baseui/components/button";

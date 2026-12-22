@@ -1,24 +1,10 @@
 "use client";
 
 import * as React from "react";
-import {
-	DndContext,
-	KeyboardSensor,
-	PointerSensor,
-	closestCenter,
-	useSensor,
-	useSensors,
-	type DragEndEvent,
-} from "@dnd-kit/core";
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import {
-	SortableContext,
-	arrayMove,
-	sortableKeyboardCoordinates,
-	useSortable,
-	verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
+import { DragDropProvider, type DragDropEventHandlers } from "@dnd-kit/react";
+import { useSortable } from "@dnd-kit/react/sortable";
+import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
+import { arrayMove, move } from "@dnd-kit/helpers";
 import type {
 	Column,
 	ColumnSort,
@@ -151,6 +137,7 @@ const DIRECTION_OPTIONS = [
 
 interface SortableSortRowProps {
 	sort: ColumnSort;
+	index: number;
 	availableColumns: SortableColumnOption[];
 	columnLabelMap: Map<string, string>;
 	onUpdate: (
@@ -162,24 +149,17 @@ interface SortableSortRowProps {
 
 function SortableSortRow({
 	sort,
+	index,
 	availableColumns,
 	columnLabelMap,
 	onUpdate,
 	onRemove,
 }: SortableSortRowProps) {
-	const {
-		attributes,
-		listeners,
-		setNodeRef,
-		transform,
-		transition,
-		isDragging,
-	} = useSortable({ id: sort.id });
-
-	const style: React.CSSProperties = {
-		transform: CSS.Transform.toString(transform),
-		transition,
-	};
+	const { ref, handleRef, isDragging } = useSortable({
+		id: sort.id,
+		index,
+		modifiers: [RestrictToVerticalAxis],
+	});
 
 	const currentLabel = columnLabelMap.get(sort.id) ?? sort.id;
 	const directionValue = sort.desc ? "desc" : "asc";
@@ -196,8 +176,7 @@ function SortableSortRow({
 
 	return (
 		<li
-			ref={setNodeRef}
-			style={style}
+			ref={ref}
 			data-slot="data-table-sort-builder-row"
 			data-dragging={isDragging ? "" : undefined}
 			className={cn(
@@ -263,12 +242,11 @@ function SortableSortRow({
 			</Button>
 
 			<Button
+				ref={handleRef}
 				variant="ghost"
 				size="icon-sm"
 				aria-label={`Drag to reorder ${currentLabel} sort`}
 				className="shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
-				{...attributes}
-				{...listeners}
 			>
 				<GripVerticalIcon className="size-3.5" />
 			</Button>
@@ -310,15 +288,6 @@ export function DataTableSortBuilder<TData extends RowData = RowData>({
 	}
 
 	const sorting = useDataTableSelector((state) => state.sorting, table);
-
-	const sensors = useSensors(
-		useSensor(PointerSensor, {
-			activationConstraint: { distance: 4 },
-		}),
-		useSensor(KeyboardSensor, {
-			coordinateGetter: sortableKeyboardCoordinates,
-		}),
-	);
 
 	const sortableColumns = React.useMemo<SortableColumnOption[]>(() => {
 		return table
@@ -385,13 +354,12 @@ export function DataTableSortBuilder<TData extends RowData = RowData>({
 		table.setSorting([]);
 	}, [table]);
 
-	const handleDragEnd = React.useCallback(
-		(event: DragEndEvent) => {
-			const { active, over } = event;
-			if (!over || active.id === over.id) return;
-			table.setSorting((prev) =>
-				reorderSortingState(prev, String(active.id), String(over.id)),
-			);
+	const handleDragEnd = React.useCallback<
+		NonNullable<DragDropEventHandlers["onDragEnd"]>
+	>(
+		(event) => {
+			if (event.canceled) return;
+			table.setSorting((prev) => move(prev, event));
 		},
 		[table],
 	);
@@ -456,43 +424,32 @@ export function DataTableSortBuilder<TData extends RowData = RowData>({
 							one or more columns.
 						</p>
 					) : (
-						<DndContext
-							sensors={sensors}
-							collisionDetection={closestCenter}
-							modifiers={[restrictToVerticalAxis]}
-							onDragEnd={handleDragEnd}
-						>
-							<SortableContext
-								items={sorting.map((item) => item.id)}
-								strategy={verticalListSortingStrategy}
+						<DragDropProvider onDragEnd={handleDragEnd}>
+							<ol
+								aria-label="Active sort rules"
+								className="m-0 flex list-none flex-col gap-2.5 px-4 py-0"
 							>
-								<ol
-									aria-label="Active sort rules"
-									className="m-0 flex list-none flex-col gap-2.5 px-4 py-0"
-								>
-									{sorting.map((sort) => {
-										const availableColumns =
-											sortableColumns.filter(
-												(col) =>
-													col.id === sort.id ||
-													!activeSortIds.has(col.id),
-											);
-										return (
-											<SortableSortRow
-												key={sort.id}
-												sort={sort}
-												availableColumns={
-													availableColumns
-												}
-												columnLabelMap={columnLabelMap}
-												onUpdate={handleUpdateSort}
-												onRemove={handleRemoveSort}
-											/>
+								{sorting.map((sort, index) => {
+									const availableColumns =
+										sortableColumns.filter(
+											(col) =>
+												col.id === sort.id ||
+												!activeSortIds.has(col.id),
 										);
-									})}
-								</ol>
-							</SortableContext>
-						</DndContext>
+									return (
+										<SortableSortRow
+											key={sort.id}
+											sort={sort}
+											index={index}
+											availableColumns={availableColumns}
+											columnLabelMap={columnLabelMap}
+											onUpdate={handleUpdateSort}
+											onRemove={handleRemoveSort}
+										/>
+									);
+								})}
+							</ol>
+						</DragDropProvider>
 					)}
 
 					<div className="flex items-center gap-2 border-t border-border px-4 py-3">

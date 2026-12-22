@@ -1,24 +1,10 @@
 "use client";
 
 import * as React from "react";
-import {
-	DndContext,
-	KeyboardSensor,
-	PointerSensor,
-	TouchSensor,
-	closestCenter,
-	useSensor,
-	useSensors,
-	type DragEndEvent,
-} from "@dnd-kit/core";
-import { restrictToHorizontalAxis } from "@dnd-kit/modifiers";
-import {
-	SortableContext,
-	horizontalListSortingStrategy,
-	sortableKeyboardCoordinates,
-	useSortable,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
+import { DragDropProvider, type DragDropEventHandlers } from "@dnd-kit/react";
+import { useSortable } from "@dnd-kit/react/sortable";
+import { RestrictToHorizontalAxis } from "@dnd-kit/abstract/modifiers";
+import { move } from "@dnd-kit/helpers";
 import type { Header, RowData } from "@tanstack/react-table";
 import { GripVerticalIcon } from "lucide-react";
 import { cn } from "cn";
@@ -33,7 +19,6 @@ import {
 	type DataTableInstance,
 } from "@craftdotui/craftui/components/data-table";
 import { ROW_DRAG_COLUMN_ID } from "./row-dnd";
-import { reorderColumnOrder } from "./utils";
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
@@ -75,6 +60,7 @@ function getHeaderLabel<TData extends RowData>(
 
 interface DraggableTableHeadProps<TData extends RowData> {
 	header: Header<DataTableFeatures, TData, unknown>;
+	index: number;
 	table: DataTableInstance<TData>;
 	resizingEnabled: boolean;
 	orderingEnabled: boolean;
@@ -83,6 +69,7 @@ interface DraggableTableHeadProps<TData extends RowData> {
 
 function DraggableTableHead<TData extends RowData>({
 	header,
+	index,
 	table,
 	resizingEnabled,
 	orderingEnabled,
@@ -97,16 +84,11 @@ function DraggableTableHead<TData extends RowData>({
 		!isPinned &&
 		!NON_REORDERABLE_COLUMN_IDS.has(header.column.id);
 
-	const {
-		attributes,
-		listeners,
-		setNodeRef,
-		transform,
-		transition,
-		isDragging,
-	} = useSortable({
+	const { ref, handleRef, isDragging } = useSortable({
 		id: header.column.id,
+		index,
 		disabled: !isDraggable,
+		modifiers: [RestrictToHorizontalAxis],
 	});
 
 	const canSort = header.column.getCanSort();
@@ -132,13 +114,11 @@ function DraggableTableHead<TData extends RowData>({
 		width: `var(--header-${header.id}-size)`,
 		minWidth: `var(--header-${header.id}-size)`,
 		maxWidth: isPinned ? `var(--header-${header.id}-size)` : undefined,
-		transform: isDraggable ? CSS.Translate.toString(transform) : undefined,
-		transition: isDraggable ? transition : undefined,
 	};
 
 	return (
 		<Table.Head
-			ref={setNodeRef}
+			ref={ref}
 			scope={header.colSpan > 1 ? "colgroup" : "col"}
 			colSpan={header.colSpan}
 			aria-sort={ariaSort}
@@ -166,6 +146,7 @@ function DraggableTableHead<TData extends RowData>({
 						<table.FlexRender header={header} />
 					</div>
 					<Button
+						ref={handleRef}
 						variant="ghost"
 						size="icon-xs"
 						data-slot="data-table-column-drag-handle"
@@ -173,8 +154,6 @@ function DraggableTableHead<TData extends RowData>({
 						aria-label={`Drag to reorder ${label} column`}
 						className="size-6 shrink-0 cursor-grab text-muted-foreground hover:text-foreground active:cursor-grabbing"
 						onClick={(event) => event.stopPropagation()}
-						{...attributes}
-						{...listeners}
 					>
 						<GripVerticalIcon
 							aria-hidden="true"
@@ -263,98 +242,61 @@ export type DataTableDraggableHeaderProps<TData extends RowData = RowData> =
 export function DataTableDraggableHeader<TData extends RowData = RowData>({
 	table,
 }: DataTableDraggableHeaderProps<TData>) {
-	const dndId = React.useId();
 	const headerGroups = table.getHeaderGroups();
 	const resizingEnabled = table.config.columnResizing.enabled;
 	const orderingEnabled = table.config.columnOrdering.enabled;
 
-	const sensors = useSensors(
-		useSensor(PointerSensor, {
-			activationConstraint: { distance: 4 },
-		}),
-		useSensor(TouchSensor, {
-			activationConstraint: { delay: 150, tolerance: 5 },
-		}),
-		useSensor(KeyboardSensor, {
-			coordinateGetter: sortableKeyboardCoordinates,
-		}),
-	);
-
-	const handleDragEnd = React.useCallback(
-		(event: DragEndEvent) => {
-			const { active, over } = event;
-			if (!over || active.id === over.id) return;
+	const handleDragEnd = React.useCallback<
+		NonNullable<DragDropEventHandlers["onDragEnd"]>
+	>(
+		(event) => {
+			if (event.canceled) return;
 
 			const allColumnIds = table
 				.getAllLeafColumns()
 				.map((column) => column.id);
 
-			table.setColumnOrder((currentOrder) =>
-				reorderColumnOrder(
-					currentOrder,
-					allColumnIds,
-					String(active.id),
-					String(over.id),
-				),
-			);
+			table.setColumnOrder((currentOrder) => {
+				let baseOrder: string[];
+				if (currentOrder.length === 0) {
+					baseOrder = [...allColumnIds];
+				} else {
+					const seen = new Set(currentOrder);
+					const missing = allColumnIds.filter((id) => !seen.has(id));
+					baseOrder =
+						missing.length > 0
+							? [...currentOrder, ...missing]
+							: currentOrder;
+				}
+				const nextOrder = move(baseOrder, event);
+				return nextOrder === baseOrder ? currentOrder : nextOrder;
+			});
 		},
 		[table],
 	);
 
-	// Portal @dnd-kit's hidden describedBy & liveRegion <div>s into document.body
-	// on client mount so they are never emitted as direct children of <table>.
-	const dndAccessibility = React.useMemo(
-		() => ({
-			container:
-				typeof document !== "undefined"
-					? (document.body ?? undefined)
-					: undefined,
-		}),
-		[],
-	);
-
 	return (
-		<DndContext
-			id={dndId}
-			accessibility={dndAccessibility}
-			sensors={sensors}
-			collisionDetection={closestCenter}
-			modifiers={[restrictToHorizontalAxis]}
-			onDragEnd={handleDragEnd}
-		>
+		<DragDropProvider onDragEnd={handleDragEnd}>
 			<Table.Header data-slot="data-table-draggable-header">
-				{headerGroups.map((headerGroup) => {
-					const sortableIds = headerGroup.headers.map(
-						(header) => header.column.id,
-					);
-
-					return (
-						<SortableContext
-							key={headerGroup.id}
-							items={sortableIds}
-							strategy={horizontalListSortingStrategy}
-						>
-							<Table.Row>
-								{headerGroup.headers.map(
-									(header, headerIndex) => (
-										<DraggableTableHead
-											key={header.id}
-											header={header}
-											table={table}
-											resizingEnabled={resizingEnabled}
-											orderingEnabled={orderingEnabled}
-											isLastHeader={
-												headerIndex ===
-												headerGroup.headers.length - 1
-											}
-										/>
-									),
-								)}
-							</Table.Row>
-						</SortableContext>
-					);
-				})}
+				{headerGroups.map((headerGroup) => (
+					<Table.Row key={headerGroup.id}>
+						{headerGroup.headers.map((header, headerIndex) => (
+							<DraggableTableHead
+								key={header.id}
+								header={header}
+								index={headerIndex}
+								table={table}
+								resizingEnabled={resizingEnabled}
+								orderingEnabled={orderingEnabled}
+								isLastHeader={
+									headerIndex ===
+									headerGroup.headers.length - 1
+								}
+							/>
+						))}
+					</Table.Row>
+				))}
 			</Table.Header>
-		</DndContext>
+		</DragDropProvider>
 	);
 }

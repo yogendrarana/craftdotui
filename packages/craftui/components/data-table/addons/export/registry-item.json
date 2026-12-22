@@ -13,12 +13,12 @@
 		{
 			"path": "packages/craftui/components/data-table/addons/export/exporters.ts",
 			"type": "registry:component",
-			"target": "components/ui/data-table-export/exporters.ts"
+			"target": "components/ui/data-table/export/exporters.ts"
 		},
 		{
 			"path": "packages/craftui/components/data-table/addons/export/index.tsx",
 			"type": "registry:component",
-			"target": "components/ui/data-table-export/index.tsx"
+			"target": "components/ui/data-table/export/index.tsx"
 		}
 	]
 }

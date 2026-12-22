@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import type { Column, RowData } from "@tanstack/react-table";
-import { useSortable } from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
+import { useSortable } from "@dnd-kit/react/sortable";
+import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
 import {
 	CheckIcon,
 	ChevronDownIcon,
@@ -523,19 +523,11 @@ export function FilterRuleRow<TData extends RowData>({
 	onUpdateRule,
 	onRemoveRule,
 }: FilterRuleRowProps<TData>) {
-	const {
-		attributes,
-		listeners,
-		setNodeRef,
-		transform,
-		transition,
-		isDragging,
-	} = useSortable({ id: rule.id });
-
-	const style: React.CSSProperties = {
-		transform: CSS.Transform.toString(transform),
-		transition,
-	};
+	const { ref, handleRef, isDragging } = useSortable({
+		id: rule.id,
+		index,
+		modifiers: [RestrictToVerticalAxis],
+	});
 
 	const column =
 		filterableColumns.find((col) => col.id === rule.columnId) ??
@@ -609,8 +601,7 @@ export function FilterRuleRow<TData extends RowData>({
 
 	return (
 		<div
-			ref={setNodeRef}
-			style={style}
+			ref={ref}
 			data-slot="data-table-filter-rule"
 			data-dragging={isDragging ? "" : undefined}
 			className={cn(
@@ -760,13 +751,12 @@ export function FilterRuleRow<TData extends RowData>({
 
 			{/* 6. Drag handle */}
 			<Button
+				ref={handleRef}
 				type="button"
 				variant="outline"
 				size="icon-sm"
 				aria-label="Reorder filter"
 				className="shrink-0 cursor-grab text-muted-foreground hover:text-foreground active:cursor-grabbing"
-				{...attributes}
-				{...listeners}
 			>
 				<GripVerticalIcon className="size-3.5" />
 			</Button>

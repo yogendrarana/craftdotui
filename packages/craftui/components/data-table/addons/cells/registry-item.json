@@ -14,12 +14,12 @@
 		{
 			"path": "packages/craftui/components/data-table/addons/cells/utils.ts",
 			"type": "registry:component",
-			"target": "components/ui/data-table-cells/utils.ts"
+			"target": "components/ui/data-table/cells/utils.ts"
 		},
 		{
 			"path": "packages/craftui/components/data-table/addons/cells/index.tsx",
 			"type": "registry:component",
-			"target": "components/ui/data-table-cells/index.tsx"
+			"target": "components/ui/data-table/cells/index.tsx"
 		}
 	]
 }

@@ -1,4 +1,4 @@
-import { arrayMove } from "@dnd-kit/sortable";
+import { arrayMove } from "@dnd-kit/helpers";
 
 /**
  * Computes the next `columnOrder` array after dragging `activeId` onto `overId`.

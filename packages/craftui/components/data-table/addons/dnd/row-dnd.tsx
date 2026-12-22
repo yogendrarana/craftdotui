@@ -1,25 +1,9 @@
 "use client";
 
 import * as React from "react";
-import {
-	DndContext,
-	KeyboardSensor,
-	PointerSensor,
-	TouchSensor,
-	closestCenter,
-	useSensor,
-	useSensors,
-	type DragEndEvent,
-	type DraggableAttributes,
-} from "@dnd-kit/core";
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import {
-	SortableContext,
-	sortableKeyboardCoordinates,
-	useSortable,
-	verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
+import { DragDropProvider, type DragDropEventHandlers } from "@dnd-kit/react";
+import { isSortable, useSortable } from "@dnd-kit/react/sortable";
+import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
 import type { Row, RowData } from "@tanstack/react-table";
 import { GripVerticalIcon } from "lucide-react";
 import { cn } from "cn";
@@ -44,11 +28,8 @@ import { reorderRowsById } from "./utils";
 
 export const ROW_DRAG_COLUMN_ID = "_drag" as const;
 
-type SortableListeners = ReturnType<typeof useSortable>["listeners"];
-
 interface RowDragHandleContextValue {
-	attributes: DraggableAttributes;
-	listeners: SortableListeners;
+	handleRef: (element: Element | null) => void;
 	isDragging: boolean;
 	disabled: boolean;
 	rowId: string;
@@ -94,6 +75,7 @@ export function DataTableRowDragHandle({
 			data-row-click-ignore=""
 		>
 			<Button
+				ref={context?.handleRef}
 				variant="ghost"
 				size="icon-xs"
 				data-slot="data-table-row-drag-handle"
@@ -107,8 +89,6 @@ export function DataTableRowDragHandle({
 					className,
 				)}
 				onClick={(event) => event.stopPropagation()}
-				{...(context?.attributes ?? {})}
-				{...(context?.listeners ?? {})}
 			>
 				<GripVerticalIcon aria-hidden="true" className="size-3.5" />
 			</Button>
@@ -162,6 +142,7 @@ export function createRowDragColumn<TData extends RowData = RowData>(
 
 interface SortableBodyRowProps<TData extends RowData> {
 	row: Row<DataTableFeatures, TData>;
+	index: number;
 	table: DataTableInstance<TData>;
 	colSpan: number;
 	disabled: boolean;
@@ -174,6 +155,7 @@ interface SortableBodyRowProps<TData extends RowData> {
 
 function SortableBodyRow<TData extends RowData>({
 	row,
+	index,
 	table,
 	colSpan,
 	disabled,
@@ -183,27 +165,21 @@ function SortableBodyRow<TData extends RowData>({
 	const isGroupedRow = row.getIsGrouped();
 	const rowDragDisabled = disabled || isGroupedRow;
 
-	const {
-		attributes,
-		listeners,
-		setNodeRef,
-		transform,
-		transition,
-		isDragging,
-	} = useSortable({
+	const { ref, handleRef, isDragging } = useSortable({
 		id: row.id,
+		index,
 		disabled: rowDragDisabled,
+		modifiers: [RestrictToVerticalAxis],
 	});
 
 	const handleContextValue = React.useMemo<RowDragHandleContextValue>(
 		() => ({
-			attributes,
-			listeners,
+			handleRef,
 			isDragging,
 			disabled: rowDragDisabled,
 			rowId: row.id,
 		}),
-		[attributes, listeners, isDragging, rowDragDisabled, row.id],
+		[handleRef, isDragging, rowDragDisabled, row.id],
 	);
 
 	const isSelected = row.getIsSelected();
@@ -211,16 +187,10 @@ function SortableBodyRow<TData extends RowData>({
 	const rowPinningEnabled = table.config.rowPinning.enabled;
 	const pinnedPosition = rowPinningEnabled ? row.getIsPinned() : false;
 
-	const style: React.CSSProperties = {
-		transform: CSS.Translate.toString(transform),
-		transition,
-	};
-
 	return (
 		<RowDragHandleContext.Provider value={handleContextValue}>
 			<Table.Row
-				ref={setNodeRef}
-				style={style}
+				ref={ref}
 				data-slot="data-table-draggable-row"
 				data-state={isSelected ? "selected" : undefined}
 				data-pinned={pinnedPosition || undefined}
@@ -328,20 +298,7 @@ export function createDraggableDataTableBody<TData extends RowData = RowData>(
 		slots,
 		components,
 	}: DataTableBodyProps<TData>) {
-		const dndId = React.useId();
 		const disabled = options.disabled ?? false;
-
-		const sensors = useSensors(
-			useSensor(PointerSensor, {
-				activationConstraint: { distance: 4 },
-			}),
-			useSensor(TouchSensor, {
-				activationConstraint: { delay: 150, tolerance: 5 },
-			}),
-			useSensor(KeyboardSensor, {
-				coordinateGetter: sortableKeyboardCoordinates,
-			}),
-		);
 
 		const visibleLeafColumns = table.getVisibleLeafColumns();
 		const colSpan = Math.max(visibleLeafColumns.length, 1);
@@ -357,11 +314,25 @@ export function createDraggableDataTableBody<TData extends RowData = RowData>(
 
 		const rowIds = React.useMemo(() => rows.map((row) => row.id), [rows]);
 
-		const handleDragEnd = React.useCallback(
-			(event: DragEndEvent) => {
-				if (disabled) return;
-				const { active, over } = event;
-				if (!over || active.id === over.id) return;
+		const handleDragEnd = React.useCallback<
+			NonNullable<DragDropEventHandlers["onDragEnd"]>
+		>(
+			(event) => {
+				if (disabled || event.canceled) return;
+				const { source, target } = event.operation;
+				if (!source) return;
+
+				let targetId: string | undefined;
+				if (
+					isSortable(source) &&
+					source.initialIndex !== source.index
+				) {
+					targetId = rowIds[source.index];
+				} else if (target && source.id !== target.id) {
+					targetId = String(target.id);
+				}
+
+				if (!targetId || String(source.id) === targetId) return;
 
 				const sourceData = table.options.data;
 				const resolveId =
@@ -372,40 +343,21 @@ export function createDraggableDataTableBody<TData extends RowData = RowData>(
 				const nextData = reorderRowsById(
 					sourceData,
 					resolveId,
-					String(active.id),
-					String(over.id),
+					String(source.id),
+					targetId,
 				);
 
 				if (nextData !== sourceData) {
 					options.onRowOrderChange(nextData);
 				}
 			},
-			[disabled, table],
+			[disabled, rowIds, table],
 		);
 
 		const CustomEmptyState = components?.emptyState;
 
-		// Portal @dnd-kit's hidden describedBy & liveRegion <div>s into document.body
-		// on client mount so they are never emitted as direct children of <table>.
-		const dndAccessibility = React.useMemo(
-			() => ({
-				container:
-					typeof document !== "undefined"
-						? (document.body ?? undefined)
-						: undefined,
-			}),
-			[],
-		);
-
 		return (
-			<DndContext
-				id={dndId}
-				accessibility={dndAccessibility}
-				sensors={sensors}
-				collisionDetection={closestCenter}
-				modifiers={[restrictToVerticalAxis]}
-				onDragEnd={handleDragEnd}
-			>
+			<DragDropProvider onDragEnd={handleDragEnd}>
 				<Table.Body data-slot="data-table-draggable-body">
 					{rows.length === 0 ? (
 						<Table.Row className="hover:bg-transparent">
@@ -418,25 +370,21 @@ export function createDraggableDataTableBody<TData extends RowData = RowData>(
 							</Table.Cell>
 						</Table.Row>
 					) : (
-						<SortableContext
-							items={rowIds}
-							strategy={verticalListSortingStrategy}
-						>
-							{rows.map((row) => (
-								<SortableBodyRow
-									key={row.id}
-									row={row}
-									table={table}
-									colSpan={colSpan}
-									disabled={disabled}
-									onRowClick={onRowClick}
-									slots={slots}
-								/>
-							))}
-						</SortableContext>
+						rows.map((row, index) => (
+							<SortableBodyRow
+								key={row.id}
+								row={row}
+								index={index}
+								table={table}
+								colSpan={colSpan}
+								disabled={disabled}
+								onRowClick={onRowClick}
+								slots={slots}
+							/>
+						))
 					)}
 				</Table.Body>
-			</DndContext>
+			</DragDropProvider>
 		);
 	}
 

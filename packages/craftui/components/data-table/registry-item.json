@@ -7,7 +7,9 @@
 		"@tanstack/react-table",
 		"@base-ui/react",
 		"lucide-react",
-		"cn"
+		"cn",
+		"@dnd-kit/react",
+		"@dnd-kit/helpers"
 	],
 	"registryDependencies": [
 		"@craftdotui/craftui-table",

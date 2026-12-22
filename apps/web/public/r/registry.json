@@ -1021,12 +1021,12 @@
 				{
 					"path": "packages/craftui/components/data-table/addons/cells/utils.ts",
 					"type": "registry:component",
-					"target": "components/ui/data-table-cells/utils.ts"
+					"target": "components/ui/data-table/cells/utils.ts"
 				},
 				{
 					"path": "packages/craftui/components/data-table/addons/cells/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-cells/index.tsx"
+					"target": "components/ui/data-table/cells/index.tsx"
 				}
 			]
 		},
@@ -1035,10 +1035,8 @@
 			"type": "registry:component",
 			"description": "Drag-and-drop column and row reordering add-on for craftui-data-table powered by @dnd-kit.",
 			"dependencies": [
-				"@dnd-kit/core",
-				"@dnd-kit/modifiers",
-				"@dnd-kit/sortable",
-				"@dnd-kit/utilities",
+				"@dnd-kit/react",
+				"@dnd-kit/helpers",
 				"lucide-react",
 				"cn"
 			],
@@ -1051,22 +1049,22 @@
 				{
 					"path": "packages/craftui/components/data-table/addons/dnd/utils.ts",
 					"type": "registry:component",
-					"target": "components/ui/data-table-dnd/utils.ts"
+					"target": "components/ui/data-table/dnd/utils.ts"
 				},
 				{
 					"path": "packages/craftui/components/data-table/addons/dnd/column-dnd.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-dnd/column-dnd.tsx"
+					"target": "components/ui/data-table/dnd/column-dnd.tsx"
 				},
 				{
 					"path": "packages/craftui/components/data-table/addons/dnd/row-dnd.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-dnd/row-dnd.tsx"
+					"target": "components/ui/data-table/dnd/row-dnd.tsx"
 				},
 				{
 					"path": "packages/craftui/components/data-table/addons/dnd/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-dnd/index.tsx"
+					"target": "components/ui/data-table/dnd/index.tsx"
 				}
 			]
 		},
@@ -1084,7 +1082,7 @@
 				{
 					"path": "packages/craftui/components/data-table/addons/editable/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-editable/index.tsx"
+					"target": "components/ui/data-table/editable/index.tsx"
 				}
 			]
 		},
@@ -1102,12 +1100,12 @@
 				{
 					"path": "packages/craftui/components/data-table/addons/export/exporters.ts",
 					"type": "registry:component",
-					"target": "components/ui/data-table-export/exporters.ts"
+					"target": "components/ui/data-table/export/exporters.ts"
 				},
 				{
 					"path": "packages/craftui/components/data-table/addons/export/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-export/index.tsx"
+					"target": "components/ui/data-table/export/index.tsx"
 				}
 			]
 		},
@@ -1116,10 +1114,8 @@
 			"type": "registry:component",
 			"description": "Optional visual filter builder popover add-on for craftui-data-table with recursive nested filter groups, per-group AND/OR join toggles, drag-reorderable rules, dynamic inputs by column variant, and human-readable expression preview.",
 			"dependencies": [
-				"@dnd-kit/core",
-				"@dnd-kit/modifiers",
-				"@dnd-kit/sortable",
-				"@dnd-kit/utilities",
+				"@dnd-kit/react",
+				"@dnd-kit/helpers",
 				"lucide-react",
 				"cn"
 			],
@@ -1137,17 +1133,17 @@
 				{
 					"path": "packages/craftui/components/data-table/addons/filter-builder/filter-group-node.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-filter-builder/filter-group-node.tsx"
+					"target": "components/ui/data-table/filter-builder/filter-group-node.tsx"
 				},
 				{
 					"path": "packages/craftui/components/data-table/addons/filter-builder/filter-rule-row.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-filter-builder/filter-rule-row.tsx"
+					"target": "components/ui/data-table/filter-builder/filter-rule-row.tsx"
 				},
 				{
 					"path": "packages/craftui/components/data-table/addons/filter-builder/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-filter-builder/index.tsx"
+					"target": "components/ui/data-table/filter-builder/index.tsx"
 				}
 			]
 		},
@@ -1156,10 +1152,8 @@
 			"type": "registry:component",
 			"description": "Multi-column sort builder popover add-on for craftui-data-table with drag-and-drop priority reordering.",
 			"dependencies": [
-				"@dnd-kit/core",
-				"@dnd-kit/modifiers",
-				"@dnd-kit/sortable",
-				"@dnd-kit/utilities",
+				"@dnd-kit/react",
+				"@dnd-kit/helpers",
 				"lucide-react",
 				"cn"
 			],
@@ -1174,7 +1168,7 @@
 				{
 					"path": "packages/craftui/components/data-table/addons/sort-builder/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-sort-builder/index.tsx"
+					"target": "components/ui/data-table/sort-builder/index.tsx"
 				}
 			]
 		},
@@ -1191,7 +1185,7 @@
 				{
 					"path": "packages/craftui/components/data-table/addons/virtual/index.tsx",
 					"type": "registry:component",
-					"target": "components/ui/data-table-virtual/index.tsx"
+					"target": "components/ui/data-table/virtual/index.tsx"
 				}
 			]
 		},
@@ -1723,7 +1717,9 @@
 				"@tanstack/react-table",
 				"@base-ui/react",
 				"lucide-react",
-				"cn"
+				"cn",
+				"@dnd-kit/react",
+				"@dnd-kit/helpers"
 			],
 			"registryDependencies": [
 				"@craftdotui/craftui-table",
