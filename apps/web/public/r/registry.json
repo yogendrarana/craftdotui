@@ -1715,6 +1715,7 @@
 			"description": "A composable, headless-backed data table built on TanStack Table v9 with sorting, pagination, column pinning, resizing, and dual-mode composition.",
 			"dependencies": [
 				"@tanstack/react-table",
+				"@tanstack/react-virtual",
 				"@base-ui/react",
 				"lucide-react",
 				"cn",
@@ -1835,6 +1836,11 @@
 					"path": "packages/craftui/components/data-table/data-table-grouping.tsx",
 					"type": "registry:component",
 					"target": "components/ui/data-table/data-table-grouping.tsx"
+				},
+				{
+					"path": "packages/craftui/components/data-table/data-table-column-visibility-control.tsx",
+					"type": "registry:component",
+					"target": "components/ui/data-table/data-table-column-visibility-control.tsx"
 				},
 				{
 					"path": "packages/craftui/components/data-table/data-table-row-density-control.tsx",

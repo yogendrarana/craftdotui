@@ -204,6 +204,7 @@ export function useDataTable<TData extends RowData>(
 			true,
 			{
 				defaultHidden: [] as string[],
+				showControl: true,
 			},
 		);
 

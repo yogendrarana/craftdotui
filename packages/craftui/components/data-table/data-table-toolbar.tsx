@@ -4,6 +4,7 @@ import type * as React from "react";
 import type { RowData } from "@tanstack/react-table";
 import { cn } from "cn";
 import { useOptionalDataTableContext } from "./context";
+import { DataTableColumnVisibilityControl } from "./data-table-column-visibility-control";
 import { DataTableRowDensityControl } from "./data-table-row-density-control";
 import { DataTableViewsControl } from "./data-table-views-control";
 import { DataTableGlobalSearch } from "./data-table-global-search";
@@ -73,6 +74,9 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 			table.config.filtering.presets.length > 0 ||
 			table.state.filters.rules.length > 0);
 
+	const showColumnVisibilityControl =
+		table.config.columnVisibility.enabled &&
+		table.config.columnVisibility.showControl;
 	const showRowDensityControl = table.config.rowDensity.enabled;
 	const showViewsControl = table.config.views.enabled;
 
@@ -81,6 +85,7 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 		Boolean(slots?.toolbarEnd) ||
 		showGlobalSearch ||
 		showPlainFilters ||
+		showColumnVisibilityControl ||
 		showViewsControl ||
 		showRowDensityControl;
 
@@ -102,12 +107,16 @@ export function DataTableToolbar<TData extends RowData = RowData>({
 				{showPlainFilters && <DataTablePlainFilters table={table} />}
 			</div>
 			{(slots?.toolbarEnd ||
+				showColumnVisibilityControl ||
 				showViewsControl ||
 				showRowDensityControl) && (
 				<div className="flex flex-wrap items-center gap-2">
 					{slots?.toolbarEnd}
 					{showViewsControl && (
 						<DataTableViewsControl table={table} />
+					)}
+					{showColumnVisibilityControl && (
+						<DataTableColumnVisibilityControl table={table} />
 					)}
 					{showRowDensityControl && (
 						<DataTableRowDensityControl table={table} />

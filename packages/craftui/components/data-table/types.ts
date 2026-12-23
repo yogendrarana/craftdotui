@@ -235,6 +235,7 @@ export interface FilteringFeatureConfig {
 
 export interface ColumnVisibilityFeatureConfig {
 	defaultHidden?: string[];
+	showControl?: boolean;
 }
 
 export interface ColumnResizingFeatureConfig {
@@ -321,6 +322,7 @@ export interface DataTableResolvedConfig<TData extends RowData = RowData> {
 	columnVisibility: {
 		enabled: boolean;
 		defaultHidden: string[];
+		showControl: boolean;
 	};
 	columnResizing: {
 		enabled: boolean;

@@ -1,8 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcwIcon } from "lucide-react";
-import { Button } from "@craftdotui/baseui/components/button";
 import {
 	DataTable,
 	DataTableColumnHeader,
@@ -103,10 +101,6 @@ export default function Particle() {
 		Record<string, boolean>
 	>({ region: false });
 
-	const hasHiddenColumns = Object.values(columnVisibility).some(
-		(visible) => visible === false,
-	);
-
 	return (
 		<DataTable
 			data={releases}
@@ -122,20 +116,10 @@ export default function Particle() {
 			slots={{
 				toolbarStart: (
 					<span className="text-xs text-muted-foreground">
-						Open any column header menu to hide columns.{" "}
-						<code>region</code> starts hidden.
+						Use the Columns menu or any header menu to toggle
+						visibility. <code>region</code> starts hidden.
 					</span>
 				),
-				toolbarEnd: hasHiddenColumns ? (
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setColumnVisibility({})}
-					>
-						<RotateCcwIcon className="size-3.5" />
-						<span>Show all columns</span>
-					</Button>
-				) : null,
 			}}
 		/>
 	);

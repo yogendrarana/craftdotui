@@ -185,6 +185,11 @@ export {
 } from "./data-table-grouping";
 
 export {
+	DataTableColumnVisibilityControl,
+	type DataTableColumnVisibilityControlProps,
+} from "./data-table-column-visibility-control";
+
+export {
 	DataTableRowDensityControl,
 	type DataTableRowDensityControlProps,
 } from "./data-table-row-density-control";
